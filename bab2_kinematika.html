@@ -3,106 +3,1440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bab 2: Kinematika Gerak — E-Modul Fisika XI</title>
+    <title>Bab 2: Kinematika Gerak Lurus & Parabola | E-Modul Fisika Kelas XI</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        pastel: { 50: '#fff5f7', 100: '#ffe4ea', 200: '#fecdd8', 300: '#fda4b8', 400: '#fb7192', 500: '#f43f6e', 600: '#e11d54', 700: '#be1244', 800: '#9f123e', 900: '#88133a' }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #fff5f8; color: #1e293b; }
+        body { background-color: #fff8fa; color: #33292c; scroll-behavior: smooth; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid #fecdd8; box-shadow: 0 10px 25px -5px rgba(244, 63, 110, 0.08), 0 8px 10px -6px rgba(244, 63, 110, 0.04); }
+        .tab-active { background: linear-gradient(135deg, #f43f6e 0%, #fb7192 100%); color: white; box-shadow: 0 4px 14px rgba(244, 63, 110, 0.35); }
+        .tab-inactive { background-color: white; color: #6b4c55; border: 1px solid #fecdd8; }
+        .tab-inactive:hover { background-color: #fff5f7; color: #e11d54; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #e11d54; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; margin-top: -7px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #fecdd8; border-radius: 999px; }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-lkpd, #printable-lkpd * { visibility: visible; }
+            #printable-lkpd { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+            .no-print { display: none !important; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
-    <header class="bg-gradient-to-r from-pink-700 via-rose-600 to-pink-600 text-white shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 py-8 text-center">
-            <span class="inline-block bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2.5">E-Modul Fisika Kelas XI • Simulasi Interaktif Bab 2</span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">Bab 2: Kinematika Gerak</h1>
-            <p class="text-pink-100 text-sm sm:text-base max-w-2xl mx-auto">Gerak Lurus (GLB, GLBB, Vertikal & Jarak Henti), Gerak Parabola, & Gerak Melingkar</p>
-            <p class="text-xs sm:text-sm font-medium text-white/95 mt-3 bg-pink-900/30 inline-block px-4 py-1.5 rounded-xl border border-white/15">Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung</p>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pastel-200 selection:text-pastel-900">
+    
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    
+    <div id="student-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-pastel-200 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-pastel-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base text-gray-900">Identitas Peserta Didik</h3>
+                        <p class="text-[11px] text-gray-500">Wajib diisi untuk perekaman nilai E-LKPD & Kuis</p>
+                    </div>
+                </div>
+                <button onclick="closeStudentModal()" class="text-gray-400 hover:text-gray-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitStudentModal(event)" class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="modal-st-nama" required placeholder="Contoh: Aulia Rahma" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label>
+                        <input type="text" id="modal-st-kelas" required placeholder="XI IPA 1" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">No. Absen / NISN</label>
+                        <input type="text" id="modal-st-absen" placeholder="05" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Kelompok (Opsional)</label>
+                    <input type="text" id="modal-st-kelompok" placeholder="Contoh: Kelompok 2" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeStudentModal()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer">Simpan Identitas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="bg-pastel-900 text-white text-xs py-1.5 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="inline-flex items-center gap-1 font-bold text-pink-200 hover:text-white transition">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Portal Siswa
+                </a>
+                
+                <span class="text-pastel-400">|</span>
+                <a href="bab1_vektor.html" class="text-pink-200 hover:text-white transition hidden sm:inline">← Sebelumnya</a>
+                <span class="text-pastel-400 hidden sm:inline">|</span>
+                <a href="bab3_hukum_newton.html" class="text-pink-200 hover:text-white transition hidden sm:inline">Berikutnya →</a>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openStudentModal()" id="active-student-badge" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold text-white transition cursor-pointer">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>
+                </button>
+                <select id="chapter-jump" onchange="if(this.value) window.location.href=this.value" class="bg-pastel-800 text-white border border-pastel-600 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none cursor-pointer">
+                    <option value="index.html">🏠 Portal Utama & Rekap Guru</option><option value="bab1_vektor.html" >Bab 1: Vektor — Vektor & Penguraian Gaya</option><option value="bab2_kinematika.html" selected>Bab 2: Kinematika — Kinematika Gerak Lurus & Parabola</option><option value="bab3_hukum_newton.html" >Bab 3: Hukum Newton — Dinamika Gerak & Hukum Newton</option><option value="bab4_dinamika_rotasi.html" >Bab 4: Dinamika Rotasi — Dinamika Rotasi & Kesetimbangan Benda Tegar</option><option value="bab5_fluida.html" >Bab 5: Fluida — Fluida Statis & Fluida Dinamis</option><option value="bab6_getaran_gelombang.html" >Bab 6: Getaran & Gelombang — Getaran Harmonis & Gelombang Mekanik</option><option value="bab7_kalor_termodinamika.html" >Bab 7: Kalor & Termodinamika — Suhu, Kalor & Hukum Termodinamika</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <header class="bg-gradient-to-r from-pastel-100 via-pastel-50 to-pink-100 border-b border-pastel-200 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-500 to-pastel-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-800">Bab 2 • Kelas XI Fase F</span>
+                            <span class="text-[11px] font-medium text-pastel-700 hidden sm:inline">Project Based Learning (PjBL) • STEM</span>
+                        </div>
+                        <h1 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900 leading-tight">
+                            E-Modul Interaktif: <span class="text-pastel-600">Kinematika Gerak Lurus & Parabola</span>
+                        </h1>
+                    </div>
+                </div>
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <button onclick="switchTab('beranda')" id="nav-beranda" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="compass" class="w-4 h-4"></i><span>Apersepsi & Sintaks</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="nav-materi" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="book-open" class="w-4 h-4"></i><span>Bahan Ajar Lengkap</span>
+                    </button>
+                    <button onclick="switchTab('virtuallab')" id="nav-virtuallab" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i><span>Virtual Lab</span>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-bold">Simulasi</span>
+                    </button>
+                    <button onclick="switchTab('lkpd')" id="nav-lkpd" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>E-LKPD Sintaks</span>
+                    </button>
+                    <button onclick="switchTab('asesmen')" id="nav-asesmen" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="award" class="w-4 h-4"></i><span>Asesmen & Kuis</span>
+                    </button>
+                </nav>
+            </div>
         </div>
     </header>
 
-    <nav class="sticky top-0 z-30 bg-pink-900 text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap justify-center gap-1.5">
-            <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Beranda</a>
-<a href="bab1_vektor.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 1</a>
-<a href="bab2_kinematika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-pink-800 shadow-sm">Bab 2</a>
-<a href="bab3_hukum_newton.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 3</a>
-<a href="bab4_dinamika_rotasi.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 4</a>
-<a href="bab5_fluida.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 5</a>
-<a href="bab6_getaran_gelombang.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 6</a>
-<a href="bab7_kalor_termodinamika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 7</a>
-<a href="guru.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Panduan Guru</a>
-        </div>
-    </nav>
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- TAB 1: APERSEPSI BERITA/VIDEO & SINTAKS MODEL -->
+        <section id="tab-beranda" class="tab-content space-y-8">
+            <div class="rounded-3xl bg-gradient-to-br from-pastel-500 via-pastel-400 to-rose-400 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Kurikulum Merdeka Fase F • Project Based Learning (PjBL) • STEM</span>
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">Bab 2: Kinematika Gerak Lurus & Parabola</h2>
+                        <p class="text-pink-50 text-sm sm:text-base leading-relaxed max-w-2xl">Mengadopsi Buku Resmi Fisika SMA/MA Kelas XI (Kemendikbudristek, 2022). Rancang proyek pelontar target gerak parabola dan analisis GLB, GLBB, serta gerak jatuh bebas mengikuti 6 sintaks PjBL-STEM.</p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="openStudentModal()" class="px-5 py-2.5 rounded-xl bg-white text-pastel-700 font-bold text-sm shadow-md hover:bg-pastel-50 transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> 1. Isi Identitas Siswa
+                            </button>
+                            <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-xl bg-pastel-800/40 hover:bg-pastel-800/60 border border-white/40 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> 2. Pelajari Bahan Ajar
+                            </button>
+                            <button onclick="switchTab('lkpd')" class="px-5 py-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-700 border border-white/40 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i> 3. Kerjakan E-LKPD Sintaks
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="bg-white/95 text-gray-800 rounded-2xl p-5 shadow-lg border border-pastel-200 max-w-xs w-full animate-float space-y-2.5">
+                            <p class="text-xs font-extrabold text-pastel-600 uppercase">Integrasi 4 Pilar STEM</p>
+                            <div class="text-xs space-y-1.5 text-gray-700">
+                                <p><strong class="text-pastel-700">S (Science):</strong> Superposisi gerak GLB horizontal dan GLBB vertikal akibat percepatan gravitasi bumi $g$.</p>
+                                <p><strong class="text-sky-700">T (Technology):</strong> Simulasi pelacak lintasan parabola digital untuk memprediksi titik jatuh proyektil sebelum uji coba fisik.</p>
+                                <p><strong class="text-emerald-700">E (Engineering):</strong> Proyek perancangan alat pelontar/ketapel mekanik sederhana dengan kalibrasi sudut elevasi terukur.</p>
+                                <p><strong class="text-purple-700">M (Mathematics):</strong> Persamaan kinematika $x = v_0 \cos\theta \cdot t$, $y = v_0 \sin\theta \cdot t - \frac{1}{2}gt^2$, dan jangkauan $x_{\max} = \frac{v_0^2 \sin 2\theta}{g}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+            <!-- STUDI KASUS BERITA & TAUTAN VIDEO APERSEPSI -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-pastel-300">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-pastel-100 pb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Berita Teknologi & Video Apersepsi • Sintak 1 PjBL (Pertanyaan Mendasar)</span>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Teknologi Bantuan Bencana Udara (Airdrop Logistik) & Robot Pemadam Kebakaran</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Sumber Konteks: Konteks Inovasi Teknologi Kebencanaan & Olahraga Sains</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=gerak+parabola+dalam+kehidupan+sehari+hari+fisika+sma" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md flex items-center gap-2 shrink-0 transition">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                        <span>Buka Video Apersepsi (YouTube)</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                            <div class="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase">
+                                <i data-lucide="newspaper" class="w-4 h-4"></i> Kutipan Artikel & Fenomena Kontekstual
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-800 leading-relaxed text-justify">Dalam misi penyaluran bantuan logistik ke daerah terisolasi bencana banjir atau gempa di Indonesia, pesawat maupun drone pengangkut harus menjatuhkan paket bantuan dari ketinggian tertentu saat bergerak mendatar. Jika paket dijatuhkan tepat di atas sasaran, paket justru meleset jauh ke depan karena mempertahankan kecepatan horizontal pesawat (gerak setengah parabola). Prinsip kinematika parabola yang sama juga digunakan oleh insinyur dalam merancang meriam air (water cannon) pemadam kebakaran gedung bertingkat agar pancaran air tepat mengenai titik api.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <p class="text-xs font-extrabold text-sky-900">Tonton Video Fenomena: Analisis Lintasan Gerak Parabola pada Olahraga & Teknologi Pelontar</p>
+                                <p class="text-[11px] text-sky-800">Perhatikan bagaimana sudut tembakan dan kecepatan awal menentukan ketinggian puncak dan jarak jangkauan proyektil.</p>
+                            </div>
+                            <a href="https://www.youtube.com/results?search_query=gerak+parabola+dalam+kehidupan+sehari+hari+fisika+sma" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs whitespace-nowrap text-center">
+                                Tonton Video →
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3">
+                        <p class="text-xs font-extrabold text-pastel-700 uppercase tracking-wider">Diskusi Awal & Pertanyaan Pemantik:</p>
+                        <div onclick="togglePemantik(1)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 1</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">1. Jika pesawat terbang mendatar dengan kecepatan $100\text{ m/s}$ pada ketinggian $500\text{ m}$ ($g = 10\text{ m/s}^2$), berapa meter sebelum titik target paket logistik harus dilepaskan agar jatuh tepat sasaran?</p><div id="pemantik-ans-1" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Waktu jatuh $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{1000}{10}} = 10\text{ s}$. Maka paket harus dilepas sejauh $x = v_x \cdot t = 100 \times 10 = 1000\text{ m}$ sebelum titik target.</div></div><div onclick="togglePemantik(2)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 2</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">2. Pada sudut elevasi berapakah pelontar menghasilkan jangkauan mendatar maksimum, dan mengapa pasangan sudut $30^\circ$ serta $60^\circ$ jatuh di titik jarak yang sama?</p><div id="pemantik-ans-2" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Jangkauan maksimum pada $\theta = 45^\circ$ ($\sin 90^\circ = 1$). Sudut $30^\circ$ dan $60^\circ$ jatuh di jarak sama karena $\sin(60^\circ) = \sin(120^\circ)$, namun sudut $60^\circ$ melambung lebih tinggi dan lebih lama di udara.</div></div><div onclick="togglePemantik(3)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 3</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">3. Bagaimana cara menentukan jarak tempuh benda dari sebuah grafik kecepatan terhadap waktu ($v-t$)?</p><div id="pemantik-ans-3" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Jarak/perpindahan sama dengan luas daerah di bawah kurva grafik $v-t$, sedangkan kemiringan (gradien) grafiknya menyatakan percepatan benda.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALUR SINTAKS PEMBELAJARAN (PBL / PjBL) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Desain Kegiatan Pembelajaran</span>
+                        <h3 class="font-heading font-extrabold text-xl text-gray-900">Alur Sintaks Project Based Learning (PjBL) • STEM</h3>
+                    </div>
+                    <button onclick="switchTab('lkpd')" class="px-4 py-2 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer self-start">
+                        Isi Lembar Kerja Sintaks →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">1</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 1 PjBL: Penentuan Pertanyaan Mendasar (Start with the Essential Question)</p><p class="text-xs text-gray-600 mt-0.5">Berdasarkan kasus airdrop logistik & meriam air, bagaimana merancang sistem pelontar agar proyektil tepat mengenai sasaran pada jarak dan ketinggian tertentu?</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">2</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 2 PjBL: Mendesain Perencanaan Proyek (Design a Plan for the Project)</p><p class="text-xs text-gray-600 mt-0.5">Tuliskan alat, bahan (misal: busur derajat, pegas/karet pelontar, bola ringan, meteran), serta sketsa desain pelontar sederhana kelompokmu:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">3</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 3 PjBL: Menyusun Jadwal (Create a Schedule)</p><p class="text-xs text-gray-600 mt-0.5">Susun tahapan waktu pengerjaan proyek mulai dari kalibrasi Virtual Lab, perakitan alat pelontar, hingga uji tembak target:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">4</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 4 PjBL: Memonitor Peserta Didik & Kemajuan Proyek</p><p class="text-xs text-gray-600 mt-0.5">Catat hasil uji kalibrasi di Virtual Lab pada tabel di atas. Kombinasi $v_0$ dan sudut $\theta$ manakah yang tepat mengenai target 125 m?</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">5</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 5 PjBL: Menguji Hasil (Assess the Outcome)</p><p class="text-xs text-gray-600 mt-0.5">Bandingkan jarak jangkauan hasil perhitungan rumus $x_{\max} = \frac{v_0^2\sin 2\theta}{g}$ dengan hasil simulasi/uji coba proyek:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">6</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 6 PjBL: Mengevaluasi Pengalaman (Evaluate the Experience)</p><p class="text-xs text-gray-600 mt-0.5">Tuliskan kendala teknis selama perancangan pelontar (seperti hambatan udara atau konsistensi tarikan) dan kesimpulan akhir proyek:</p></div></div>
+                </div>
+            </div>
+
+            <!-- CP & TP -->
+            <div class="space-y-6">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5 border-2 border-pastel-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-extrabold">Acuan Resmi CP Fase F (Kemendikbudristek, 2022)</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Capaian Pembelajaran (CP) Fase F, Pemahaman Fisika &amp; Keterampilan Proses</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-5 rounded-2xl bg-pastel-50/80 border border-pastel-200 space-y-2">
+                        <h4 class="font-heading font-bold text-sm sm:text-base text-pastel-900">Capaian Pembelajaran (CP) Fase F — Umum</h4>
+                        <p class="text-xs sm:text-sm text-gray-800 leading-relaxed text-justify">Pada akhir fase F, peserta didik mampu menerapkan konsep dan prinsip vektor kedalam kinematika dan dinamika gerak partikel, usaha dan energi, fluida dinamis, getaran harmonis, gelombang bunyi dan gelombang cahaya dalam menyelesaikan masalah, serta menerapkan prinsip dan konsep energi kalor dan termodinamika dengan berbagai perubahannya dalam mesin kalor. Peserta didik mampu menerapkan konsep dan prinsip kelistrikan (baik statis maupun dinamis) dan kemagnetan dalam berbagai penyelesaian masalah dan berbagai produk teknologi, menerapkan konsep dan prinsip gejala gelombang elektromagnetik dalam menyelesaikan masalah. Peserta didik mampu menganalisis keterkaitan antara berbagai besaran fisis pada teori relativitas khusus, gejala kuantum dan menunjukkan penerapan konsep fisika inti dan radioaktivitas dalam kehidupan sehari-hari dan teknologi. Peserta didik mampu memberi penguatan pada aspek fisika sesuai dengan minat untuk ke perguruan tinggi yang berhubungan dengan bidang fisika. Melalui kerja ilmiah juga dibangun sikap ilmiah dan profil pelajar pancasila khususnya mandiri, inovatif, bernalar kritis, kreatif dan bergotong royong.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-extrabold">Elemen 1: Pemahaman Fisika (Bab Ini)</span>
+                            <h4 class="font-heading font-bold text-base text-sky-950">Pemahaman Konsep &amp; Penerapan Bab</h4>
+                            <p class="text-xs sm:text-sm text-gray-800 leading-relaxed text-justify">Menerapkan prinsip vektor dalam kinematika gerak lurus (GLB & GLBB) dan gerak parabola (superposisi GLB horizontal dan GLBB vertikal) untuk menganalisis tinggi maksimum, waktu terbang, dan jangkauan proyektil.</p>
+                        </div>
+
+                        <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold">Elemen 2: Keterampilan Proses (7 Tahap CP Fase F)</span>
+                            <h4 class="font-heading font-bold text-base text-emerald-950">Keterampilan Proses Selaras Bab Ini</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-gray-800">
+                                <li class="leading-relaxed">Mengamati: Mengamati pola ketikan gerak lurus dan lintasan proyektil pada kasus airdrop logistik dan pelontar.</li><li class="leading-relaxed">Mempertanyakan & memprediksi: Memprediksi titik jatuh, tinggi puncak $h_{\max}$, dan jangkauan $x_{\max}$ pada variasi $v_0$ dan sudut $\theta$.</li><li class="leading-relaxed">Merencanakan & melakukan penyelidikan: Merancang skema uji lintasan, menentukan variabel bebas/terikat/kontrol, dan menjalankan Virtual Lab.</li><li class="leading-relaxed">Memproses, menganalisis data & informasi: Menganalisis grafik/data $v_t, s, h_{\max}, x_{\max}$ dan membandingkan komponen $v_x$ serta $v_y$.</li><li class="leading-relaxed">Mencipta: Merancang prototipe pelontar sederhana dan strategi pelepasan proyektil agar tepat mengenai sasaran.</li><li class="leading-relaxed">Mengevaluasi & merefleksi: Merefleksikan penyimpangan model ideal tanpa hambatan udara dan mengevaluasi akurasi tembakan.</li><li class="leading-relaxed">Mengomunikasikan hasil: Menyajikan tabel/grafik/sketsa kinematika dengan satuan SI dan mengomunikasikan laporan proyek.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Penurunan dari CP, Pemahaman Fisika &amp; Keterampilan Proses</span>
+                        <h3 class="font-heading font-extrabold text-xl text-gray-900 mt-2">Tujuan Pembelajaran (TP) &amp; Indikator Pencapaian Tujuan Pembelajaran (IPTP)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span><p class="text-xs sm:text-sm text-gray-700 leading-relaxed">TP 1 (IPTP 1.1–1.2): Menganalisis besaran GLB dan GLBB serta membaca hubungan posisi, kecepatan, dan waktu pada gerak lurus.</p></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span><p class="text-xs sm:text-sm text-gray-700 leading-relaxed">TP 2 (IPTP 2.1–2.2): Menguraikan gerak parabola menjadi komponen horizontal ($v_x$) dan vertikal ($v_y$) serta menghitung $h_{\max}$, $t_{\text{total}}$, dan $x_{\max}$.</p></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><p class="text-xs sm:text-sm text-gray-700 leading-relaxed">TP 3 (IPTP 3.1–3.2): Merancang dan menguji strategi/prototipe pelontar parabola untuk mencapai target jarak secara terukur.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BAHAN AJAR LENGKAP -->
+        <section id="tab-materi" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="border-b border-pastel-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Buku Ajar Digital • Kurikulum Merdeka Fase F</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-gray-900">Bahan Ajar Lengkap: Kinematika Gerak Lurus & Parabola</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">Disusun mengacu pada Buku Fisika Kelas XI Kemendikbudristek (2022) & Fisika Dasar Halliday-Resnick.</p>
+                    </div>
+                    <button onclick="switchTab('virtuallab')" class="px-4 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer self-start">
+                        Lanjut ke Virtual Lab →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                        <h4 class="font-heading font-bold text-sm sm:text-base text-amber-950">📌 Keterangan Variabel Utama &amp; Satuan Internasional (SI) — Bab 2 (Kinematika)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-gray-800">
+                            <div>• $x, y, s, \Delta x$: Posisi, ketinggian, jarak &amp; perpindahan — satuan SI: <strong>meter ($\text{m}$)</strong></div>
+                            <div>• $t, \Delta t$: Waktu &amp; selang waktu — satuan SI: <strong>sekon ($\text{s}$)</strong></div>
+                            <div>• $v, v_0, v_t, v_x, v_y$: Kecepatan / kelajuan linear — satuan SI: <strong>meter per sekon ($\text{m/s}$)</strong></div>
+                            <div>• $a, a_s$: Percepatan linear &amp; percepatan sentripetal — satuan SI: <strong>meter per sekon kuadrat ($\text{m/s}^2$)</strong></div>
+                            <div>• $g$: Percepatan gravitasi bumi — satuan SI: <strong>$\text{m/s}^2$</strong> ($\approx 9,8\text{ m/s}^2$ atau $10\text{ m/s}^2$)</div>
+                            <div>• $\theta, \omega, r$: Sudut tempuh (<strong>$\text{rad}$</strong>), kecepatan sudut (<strong>$\text{rad/s}$</strong>), jari-jari (<strong>$\text{m}$</strong>)</div>
+                        </div>
+                    </div>
+
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">Subbab A–B • Buku Kemendikbudristek Bab 2</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 29–42</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">A. Kerangka Acuan, Posisi, Jarak-Perpindahan, Kecepatan &amp; Gerak Relatif</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Kerangka Acuan &amp; Gerak Relatif:</strong> Benda dikatakan bergerak apabila mengalami perubahan posisi terhadap suatu titik patokan (<em>kerangka acuan</em>). Karena pengamat dapat memakai kerangka acuan berbeda, gerak bersifat <strong>relatif</strong>. Kecepatan relatif dihitung melalui penjumlahan vektor kecepatan, misalnya kecepatan pesawat terhadap tanah: $$\vec{v}_{pt} = \vec{v}_{pu} + \vec{v}_{ut}$$</p>
+                            <p><strong>2. Jarak vs Perpindahan &amp; Kelajuan vs Kecepatan:</strong> <em>Jarak</em> ($s$) adalah panjang lintasan total (skalar), sedangkan <em>perpindahan</em> ($\Delta\vec{x} = \vec{x}_{\text{akhir}} - \vec{x}_{\text{awal}}$) adalah perubahan posisi lurus dari titik awal ke titik akhir (vektor).<br>
+                            • <strong>Kelajuan rata-rata:</strong> $\bar{v} = \frac{\text{jarak total}}{\Delta t}$ (terbaca sesaat pada <em>speedometer</em> / <em>radar gun</em>).<br>
+                            • <strong>Kecepatan rata-rata:</strong> $\vec{v} = \frac{\Delta\vec{x}}{\Delta t}$.</p>
+                            <p><strong>3. Percepatan ($\vec{a}$):</strong> Perubahan kecepatan tiap satuan waktu: $\vec{a} = \frac{\vec{v}_t - \vec{v}_0}{\Delta t}$. Benda mengalami percepatan meskipun kelajuannya konstan apabila arah geraknya berbelok (seperti mobil menikung).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold">Subbab C • Buku Kemendikbudristek Bab 2</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 43–52</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">B. Gerak Lurus (GLB, GLBB, Jarak Henti Kendaraan &amp; Gerak Vertikal)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Gerak Lurus Beraturan (GLB):</strong> Gerak pada lintasan lurus dengan kecepatan tetap ($a = 0$), ditunjukkan oleh jarak antartitik ketikan <em>ticker timer</em> yang sama: $$x = x_0 + v t \iff \Delta x = v t$$ Pada grafik $x-t$, gradien garis ($\tan\alpha = \Delta x/\Delta t$) menyatakan kecepatan; pada grafik $v-t$, luas daerah di bawah kurva menyatakan perpindahan.</p>
+                            <p><strong>2. Gerak Lurus Berubah Beraturan (GLBB):</strong> Gerak lurus dengan percepatan konstan ($a \neq 0$), baik dipercepat maupun diperlambat: $$v_t = v_0 + a t, \qquad \Delta x = v_0 t + \frac{1}{2} a t^2, \qquad v_t^2 - v_0^2 = 2 a \Delta x$$ Pada grafik $v-t$, kemiringan garis ($\tan\theta$) menyatakan percepatan $a$, sedangkan luas trapesium di bawah garis menyatakan perpindahan.</p>
+                            <p><strong>3. Jarak Henti (Stopping Distance) &amp; Gerak Vertikal:</strong> Jarak berhenti kendaraan terdiri atas <em>jarak reaksi</em> ($s_{\text{reaksi}} = v_0 t_{\text{reaksi}}$, GLB) ditambah <em>jarak pengereman</em> ($s_{\text{rem}} = \frac{v_0^2}{2a}$, GLBB diperlambat). Pada <strong>Gerak Jatuh Bebas</strong> ($v_0 = 0$) dan <strong>Gerak Vertikal ke Atas</strong>, percepatan yang bekerja adalah gravitasi bumi $g \approx 9,8\text{ m/s}^2$ ke bawah.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Subbab D • Buku Kemendikbudristek Bab 2</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 53–57</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">C. Gerak Parabola (Superposisi GLB &amp; GLBB)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Independensi Komponen Horizontal &amp; Vertikal:</strong> Eksperimen dua koin yang dijatuhkan dari tepi meja (satu jatuh bebas vertikal, satu lagi terdorong mendatar) membuktikan bahwa keduanya menyentuh lantai pada <em>waktu yang bersamaan</em>. Komponen horizontal tidak memengaruhi waktu jatuh vertikal.</p>
+                            <p><strong>2. Persamaan Kinematika Gerak Parabola:</strong><br>
+                            • <em>Sumbu Horizontal (GLB, $a_x = 0$):</em> $v_x = v_{0x} = v_0\cos\theta$ (konstan), posisi $x = (v_0\cos\theta)t$.<br>
+                            • <em>Sumbu Vertikal (GLBB, $a_y = -g$):</em> $v_y = v_0\sin\theta - gt$, ketinggian $y = (v_0\sin\theta)t - \frac{1}{2}gt^2$.</p>
+                            <p><strong>3. Titik Tertinggi &amp; Jangkauan Maksimum:</strong> Di titik puncak $v_y = 0$, sehingga: $$t_{\text{puncak}} = \frac{v_0\sin\theta}{g}, \quad h_{\max} = \frac{v_0^2\sin^2\theta}{2g}, \quad t_{\text{total}} = 2 t_{\text{puncak}}, \quad x_{\max} = \frac{v_0^2\sin 2\theta}{g}$$</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">Subbab E &amp; Contoh Soal • Buku Kemendikbudristek Bab 2</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 57–61</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">D. Gerak Melingkar Beraturan (GMB) &amp; Contoh Soal Terbimbing</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Karakteristik Gerak Melingkar Beraturan:</strong> Pada GMB (seperti gerak martil berputar atau mobil di tikungan melingkar), <em>kelajuan linear $v$ tetap</em>, tetapi <em>vektor kecepatan terus berubah arah</em> sehingga timbul <strong>percepatan sentripetal</strong> yang selalu mengarah ke pusat lingkaran: $$\omega = \frac{\Delta\theta}{\Delta t} = \frac{2\pi}{T} = 2\pi f, \qquad v = \omega r, \qquad a_s = \frac{v^2}{r} = \omega^2 r$$</p>
+                            <p><strong>2. Contoh Soal Terbimbing (Buku Siswa Hlm. 57):</strong><br>
+                            <em>Soal:</em> Peluru ditembakkan dengan sudut elevasi $30^\circ$ dan kecepatan awal $v_0 = 60\text{ m/s}$ ($g = 10\text{ m/s}^2$). Tentukan besar dan arah kecepatan peluru saat $t = 2\text{ s}$!<br>
+                            <em>Penyelesaian:</em><br>
+                            • $v_x = v_{0x} = 60\cos 30^\circ = 30\sqrt{3}\text{ m/s}$ (tetap).<br>
+                            • $v_y = 60\sin 30^\circ - 10(2) = 30 - 20 = 10\text{ m/s}$.<br>
+                            • Besar kecepatan: $v = \sqrt{(30\sqrt{3})^2 + 10^2} = \sqrt{2700 + 100} = \sqrt{2800} \approx \mathbf{52,9\text{ m/s}}$, arah $\theta = \arctan\left(\frac{10}{30\sqrt{3}}\right) \approx \mathbf{10,9^\circ}$.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: VIRTUAL LAB -->
+        <section id="tab-virtuallab" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-500 text-white text-xs font-bold">Laboratorium Virtual STEM • Tingkat SMA (Fase F)</span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-gray-900 mt-1">Virtual Lab Interaktif Per Subbab (Sintak Penyelidikan)</h2>
+                        <p class="text-xs sm:text-sm text-gray-600">Pilih praktikum subbab, amati visualisasi vektor/energi/dinamika tingkat SMA, dan catat hasilnya langsung ke <strong>LKPD Subbab</strong> terkait.</p>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-pastel-100 flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-extrabold text-gray-600 mr-1">Sintaks PjBL:</span>
+                    <span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 1 PjBL: Pertanyaan Mendasar</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 2 PjBL: Perencanaan Proyek</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 3 PjBL: Penyusunan Jadwal</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 4 PjBL: Monitoring & Data Uji</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 5 PjBL: Pengujian Hasil</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 6 PjBL: Evaluasi Pengalaman</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubLab('glbb')" id="sublab-btn-glbb" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Gerak Lurus (GLB & GLBB)</button><button type="button" onclick="switchSubLab('parabola')" id="sublab-btn-parabola" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Gerak Partikel & Parabola</button><button type="button" onclick="switchSubLab('gmb')" id="sublab-btn-gmb" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">3. Gerak Melingkar Beraturan (GMB)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-pastel-300 shadow-lg bg-white">
+                        <div class="p-3 bg-pastel-50 border-b border-pastel-200 flex flex-wrap gap-3 justify-around">
+                            <div class="text-center"><span id="hud-lbl-1" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 1</span><span id="hud-1" class="font-heading font-extrabold text-sm sm:text-base text-sky-700">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-2" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 2</span><span id="hud-2" class="font-heading font-extrabold text-sm sm:text-base text-pastel-600">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-3" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 3</span><span id="hud-3" class="font-heading font-extrabold text-sm sm:text-base text-emerald-700">-</span></div>
+                        </div>
+                        <canvas id="sim-canvas" class="w-full h-[380px] block"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-heading font-bold text-base text-gray-900 border-b border-pastel-100 pb-2">Panel Kontrol Eksperimen</h3>
+                        
+                        <div id="sublab-panel-glbb" class=" space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 2A: Kinematika Gerak Lurus — Grafik v-t, Percepatan & Jarak Henti</p>
+                                <p>Simulasi gerak lurus lengkap dengan tanda titik selang waktu (ticker) dan kurva v(t) real-time.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Kecepatan Awal (v0)</span><span><span id="gl-v0-lbl">15</span> m/s</span></div>
+                <input type="range" id="gl-v0" min="0" max="30" step="5" value="15" oninput="updateSubLabUI()" class="w-full">
+                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Percepatan (a)</span><span><span id="gl-a-lbl">2</span> m/s²</span></div>
+                <input type="range" id="gl-a" min="-5" max="6" step="1" value="2" oninput="updateSubLabUI()" class="w-full">
+                <div class="flex justify-between text-xs font-bold text-emerald-800"><span>Waktu Tempuh (t)</span><span><span id="gl-t-lbl">5</span> s</span></div>
+                <input type="range" id="gl-t" min="1" max="8" step="1" value="5" oninput="updateSubLabUI()" class="w-full">
+            </div>
+            <button type="button" onclick="recordSubLabData('glbb')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 2A</button>
+                        </div>
+                        <div id="sublab-panel-parabola" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 2B: Kinematika Gerak Partikel / Parabola & Vektor Kecepatan (vx, vy)</p>
+                                <p>Uji v0 dan sudut θ dengan vektor kecepatan vx (konstan) & vy (berubah akibat gravitasi) serta penanda puncak h_max.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Kecepatan Awal (v0)</span><span><span id="p-v0-lbl">35</span> m/s</span></div>
+                <input type="range" id="p-v0" min="15" max="45" step="5" value="35" oninput="updateSubLabUI()" class="w-full">
+                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Sudut Elevasi (θ)</span><span><span id="p-ang-lbl">45</span>°</span></div>
+                <input type="range" id="p-ang" min="15" max="80" step="5" value="45" oninput="updateSubLabUI()" class="w-full">
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="fireProjectile()" class="flex-1 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer">🚀 Luncurkan</button>
+                <button type="button" onclick="recordSubLabData('parabola')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat LKPD</button>
+            </div>
+                        </div>
+
+                        <div id="sublab-panel-gmb" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 2C: Gerak Melingkar Beraturan — Kecepatan Sudut (ω), Laju Linear (v) &amp; Percepatan Sentripetal (a_s)</p>
+                                <p>Uji jari-jari lintasan r dan frekuensi putar f untuk melihat hubungan v = ω·r dan a_s = v²/r.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Jari-jari Lintasan (r)</span><span><span id="gmb-r-lbl">2.0</span> m</span></div>
+                                <input type="range" id="gmb-r" min="0.5" max="5.0" step="0.5" value="2.0" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Frekuensi Putar (f)</span><span><span id="gmb-f-lbl">2.0</span> Hz</span></div>
+                                <input type="range" id="gmb-f" min="0.5" max="5.0" step="0.5" value="2.0" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <button type="button" onclick="recordSubLabData('gmb')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 2C</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: E-LKPD SESUAI SINTAKS PBL / PjBL -->
+        <section id="tab-lkpd" class="tab-content hidden space-y-6">
+            <div id="printable-lkpd" class="space-y-6">
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-pastel-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">E-LKPD Per Subbab Berbasis Sintaks Lengkap • STEM</span>
+                            <h2 class="font-heading font-bold text-2xl text-gray-900">E-LKPD Per Subbab (Memuat Seluruh Tahapan Sintaks)</h2>
+                            <p class="text-xs sm:text-sm text-gray-600">Pilih tab LKPD subbab di bawah. Setiap LKPD subbab memuat seluruh tahapan sintaks pembelajaran beserta tabel data Virtual Lab yang tersambung.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button onclick="submitLKPDToTeacher(false)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Semua LKPD Bab Ini
+                            </button>
+                            <button onclick="submitLKPDToTeacher(true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i> Simpan &amp; Unduh (.JSON)
+                            </button>
+                            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-pastel-50/70 p-4 rounded-xl border border-pastel-100">
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Nama Siswa <span class="text-rose-500">*</span></label><input type="text" id="lkpd-nama" placeholder="Nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label><input type="text" id="lkpd-kelas" placeholder="XI IPA 1" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">No. Absen</label><input type="text" id="lkpd-absen" placeholder="01" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Kelompok</label><input type="text" id="lkpd-kelompok" placeholder="Kelompok 1" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1 no-print">
+                        <button type="button" onclick="switchLKPDSheet('glbb')" id="lkpd-tab-glbb" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 2A: Gerak Lurus</button><button type="button" onclick="switchLKPDSheet('parabola')" id="lkpd-tab-parabola" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 2B: Gerak Partikel & Parabola</button><button type="button" onclick="switchLKPDSheet('gmb')" id="lkpd-tab-gmb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 2C: Gerak Melingkar</button>
+                    </div>
+                </div>
+
+                
+            <div id="lkpd-sheet-glbb" class=" space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">Sintaks PjBL Aktif</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Khusus Subbab + Sintaks Lengkap</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 2A (Sintaks PjBL Lengkap): Gerak Lurus (GLB & GLBB)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('glbb')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('glbb', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('glbb', true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow cursor-pointer">Unduh .JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 2A: Gerak Lurus):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">v0 (m/s)</th><th class="p-2 border border-pastel-200">a (m/s²)</th><th class="p-2 border border-pastel-200">t (s)</th><th class="p-2 border border-pastel-200">vt & s</th></tr></thead>
+                            <tbody id="lkpd-tbody-glbb" class="bg-white divide-y divide-pastel-100"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="space-y-3">
+                        
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 1 PjBL: Pertanyaan Mendasar</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rumuskan tantangan rekayasa proyek dan parameter fisika utama yang menentukan keberhasilan sistem. <span class="text-pastel-800 font-bold">(Fokus: analisis gerak lurus kendaraan & jarak pengereman/akselerasi).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 1 PjBL: Pertanyaan Mendasar" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 2 PjBL: Perencanaan Proyek</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rancang alat/bahan, sketsa teknis, dan perhitungan awal (dimensi, gaya, energi, atau efisiensi). <span class="text-pastel-800 font-bold">(Tuliskan persamaan vt = v0 + at dan s = v0t + ½at²).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 2 PjBL: Perencanaan Proyek" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 3 PjBL: Penyusunan Jadwal</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Susun rencana kerja bertahap (kalibrasi simulasi, perakitan, pengujian, dan evaluasi). <span class="text-pastel-800 font-bold">(Susun jadwal uji variasi percepatan positif, nol, dan negatif).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 3 PjBL: Penyusunan Jadwal" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 4 PjBL: Monitoring & Data Uji</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Catat data simulasi/uji coba ke tabel dan analisis penyimpangan atau kesesuaian dengan teori. <span class="text-pastel-800 font-bold">(Bandingkan jarak antartitik ticker saat a > 0, a = 0, dan a < 0).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 4 PjBL: Monitoring & Data Uji" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 5 PjBL: Pengujian Hasil</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Uji kinerja desain terhadap target/kriteria keberhasilan dan hitung besaran fisis akhirnya. <span class="text-pastel-800 font-bold">(Hitung jarak tempuh & kecepatan sesaat pada salah satu uji simulasi).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 5 PjBL: Pengujian Hasil" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 6 PjBL: Evaluasi Pengalaman</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Identifikasi kendala teknis, optimasi desain lanjutan, dan kesimpulan akhir proyek. <span class="text-pastel-800 font-bold">(Evaluasi pengaruh waktu reaksi & perlambatan terhadap keselamatan lalu lintas).</span></label>
+                    <textarea rows="2" data-sheet="glbb" data-step="Sintak 6 PjBL: Evaluasi Pengalaman" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                    </div>
+                </div>
+            </div>
         
-    <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-pink-600 space-y-4">
-        <h2 class="text-xl font-extrabold text-pink-900">Ringkasan Konsep &amp; Integrasi STEM</h2>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">Pada GLBB berlaku vt = v0 + at dan s = v0t + &frac12;at&sup2;. Pada gerak parabola, sumbu X merupakan GLB dan sumbu Y merupakan GLBB. Pada gerak melingkar beraturan berlaku v = &omega;R dan as = v&sup2;/R.</p>
-        <div class="bg-pink-50 border-l-4 border-pink-600 p-4 rounded-r-xl">
-            <h3 class="text-sm font-bold text-pink-900 uppercase tracking-wide mb-1">Integrasi STEM</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Science:</strong> Pola gerak lurus, proyektil, dan melingkar. <strong>Technology:</strong> Simulasi interaktif lintasan, vektor kecepatan, dan jarak henti. <strong>Engineering:</strong> Desain sudut peluncuran dan jarak aman pengereman. <strong>Mathematics:</strong> Persamaan kuadrat waktu, sudut elevasi, dan radian.</p>
-        </div>
-    </section>
+            <div id="lkpd-sheet-parabola" class="hidden space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">Sintaks PjBL Aktif</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Khusus Subbab + Sintaks Lengkap</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 2B (Sintaks PjBL Lengkap): Gerak Partikel & Lintasan Parabola</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('parabola')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('parabola', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('parabola', true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow cursor-pointer">Unduh .JSON</button>
+                        </div>
+                    </div>
 
-    <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-rose-600 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <h2 class="text-xl font-extrabold text-pink-900">Laboratorium Simulasi Interaktif Bab 2</h2>
-                <p class="text-xs sm:text-sm text-slate-600">Gunakan kontrol dan tab di dalam simulasi berikut untuk bereksperimen langsung pada materi Kinematika Gerak.</p>
-            </div>
-            <a href="simulasi/simulasi_bab_2.html" target="_blank" class="bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all">Buka Layar Penuh ↗</a>
-        </div>
-        <div class="rounded-2xl overflow-hidden border-2 border-pink-200 bg-slate-900 shadow-inner">
-            <iframe src="simulasi/simulasi_bab_2.html" title="Simulasi Bab 2: Kinematika Gerak" class="w-full h-[760px] border-0 block" loading="lazy"></iframe>
-        </div>
-    </section>
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 2B: Gerak Partikel & Parabola):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">v0 (m/s)</th><th class="p-2 border border-pastel-200">Sudut θ</th><th class="p-2 border border-pastel-200">h_max (m)</th><th class="p-2 border border-pastel-200">x_max & t_tot</th></tr></thead>
+                            <tbody id="lkpd-tbody-parabola" class="bg-white divide-y divide-pastel-100"></tbody>
+                        </table>
+                    </div>
 
-    <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-pink-600 space-y-4">
-        <h2 class="text-xl font-extrabold text-pink-900">Aktivitas Pemecahan Masalah &amp; Refleksi STEM</h2>
-        <p class="text-xs sm:text-sm text-slate-600">Catat hasil eksperimen simulasi Bab 2 serta rancangan solusi pemecahan masalah Anda.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Peserta Didik</label>
-                <input type="text" id="nama_bab2" placeholder="Tuliskan nama lengkap" class="w-full px-3.5 py-2 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm">
+                    <div class="space-y-3">
+                        
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 1 PjBL: Pertanyaan Mendasar</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rumuskan tantangan rekayasa proyek dan parameter fisika utama yang menentukan keberhasilan sistem. <span class="text-pastel-800 font-bold">(Fokus: proyek pelontar partikel/bantuan logistik menuju sasaran).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 1 PjBL: Pertanyaan Mendasar" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 2 PjBL: Perencanaan Proyek</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rancang alat/bahan, sketsa teknis, dan perhitungan awal (dimensi, gaya, energi, atau efisiensi). <span class="text-pastel-800 font-bold">(Tuliskan komponen vx = v0 cos θ, vy = v0 sin θ − gt, h_max, dan x_max).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 2 PjBL: Perencanaan Proyek" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 3 PjBL: Penyusunan Jadwal</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Susun rencana kerja bertahap (kalibrasi simulasi, perakitan, pengujian, dan evaluasi). <span class="text-pastel-800 font-bold">(Rancang variasi sudut dan kecepatan awal untuk mencapai jarak target).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 3 PjBL: Penyusunan Jadwal" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 4 PjBL: Monitoring & Data Uji</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Catat data simulasi/uji coba ke tabel dan analisis penyimpangan atau kesesuaian dengan teori. <span class="text-pastel-800 font-bold">(Bandingkan tinggi puncak h_max dan jangkauan x_max pada sudut komplementer seperti 30° & 60°).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 4 PjBL: Monitoring & Data Uji" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 5 PjBL: Pengujian Hasil</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Uji kinerja desain terhadap target/kriteria keberhasilan dan hitung besaran fisis akhirnya. <span class="text-pastel-800 font-bold">(Hitung kecepatan total v = √(vx² + vy²) saat t = ½ t_puncak).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 5 PjBL: Pengujian Hasil" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 6 PjBL: Evaluasi Pengalaman</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Identifikasi kendala teknis, optimasi desain lanjutan, dan kesimpulan akhir proyek. <span class="text-pastel-800 font-bold">(Evaluasi penyimpangan lintasan pada kondisi nyata akibat hambatan udara).</span></label>
+                    <textarea rows="2" data-sheet="parabola" data-step="Sintak 6 PjBL: Evaluasi Pengalaman" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                    </div>
+                </div>
             </div>
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Ide / Rancangan Solusi STEM</label>
-                <input type="text" id="ide_bab2" placeholder="Tuliskan rancangan solusi berdasarkan simulasi" class="w-full px-3.5 py-2 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm">
+        
+
+
+            <div id="lkpd-sheet-gmb" class="hidden space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">STEM Terpadu</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Subbab 2C</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 2C: Gerak Melingkar Beraturan (GMB) &amp; Percepatan Sentripetal</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('gmb')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('gmb', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 2C: Gerak Melingkar):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">Jari-jari r (m)</th><th class="p-2 border border-pastel-200">Frekuensi f (Hz)</th><th class="p-2 border border-pastel-200">v (m/s)</th><th class="p-2 border border-pastel-200">a_s (m/s²)</th></tr></thead>
+                            <tbody id="lkpd-tbody-gmb" class="bg-white divide-y divide-pastel-100"><tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Analisis Konsep &amp; Penerapan STEM (Subbab 2C)</span>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800">Analisis bagaimana jari-jari lintasan $r$ dan frekuensi putar $f$ memengaruhi percepatan sentripetal $a_s = \omega^2 r$ pada desain tikungan jalan raya dan sentrifus!</label>
+                            <textarea rows="3" data-sheet="gmb" data-step="Analisis Subbab 2C: Gerak Melingkar" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, perhitungan, dan kesimpulan kelompokmu..."></textarea>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Analisis Variabel, Data Simulasi &amp; Kesimpulan</label>
-            <textarea id="analisis_bab2" rows="3" placeholder="Jelaskan hubungan variabel yang diamati pada simulasi Bab 2..." class="w-full px-3.5 py-2 rounded-xl border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"></textarea>
-        </div>
-        <button onclick="simpanRefleksi('bab2', 'emodul_xi_bab2')" class="bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">Simpan Catatan Aktivitas</button>
-        <div id="res_bab2" class="p-3.5 rounded-xl bg-pink-50 border border-pink-200 text-xs sm:text-sm font-medium text-pink-900">Belum ada catatan tersimpan untuk Bab 2.</div>
-        <div class="flex justify-between pt-4 border-t border-pink-100">
-            <a href="bab1_vektor.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all">← Sebelumnya</a>
-            <a href="bab3_hukum_newton.html" class="bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all">Berikutnya →</a>
-        </div>
-    </section>
-    
+
+                <!-- Unggah Gambar / Sketsa / File Laporan LKPD -->
+                <div class="glass-card rounded-2xl p-6 space-y-4 border-2 border-sky-200 bg-sky-50/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">Lampiran Bukti Kerja / Desain Prototipe</span>
+                            <h3 class="font-heading font-bold text-lg text-gray-900 mt-1">Unggah Gambar Sketsa, Foto Percobaan, atau File Proyek</h3>
+                            <p class="text-xs text-gray-600">Unggah foto sketsa rancangan prototipe, dokumentasi percobaan, atau dokumen pendukung (PNG, JPG, PDF, DOCX).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-sky-300 rounded-2xl bg-white hover:bg-sky-50 cursor-pointer transition text-center space-y-2">
+                            <i data-lucide="image-plus" class="w-8 h-8 text-sky-600"></i>
+                            <span class="text-xs sm:text-sm font-bold text-sky-900">Klik untuk Memilih Gambar / File</span>
+                            <span class="text-[11px] text-gray-500">Format: JPG, PNG, WEBP, PDF, DOCX (Maks. 5 MB)</span>
+                            <input type="file" id="lkpd-file-upload" accept="image/*,.pdf,.doc,.docx" onchange="handleLKPDFileUpload(event)" class="hidden">
+                        </label>
+                        <div id="lkpd-upload-preview-box" class="p-4 rounded-2xl bg-white border border-sky-200 min-h-[130px] flex flex-col items-center justify-center text-center">
+                            <p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: ASESMEN & KUIS -->
+        <section id="tab-asesmen" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Evaluasi Formatif & Sumatif</span>
+                    <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Kinematika Gerak Lurus & Parabola</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
+                </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('glbb')" id="quiz-subtab-glbb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 2A: Gerak Lurus</button><button type="button" onclick="switchQuizSubbab('parabola')" id="quiz-subtab-parabola" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 2B: Gerak Parabola</button><button type="button" onclick="switchQuizSubbab('gmb')" id="quiz-subtab-gmb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 2C: Gerak Melingkar</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
+                <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
+                    <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
+                    <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
+                <div id="mcq-container" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian B: Isian Singkat (10 Soal)</h3>
+                <div id="short-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="gradeAndSubmitQuiz(false)" class="px-6 py-3 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="check-square" class="w-4 h-4"></i> Periksa & Kirim Nilai ke Rekap Guru
+                    </button>
+                    <button onclick="gradeAndSubmitQuiz(true)" class="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Periksa & Unduh File Nilai (.JSON)
+                    </button>
+                    <button onclick="resetObjectiveQuiz()" class="px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm cursor-pointer">Ulangi Kuis</button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3"><h3 class="font-heading font-bold text-lg text-gray-900">Bagian C: Latihan Uraian Hitungan</h3><span class="text-xs font-semibold text-pastel-700">Pembahasan otomatis muncul setelah klik "Periksa &amp; Kirim Nilai ke Rekap Guru"</span></div>
+                <div id="essay-container" class="space-y-4"></div>
+            </div>
+            
+            <div id="adaptive-kkm-panel" class="hidden space-y-6">
+                <div id="remedial-box" class="hidden rounded-3xl bg-rose-50/90 border-2 border-rose-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">🔁 FITUR REMEDIAL OTOMATIS (Skor di bawah KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-rose-800">Wajib diselesaikan untuk perbaikan nilai</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-rose-950">Modul Remedial Kinematika (Skor < KKM)</h3>
+                    <p class="text-xs sm:text-sm text-gray-800"><strong>Fokus Perbaikan:</strong> Penguatan GLBB dan komponen kecepatan gerak parabola ($v_x = v_0\cos\theta$).</p>
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-200 text-xs text-gray-700">
+                        <strong class="text-rose-700">💡 Ringkasan & Tips Rumus:</strong> Di titik tertinggi parabola, $v_y = 0$, sedangkan $v_x = v_0\cos\theta$ tetap.
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Soal Remedial: Sebuah benda dilempar dengan kecepatan awal $v_0 = 40\text{ m/s}$ pada sudut elevasi $60^\circ$. Berapakah komponen kecepatan horizontal ($v_x$) benda tersebut? (cos 60° = 0,5)</p>
+                        <input type="text" id="remedial-ans-inp" placeholder="Ketik jawaban remedialmu..." class="w-full px-3.5 py-2 rounded-xl border border-rose-300 text-xs sm:text-sm">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="submitRemedialWork()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow cursor-pointer">
+                                Periksa & Kirim Tugas Remedial ke Guru
+                            </button>
+                        </div>
+                        <p id="remedial-fb" class="text-xs font-bold hidden"></p>
+                    </div>
+                </div>
+
+                <div id="pengayaan-box" class="hidden rounded-3xl bg-emerald-50/90 border-2 border-emerald-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">🚀 FITUR PENGAYAAN OTOMATIS (Skor &ge; KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-emerald-800">Tantangan analisis STEM tingkat lanjut</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-emerald-950">Tantangan Pengayaan STEM Kinematika (Skor ≥ KKM)</h3>
+                    <p class="text-xs sm:text-sm text-gray-800"><strong>Topik Pengayaan:</strong> Analisis gerak setengah parabola dari ketinggian tertentu.</p>
+                    <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Sebuah paket bantuan dijatuhkan mendatar dari drone berkecepatan $20\text{ m/s}$ pada ketinggian $45\text{ m}$ ($g = 10\text{ m/s}^2$). Berapa meter jarak mendatar yang ditempuh paket hingga menyentuh tanah?</p>
+                        <input type="text" id="pengayaan-ans-inp" placeholder="Ketik jawaban tantangan pengayaanmu..." class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 text-xs sm:text-sm">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="submitPengayaanWork()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">
+                                Periksa & Kirim Jawaban Pengayaan ke Guru
+                            </button>
+                        </div>
+                        <p id="pengayaan-fb" class="text-xs font-bold hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="bg-white border-t border-pink-100 py-5 text-center text-xs text-slate-500 mt-auto">
-        E-Modul Interaktif Fisika SMA Kelas XI • Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung
+    
+    <footer class="bg-white border-t border-pastel-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <div>
+                <p class="font-semibold text-gray-700">E-Modul Fisika Kelas XI SMA — Bab 2: Kinematika Gerak Lurus & Parabola (Kurikulum Merdeka Fase F)</p>
+                <p class="text-[11px] text-gray-400">Referensi Resmi: Buku Fisika SMA/MA Kelas XI Kemendikbudristek (Marianna Magdalena Radjawane dkk., 2022) & Halliday-Resnick</p>
+            </div>
+            <div class="text-left sm:text-right"><p class="font-bold text-pastel-800 mt-1">Dikembangkan oleh: Erna Wahyu Septianna • © 2026</p><p class="font-semibold text-pastel-700 mt-0.5">Program Studi Pendidikan Fisika • Universitas Lampung</p></div>
+        </div>
     </footer>
 
     <script>
-        function simpanRefleksi(babId, storageKey) {
-            const nama = document.getElementById('nama_' + babId)?.value.trim() || 'Peserta Didik';
-            const ide = document.getElementById('ide_' + babId)?.value.trim() || '';
-            const analisis = document.getElementById('analisis_' + babId)?.value.trim() || '';
-            const out = document.getElementById('res_' + babId);
-            if (!ide && !analisis) {
-                out.innerHTML = 'Silakan isi rancangan solusi STEM atau analisis masalah terlebih dahulu.';
-                return;
-            }
-            const payload = { nama, ide, analisis, waktu: new Date().toLocaleString('id-ID') };
-            localStorage.setItem(storageKey, JSON.stringify(payload));
-            out.innerHTML = `Tersimpan untuk <strong>${nama}</strong> (${payload.waktu})<br><strong>Rancangan STEM:</strong> ${ide || '-'}<br><strong>Analisis:</strong> ${analisis || '-'}`;
+        lucide.createIcons();
+        const CURRENT_BAB_LABEL = "Bab 2: Kinematika Gerak Lurus & Parabola";
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-pastel-700 text-white' };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
         }
+
+        
+    const STORAGE_KEY_STUDENT = 'emodul_fisika_xi_active_student';
+    const STORAGE_KEY_SUBMISSIONS = 'emodul_fisika_xi_submissions';
+    const STORAGE_KEY_WEBHOOK = 'emodul_fisika_xi_webhook_url';
+
+    function getActiveStudent() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT)) || { nama: '', kelas: '', kelompok: '', absen: '' }; }
+        catch (e) { return { nama: '', kelas: '', kelompok: '', absen: '' }; }
+    }
+    function saveActiveStudent(studentObj) {
+        localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify(studentObj));
+        syncStudentBadges();
+    }
+    function syncStudentBadges() {
+        const st = getActiveStudent();
+        const badgeEl = document.getElementById('active-student-badge');
+        if (badgeEl) {
+            if (st.nama) {
+                badgeEl.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-300"></i> <span>${st.nama} (${st.kelas || 'XI'})</span>`;
+            } else {
+                badgeEl.innerHTML = `<i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>`;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        const inpNama = document.getElementById('lkpd-nama');
+        const inpKelas = document.getElementById('lkpd-kelas');
+        const inpAbsen = document.getElementById('lkpd-absen');
+        const inpKelompok = document.getElementById('lkpd-kelompok');
+        if (inpNama && !inpNama.value && st.nama) inpNama.value = st.nama;
+        if (inpKelas && !inpKelas.value && st.kelas) inpKelas.value = st.kelas;
+        if (inpAbsen && !inpAbsen.value && st.absen) inpAbsen.value = st.absen;
+        if (inpKelompok && !inpKelompok.value && st.kelompok) inpKelompok.value = st.kelompok;
+    }
+    function openStudentModal() {
+        const st = getActiveStudent();
+        document.getElementById('modal-st-nama').value = st.nama || '';
+        document.getElementById('modal-st-kelas').value = st.kelas || 'XI IPA 1';
+        document.getElementById('modal-st-absen').value = st.absen || '';
+        document.getElementById('modal-st-kelompok').value = st.kelompok || '';
+        document.getElementById('student-modal').classList.remove('hidden');
+    }
+    function closeStudentModal() { document.getElementById('student-modal').classList.add('hidden'); }
+    function submitStudentModal(e) {
+        e.preventDefault();
+        const nama = document.getElementById('modal-st-nama').value.trim();
+        const kelas = document.getElementById('modal-st-kelas').value.trim();
+        const absen = document.getElementById('modal-st-absen').value.trim();
+        const kelompok = document.getElementById('modal-st-kelompok').value.trim();
+        if (!nama) { showToast('Nama lengkap siswa wajib diisi!', 'error'); return; }
+        saveActiveStudent({ nama, kelas, absen, kelompok });
+        closeStudentModal();
+        showToast(`Identitas tersimpan: ${nama} (${kelas})`, 'success');
+    }
+    function ensureStudentIdentity() {
+        const st = getActiveStudent();
+        const lkpdNama = document.getElementById('lkpd-nama')?.value.trim();
+        const lkpdKelas = document.getElementById('lkpd-kelas')?.value.trim();
+        const lkpdAbsen = document.getElementById('lkpd-absen')?.value.trim();
+        const lkpdKelompok = document.getElementById('lkpd-kelompok')?.value.trim();
+        const merged = {
+            nama: lkpdNama || st.nama,
+            kelas: lkpdKelas || st.kelas || 'XI Fase F',
+            absen: lkpdAbsen || st.absen,
+            kelompok: lkpdKelompok || st.kelompok
+        };
+        if (!merged.nama) {
+            openStudentModal();
+            showToast('Silakan isi Nama & Kelas terlebih dahulu sebelum mengirim rekapan!', 'error');
+            return null;
+        }
+        saveActiveStudent(merged);
+        return merged;
+    }
+    function getAllSubmissions() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS)) || []; }
+        catch (e) { return []; }
+    }
+    async function saveSubmissionRecord(record) {
+        const list = getAllSubmissions();
+        record.id = 'SUB-' + Date.now();
+        record.timestamp = new Date().toLocaleString('id-ID');
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(list));
+
+        const webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
+        if (webhookUrl) {
+            try {
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                });
+            } catch (err) {}
+        }
+        return record;
+    }
+    function exportSubmissionJSON(record) {
+        const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (record.nama || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const safeBab = (record.bab || 'FisikaXI').replace(/[^a-zA-Z0-9_-]/g, '_');
+        a.href = url;
+        a.download = `Rekap_${safeBab}_${safeName}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+
+        const STORAGE_KEY_KKM = 'emodul_fisika_xi_kkm';
+        function getKKM() {
+            const v = parseInt(localStorage.getItem(STORAGE_KEY_KKM), 10);
+            return (!isNaN(v) && v >= 0 && v <= 100) ? v : 75;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('tab-active'); btn.classList.add('tab-inactive'); });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove('tab-inactive'); activeBtn.classList.add('tab-active');
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            if (tabName === 'virtuallab') initSim();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function togglePemantik(id) { document.getElementById(`pemantik-ans-${id}`).classList.toggle('hidden'); }
+
+let labDataStore = { glbb: [], parabola: [], gmb: [] }, currentLab = 'glbb', animId = null, projT = 0, trailPoints = [], hitEffect = 0;
+        function switchSubLab(lid) {
+            currentLab = lid;
+            ['glbb', 'parabola', 'gmb'].forEach(k => {
+                document.getElementById('sublab-panel-' + k).classList.toggle('hidden', k !== lid);
+                const b = document.getElementById('sublab-btn-' + k);
+                if (b) b.className = (k === lid) ? 'px-3 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+            });
+            if (lid === 'glbb') {
+                document.getElementById('hud-lbl-1').textContent = 'Kecepatan Akhir (vt)';
+                document.getElementById('hud-lbl-2').textContent = 'Perpindahan (s)';
+                document.getElementById('hud-lbl-3').textContent = 'Rezim Kinematika';
+            } else if (lid === 'parabola') {
+                document.getElementById('hud-lbl-1').textContent = 'Tinggi Maks (h_max)';
+                document.getElementById('hud-lbl-2').textContent = 'Jarak Terjauh (x_max)';
+                document.getElementById('hud-lbl-3').textContent = 'Waktu Terbang (t)';
+            } else {
+                document.getElementById('hud-lbl-1').textContent = 'Kecepatan Sudut (ω)';
+                document.getElementById('hud-lbl-2').textContent = 'Kelajuan Linear (v)';
+                document.getElementById('hud-lbl-3').textContent = 'Percepatan a_s';
+            }
+            updateSubLabUI();
+        }
+        function openLabForSheet(lid) { switchTab('virtuallab'); switchSubLab(lid); }
+        function switchLKPDSheet(sid) {
+            ['glbb', 'parabola', 'gmb'].forEach(k => {
+                document.getElementById('lkpd-sheet-' + k).classList.toggle('hidden', k !== sid);
+                const b = document.getElementById('lkpd-tab-' + k);
+                if (b) b.className = (k === sid) ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+            });
+        }
+        function getGLVals() {
+            const v0 = parseFloat(document.getElementById('gl-v0').value), a = parseFloat(document.getElementById('gl-a').value), t = parseFloat(document.getElementById('gl-t').value);
+            document.getElementById('gl-v0-lbl').textContent = v0; document.getElementById('gl-a-lbl').textContent = a; document.getElementById('gl-t-lbl').textContent = t;
+            const vt = Math.max(0, v0 + a*t), s = v0*t + 0.5*a*t*t;
+            const jenis = a === 0 ? 'GLB (a=0)' : (a > 0 ? 'GLBB Dipercepat' : 'GLBB Diperlambat');
+            return { v0, a, t, vt, s, jenis };
+        }
+        function calcParabola() {
+            const v0 = parseFloat(document.getElementById('p-v0').value), ang = parseFloat(document.getElementById('p-ang').value);
+            document.getElementById('p-v0-lbl').textContent = v0; document.getElementById('p-ang-lbl').textContent = ang;
+            const rad = ang*Math.PI/180, g = 10;
+            const tTot = (2*v0*Math.sin(rad))/g, hMax = (v0*v0*Math.pow(Math.sin(rad),2))/(2*g), xMax = (v0*v0*Math.sin(2*rad))/g;
+            return { v0, ang, rad, g, tTot, hMax, xMax };
+        }
+        function getGMBVals() {
+            const r = parseFloat(document.getElementById('gmb-r').value), f = parseFloat(document.getElementById('gmb-f').value);
+            document.getElementById('gmb-r-lbl').textContent = r.toFixed(1); document.getElementById('gmb-f-lbl').textContent = f.toFixed(1);
+            const w = 2 * Math.PI * f, v = w * r, as = (v * v) / r;
+            return { r, f, w, v, as };
+        }
+        function updateSubLabUI() {
+            if (currentLab === 'glbb') {
+                const v = getGLVals();
+                document.getElementById('hud-1').textContent = `${v.vt.toFixed(1)} m/s`;
+                document.getElementById('hud-2').textContent = `${v.s.toFixed(1)} m`;
+                document.getElementById('hud-3').textContent = v.jenis;
+                drawGLPreview();
+            } else if (currentLab === 'parabola') {
+                const v = calcParabola();
+                document.getElementById('hud-1').textContent = `${v.hMax.toFixed(2)} m`;
+                document.getElementById('hud-2').textContent = `${v.xMax.toFixed(2)} m`;
+                document.getElementById('hud-3').textContent = `${v.tTot.toFixed(2)} s`;
+                drawParabolaPreview();
+            } else {
+                const v = getGMBVals();
+                document.getElementById('hud-1').textContent = `${v.w.toFixed(1)} rad/s`;
+                document.getElementById('hud-2').textContent = `${v.v.toFixed(1)} m/s`;
+                document.getElementById('hud-3').textContent = `${v.as.toFixed(1)} m/s²`;
+            }
+        }
+        let glTick = 0;
+        function drawGLPreview() {
+            glTick += 0.06;
+            const v = getGLVals(), canvas = document.getElementById('sim-canvas');
+            if (!canvas) return;
+            canvas.width = canvas.parentElement.clientWidth; canvas.height = 380;
+            const ctx = canvas.getContext('2d'), gy = 250;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, canvas.width, gy);
+            ctx.fillStyle = '#334155'; ctx.fillRect(0, gy, canvas.width, 130);
+
+            // Ticker tape dots per second
+            const trackW = canvas.width - 120;
+            for (let step = 0; step <= v.t; step++) {
+                const sStep = Math.max(0, v.v0*step + 0.5*v.a*step*step);
+                const maxS = Math.max(10, Math.abs(v.s));
+                const dx = 60 + Math.min(trackW, (sStep / maxS) * trackW);
+                ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(dx, gy + 24, 5 + 1.5*Math.sin(glTick*3 + step), 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center'; ctx.fillText(`${step}s`, dx, gy + 42);
+            }
+            const carX = 60 + Math.min(trackW, (Math.max(0, v.s) / Math.max(10, Math.abs(v.s))) * trackW);
+            ctx.fillStyle = '#e11d54'; ctx.fillRect(carX - 28, gy - 32, 56, 26);
+            ctx.fillStyle = '#fda4b8'; ctx.fillRect(carX - 16, gy - 44, 30, 14);
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(carX - 15, gy - 4, 8, 0, Math.PI*2); ctx.arc(carX + 15, gy - 4, 8, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'left';
+            ctx.fillText(`${v.jenis}: v0=${v.v0} m/s, a=${v.a} m/s², t=${v.t} s → vt=${v.vt.toFixed(1)} m/s, s=${v.s.toFixed(1)} m`, 20, 30);
+        }
+        function drawParabolaPreview(ballT = null) {
+            const {v0, rad, g, tTot, hMax, xMax} = calcParabola();
+            const canvas = document.getElementById('sim-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth; canvas.height = 380;
+            const ox = 55, oy = canvas.height - 44, scale = Math.min((canvas.width - 105) / 210, (canvas.height - 90) / 120);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, canvas.width, oy);
+            ctx.fillStyle = '#4ade80'; ctx.fillRect(0, oy, canvas.width, 44);
+
+            // Target marker
+            const tx = ox + 125 * scale;
+            ctx.fillStyle = '#e11d54'; ctx.fillRect(tx - 16, oy - 8, 32, 8);
+            ctx.fillStyle = '#88133a'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center'; ctx.fillText('🎯 Target 125m', tx, oy + 18);
+
+            // Peak height dashed line
+            const peakX = ox + (xMax/2) * scale, peakY = oy - hMax * scale;
+            ctx.strokeStyle = '#64748b'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(peakX, peakY); ctx.lineTo(peakX, oy); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#334155'; ctx.fillText(`h_max=${hMax.toFixed(1)}m`, peakX, peakY - 8);
+
+            // Full trajectory preview
+            ctx.strokeStyle = 'rgba(225,29,84,0.38)'; ctx.setLineDash([5,5]); ctx.lineWidth = 2; ctx.beginPath();
+            for (let t = 0; t <= tTot; t += 0.05) {
+                const x = v0*Math.cos(rad)*t, y = v0*Math.sin(rad)*t - 0.5*g*t*t;
+                if (t === 0) ctx.moveTo(ox + x*scale, oy - y*scale); else ctx.lineTo(ox + x*scale, oy - y*scale);
+            }
+            ctx.stroke(); ctx.setLineDash([]);
+
+            trailPoints.forEach(pt => { ctx.fillStyle = '#e11d54'; ctx.beginPath(); ctx.arc(ox + pt.x*scale, oy - pt.y*scale, 3.5, 0, Math.PI*2); ctx.fill(); });
+
+            const curT = ballT !== null ? ballT : 0;
+            const bx = v0*Math.cos(rad)*curT, by = Math.max(0, v0*Math.sin(rad)*curT - 0.5*g*curT*curT);
+            const sx = ox + bx*scale, sy = oy - by*scale - 5;
+            ctx.fillStyle = '#be1244'; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+            // Velocity components vx & vy
+            const vx = v0*Math.cos(rad), vy = v0*Math.sin(rad) - g*curT;
+            ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + vx*0.9, sy); ctx.stroke();
+            ctx.strokeStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - vy*0.9); ctx.stroke();
+
+            if (hitEffect > 0) { ctx.fillStyle = '#15803d'; ctx.font = 'bold 13px Inter'; ctx.fillText('🎉 TEPAT SASARAN!', tx, oy - 30); hitEffect--; }
+        }
+        function fireProjectile() {
+            if (animId) cancelAnimationFrame(animId);
+            projT = 0; trailPoints = []; hitEffect = 0;
+            const {v0, rad, g, tTot, xMax} = calcParabola();
+            function step() {
+                projT += 0.05;
+                if (projT >= tTot) { if (Math.abs(xMax - 125) <= 4.5) hitEffect = 22; drawParabolaPreview(tTot); return; }
+                trailPoints.push({ x: v0*Math.cos(rad)*projT, y: Math.max(0, v0*Math.sin(rad)*projT - 0.5*g*projT*projT) });
+                drawParabolaPreview(projT); animId = requestAnimationFrame(step);
+            }
+            animId = requestAnimationFrame(step);
+        }
+        function recordSubLabData(lid) {
+            if (lid === 'glbb') {
+                const v = getGLVals();
+                labDataStore.glbb.push({ v0: v.v0, a: v.a, t: v.t, info: `vt=${v.vt.toFixed(1)} m/s, s=${v.s.toFixed(1)} m` });
+                showToast('Data Gerak Lurus dicatat ke LKPD 2A!', 'success');
+            } else if (lid === 'parabola') {
+                const v = calcParabola();
+                labDataStore.parabola.push({ v0: v.v0, ang: v.ang, hMax: v.hMax.toFixed(2), info: `x=${v.xMax.toFixed(2)} m, t=${v.tTot.toFixed(2)} s` });
+                showToast('Data Gerak Parabola dicatat ke LKPD 2B!', 'success');
+            } else {
+                const v = getGMBVals();
+                labDataStore.gmb.push({ r: v.r.toFixed(1), f: v.f.toFixed(1), v: v.v.toFixed(1), as: v.as.toFixed(1) });
+                const tbGMB = document.getElementById('lkpd-tbody-gmb');
+                if (tbGMB) tbGMB.innerHTML = labDataStore.gmb.map((r, i) => `<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.r}</td><td class="p-2 border border-pastel-200">${r.f}</td><td class="p-2 border border-pastel-200 font-bold text-sky-700">${r.v}</td><td class="p-2 border border-pastel-200 font-bold text-emerald-700">${r.as}</td></tr>`).join('');
+                showToast('Data Gerak Melingkar dicatat ke LKPD 2C!', 'success');
+            }
+            renderLKPDTable();
+        }
+        function getSheetLabSummary(sid) {
+            const arr = labDataStore[sid] || [];
+            if (!arr.length) return 'Belum ada data dicatat';
+            return sid === 'glbb'
+                ? arr.map((r, i) => `#${i+1}: v0=${r.v0}m/s, a=${r.a}m/s², t=${r.t}s → ${r.info}`).join('; ')
+                : arr.map((r, i) => `#${i+1}: v0=${r.v0}m/s, θ=${r.ang}° → h_max=${r.hMax}m, ${r.info}`).join('; ');
+        }
+        function getSimSummaryText() { return `2A: ${getSheetLabSummary('glbb')} || 2B: ${getSheetLabSummary('parabola')}`; }
+        function renderLKPDTable() {
+            const tbG = document.getElementById('lkpd-tbody-glbb');
+            if (tbG) tbG.innerHTML = labDataStore.glbb.length ? labDataStore.glbb.map((r, i) => `<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.v0}</td><td class="p-2 border border-pastel-200">${r.a}</td><td class="p-2 border border-pastel-200">${r.t}</td><td class="p-2 border border-pastel-200 font-bold text-pastel-700">${r.info}</td></tr>`).join('') : '<tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr>';
+            const tbP = document.getElementById('lkpd-tbody-parabola');
+            if (tbP) tbP.innerHTML = labDataStore.parabola.length ? labDataStore.parabola.map((r, i) => `<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.v0}</td><td class="p-2 border border-pastel-200">${r.ang}°</td><td class="p-2 border border-pastel-200">${r.hMax}</td><td class="p-2 border border-pastel-200 font-bold text-emerald-700">${r.info}</td></tr>`).join('') : '<tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr>';
+        }
+        function loopBab2() { if (document.getElementById('sim-canvas') && !document.getElementById('tab-virtuallab').classList.contains('hidden') && !animId) { if (currentLab==='glbb') drawGLPreview(); else drawParabolaPreview(); } requestAnimationFrame(loopBab2); }
+        function initSim() { switchSubLab(currentLab); requestAnimationFrame(loopBab2); }
+
+        async function submitSingleLKPDSheet(sheetId, downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+            const inputs = Array.from(document.querySelectorAll(`.lkpd-syntax-input[data-sheet="${sheetId}"]`));
+            const syntaxResponses = inputs.map((ta) => `${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const labSummary = getSheetLabSummary(sheetId);
+            const ringkasan = `[LKPD Subbab - ${sheetId.toUpperCase()}]\n[Data Virtual Lab Terkait]: ${labSummary}\n\n[Isian Sintaks LKPD]:\n${syntaxResponses}`;
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: `E-LKPD (${sheetId.toUpperCase()})`, skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`LKPD Subbab (${sheetId.toUpperCase()}) milik ${st.nama} terkirim ke Rekap Guru!`, 'success');
+        }
+
+        async function submitLKPDToTeacher(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            const syntaxResponses = Array.from(document.querySelectorAll('.lkpd-syntax-input')).map((ta) => `[${(ta.dataset.sheet||'').toUpperCase()}] ${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const simText = getSimSummaryText();
+            const ringkasan = `[Data Virtual Lab Semua Subbab]: ${simText}\n\n[Lembar Kerja Per Subbab]:\n${syntaxResponses}`;
+
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'E-LKPD Sintaks', skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
+        }
+
+        let uploadedLKPDAttachment = null;
+        function handleLKPDFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const box = document.getElementById('lkpd-upload-preview-box');
+            const isImg = file.type.startsWith('image/');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedLKPDAttachment = {
+                    name: file.name,
+                    type: file.type || 'document',
+                    sizeKB: Math.round(file.size / 1024),
+                    dataUrl: isImg ? e.target.result : ''
+                };
+                if (isImg) {
+                    box.innerHTML = `
+                        <img src="${e.target.result}" alt="Pratinjau Unggahan" class="max-h-40 rounded-xl border border-sky-200 shadow-sm object-contain mb-2">
+                        <p class="text-xs font-bold text-emerald-700">✅ ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs">📄 ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</div>
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-1.5">✅ File siap dikirim bersama E-LKPD!</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                }
+                showToast(`Lampiran "${file.name}" berhasil dimuat!`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+        function clearLKPDAttachment() {
+            uploadedLKPDAttachment = null;
+            const inp = document.getElementById('lkpd-file-upload');
+            if (inp) inp.value = '';
+            document.getElementById('lkpd-upload-preview-box').innerHTML = '<p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>';
+        }
+
+        async function submitSingleLKPDSheet(sheetId, downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+            const inputs = Array.from(document.querySelectorAll(`.lkpd-syntax-input[data-sheet="${sheetId}"]`));
+            const syntaxResponses = inputs.map((ta) => `${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const labSummary = getSheetLabSummary(sheetId);
+            const ringkasan = `[LKPD Subbab - ${sheetId.toUpperCase()}]\n[Data Virtual Lab Terkait]: ${labSummary}\n\n[Isian LKPD]:\n${syntaxResponses}`;
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: `E-LKPD (${sheetId.toUpperCase()})`, skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`LKPD Subbab (${sheetId.toUpperCase()}) milik ${st.nama} terkirim ke Rekap Guru!`, 'success');
+        }
+
+        async function submitLKPDToTeacher(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            const syntaxResponses = Array.from(document.querySelectorAll('.lkpd-syntax-input')).map((ta) => `[${(ta.dataset.sheet||'').toUpperCase()}] ${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const simText = getSimSummaryText();
+            const ringkasan = `[Data Virtual Lab Semua Subbab]: ${simText}\n\n[Lembar Kerja Per Subbab]:\n${syntaxResponses}`;
+
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'E-LKPD Sintaks', skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
+        }
+
+        const mcqData = [{'q': '1. Pada gerak parabola, komponen kecepatan yang nilainya selalu tetap selama benda di udara adalah ....', 'options': ['Kecepatan vertikal', 'Kecepatan horizontal', 'Kecepatan total', 'Percepatan tangensial', 'Kecepatan sudut'], 'answer': 1}, {'q': '2. Di titik tertinggi lintasan gerak parabola, pernyataan yang benar adalah ....', 'options': ['$v_x = 0$ dan $v_y = 0$', '$v_y = 0$ dan $v_x = v_0 \\cos\\theta$', '$v_x = 0$ dan $v_y = v_0 \\sin\\theta$', 'Percepatan gravitasi nol', 'Energi kinetik nol'], 'answer': 1}, {'q': '3. Sudut elevasi yang menghasilkan jangkauan mendatar maksimum pada gerak parabola adalah ....', 'options': ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$75^\\circ$', '$90^\\circ$'], 'answer': 1}, {'q': '4. Sebuah bola ditendang dengan kecepatan awal $20\\text{ m/s}$ pada sudut $30^\\circ$ ($g = 10\\text{ m/s}^2$). Tinggi maksimum bola adalah ....', 'options': ['$5\\text{ m}$', '$10\\text{ m}$', '$15\\text{ m}$', '$20\\text{ m}$', '$40\\text{ m}$'], 'answer': 0}, {'q': '5. Gerak benda jatuh bebas merupakan contoh gerak lurus berubah beraturan dengan kecepatan awal ....', 'options': ['$0\\text{ m/s}$', '$5\\text{ m/s}$', '$9,8\\text{ m/s}$', '$10\\text{ m/s}$', 'Tak hingga'], 'answer': 0}, {'q': '6. Sebuah benda bergerak lurus beraturan (GLB) dengan kecepatan tetap $15\\text{ m/s}$ selama $8\\text{ s}$. Jarak yang ditempuhnya adalah ....', 'options': ['$120\\text{ m}$', '$23\\text{ m}$', '$7\\text{ m}$', '$60\\text{ m}$', '$240\\text{ m}$'], 'answer': 0}, {'q': '7. Mobil bergerak dari keadaan diam dengan percepatan tetap $4\\text{ m/s}^2$. Kecepatan mobil setelah $5\\text{ s}$ adalah ....', 'options': ['$20\\text{ m/s}$', '$9\\text{ m/s}$', '$50\\text{ m/s}$', '$10\\text{ m/s}$', '$40\\text{ m/s}$'], 'answer': 0}, {'q': '8. Buah kelapa jatuh bebas dari ketinggian $20\\text{ m}$ ($g = 10\\text{ m/s}^2$). Waktu yang diperlukan untuk sampai di tanah adalah ....', 'options': ['$2\\text{ s}$', '$4\\text{ s}$', '$1\\text{ s}$', '$10\\text{ s}$', '$0,5\\text{ s}$'], 'answer': 0}, {'q': '9. Batu dilempar vertikal ke atas dengan kecepatan awal $30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Tinggi maksimum yang dicapai batu adalah ....', 'options': ['$45\\text{ m}$', '$30\\text{ m}$', '$90\\text{ m}$', '$15\\text{ m}$', '$60\\text{ m}$'], 'answer': 0}, {'q': '10. Pasangan sudut elevasi berikut yang menghasilkan jarak jangkauan mendatar sama pada gerak parabola dengan kecepatan awal sama adalah ....', 'options': ['$30^\\circ$ dan $60^\\circ$', '$15^\\circ$ dan $45^\\circ$', '$30^\\circ$ dan $45^\\circ$', '$60^\\circ$ dan $90^\\circ$', '$20^\\circ$ dan $50^\\circ$'], 'answer': 0}, {'q': '11. Sebuah roda berputar beraturan dengan frekuensi $5\\text{ Hz}$. Kecepatan sudut roda tersebut adalah ....', 'options': ['$10\\pi\\text{ rad/s}$', '$5\\pi\\text{ rad/s}$', '$2,5\\pi\\text{ rad/s}$', '$20\\pi\\text{ rad/s}$', '$\\pi\\text{ rad/s}$'], 'answer': 0}, {'q': '12. Benda bergerak melingkar beraturan dengan kelajuan linear $6\\text{ m/s}$ pada lintasan berjari-jari $2\\text{ m}$. Percepatan sentripetalnya adalah ....', 'options': ['$18\\text{ m/s}^2$', '$12\\text{ m/s}^2$', '$3\\text{ m/s}^2$', '$36\\text{ m/s}^2$', '$9\\text{ m/s}^2$'], 'answer': 0}, {'q': '13. Kereta api A melaju ke timur dengan kecepatan $25\\text{ m/s}$ dan kereta api B melaju ke barat dengan kecepatan $15\\text{ m/s}$. Kelajuan relatif kereta A terhadap kereta B adalah ....', 'options': ['$40\\text{ m/s}$', '$10\\text{ m/s}$', '$25\\text{ m/s}$', '$15\\text{ m/s}$', '$5\\text{ m/s}$'], 'answer': 0}, {'q': '14. Pada gerak melingkar beraturan (GMB), besaran yang nilainya tetap tetapi arahnya selalu berubah adalah ....', 'options': ['Kecepatan linear', 'Periode', 'Frekuensi', 'Laju sudut', 'Jari-jari lintasan'], 'answer': 0}, {'q': '15. Kemiringan (gradien) garis pada grafik posisi terhadap waktu ($x-t$) menyatakan besaran ....', 'options': ['Kecepatan', 'Percepatan', 'Perpindahan', 'Jarak total', 'Gaya'], 'answer': 0}];
+        const shortAnswerData = [{'q': '1. Lintasan gerak peluru yang dipengaruhi gravitasi berbentuk ....', 'keys': ['parabola', 'melengkung'], 'hint': 'parabola'}, {'q': '2. Gerak pada sumbu horizontal ($X$) gerak parabola bersifat ....', 'keys': ['glb', 'gerak lurus beraturan'], 'hint': 'GLB'}, {'q': '3. Gerak pada sumbu vertikal ($Y$) gerak parabola bersifat ....', 'keys': ['glbb', 'gerak lurus berubah beraturan'], 'hint': 'GLBB'}, {'q': '4. Komponen kecepatan vertikal di titik puncak bernilai ....', 'keys': ['0', 'nol'], 'hint': '0'}, {'q': '5. Percepatan yang selalu bekerja ke arah pusat bumi pada gerak parabola adalah percepatan ....', 'keys': ['gravitasi'], 'hint': 'gravitasi'}, {'q': '6. Waktu total di udara sama dengan .... kali waktu mencapai puncak.', 'keys': ['2', 'dua'], 'hint': '2'}, {'q': '7. Sudut $30^\\circ$ memiliki jarak jangkauan yang sama dengan sudut .... derajat.', 'keys': ['60'], 'hint': '60'}, {'q': '8. Satuan SI untuk percepatan adalah ....', 'keys': ['m/s^2', 'm/s2', 'meter per sekon kuadrat'], 'hint': 'm/s²'}, {'q': '9. Kemiringan grafik kecepatan terhadap waktu ($v-t$) menyatakan nilai ....', 'keys': ['percepatan'], 'hint': 'percepatan'}, {'q': '10. Luas daerah di bawah grafik kecepatan terhadap waktu ($v-t$) menyatakan nilai ....', 'keys': ['jarak', 'perpindahan'], 'hint': 'perpindahan / jarak'}];
+        const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Sebuah peluru ditembakkan dengan kecepatan awal $40\\text{ m/s}$ dan sudut elevasi $30^\\circ$ ($g = 10\\text{ m/s}^2$). Hitung waktu untuk mencapai titik tertinggi dan tinggi maksimumnya!', 'solution': '$t_{puncak} = \\mathbf{2\\text{ s}}$, $h_{\\max} = \\mathbf{20\\text{ m}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Berapakah jangkauan terjauh bola yang ditendang dengan kecepatan $20\\text{ m/s}$ dan sudut elevasi $45^\\circ$ ($g = 10\\text{ m/s}^2$)?', 'solution': '$x_{\\max} = \\frac{20^2 \\sin 90^\\circ}{10} = \\mathbf{40\\text{ m}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Sebuah mobil bergerak dengan kecepatan $10\\text{ m/s}$, dipercepat $2\\text{ m/s}^2$ selama $5\\text{ s}$. Tentukan kecepatan akhir dan jarak tempuhnya!', 'solution': '$v_t = \\mathbf{20\\text{ m/s}}$, $s = \\mathbf{75\\text{ m}}$'}];
+
+        function initQuizUI() {
+            const mcqBox = document.getElementById('mcq-container');
+            mcqData.forEach((item, i) => {
+                const optsHtml = item.options.map((opt, optIdx) => `
+                    <label id="mcq-lbl-${i}-${optIdx}" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-pastel-100 bg-white hover:bg-pastel-50 cursor-pointer text-xs sm:text-sm transition">
+                        <input type="radio" name="mcq-${i}" value="${optIdx}" class="w-4 h-4 accent-pastel-600">
+                        <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
+                    </label>
+                `).join('');
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+            });
+            const shortBox = document.getElementById('short-container');
+            shortAnswerData.forEach((item, i) => {
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+            });
+            const essayBox = document.getElementById('essay-container');
+            essayData.forEach((item, i) => {
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+            });
+        }
+        async function gradeAndSubmitQuiz(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
+                const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
+                const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
+                item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
+                if (selected && parseInt(selected.value) === item.answer) {
+                    scorePoints++; document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-emerald-700'; fb.textContent = '✅ Jawaban Benar!';
+                } else {
+                    if (selected) document.getElementById(`mcq-lbl-${i}-${selected.value}`).classList.add('border-rose-400', 'bg-rose-50');
+                    document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
+                }
+            });
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
+                const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
+                const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
+                const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
+                if (isMatch) {
+                    scorePoints++; inp.classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-[11px] font-bold text-emerald-700'; fb.textContent = `✅ Tepat! (${item.hint})`;
+                } else {
+                    inp.classList.add('border-rose-400', 'bg-rose-50');
+                    fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
+                }
+            });
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
+            document.getElementById('total-score-card').classList.remove('hidden');
+            document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
+
+            activeIdx.essay.forEach((i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.remove('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    bdg.textContent = '✅ Pembahasan Terbuka';
+                }
+            });
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+            }
+
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+
+            const kkmVal = getKKM();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = kkmVal);
+            document.getElementById('adaptive-kkm-panel').classList.remove('hidden');
+            if (finalScore < kkmVal) {
+                document.getElementById('remedial-box').classList.remove('hidden');
+                document.getElementById('pengayaan-box').classList.add('hidden');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+            } else {
+                document.getElementById('pengayaan-box').classList.remove('hidden');
+                document.getElementById('remedial-box').classList.add('hidden');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+            }
+        }
+        function resetObjectiveQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            shortAnswerData.forEach((_, i) => { const inp = document.getElementById(`short-inp-${i}`); inp.value = ''; inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'); document.getElementById(`short-fb-${i}`).classList.add('hidden'); });
+            mcqData.forEach((item, i) => { document.getElementById(`mcq-fb-${i}`).classList.add('hidden'); item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50')); });
+            document.getElementById('total-score-card').classList.add('hidden');
+            essayData.forEach((_, i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.add('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500';
+                    bdg.textContent = '🔒 Pembahasan terbuka setelah kirim nilai';
+                }
+            });
+        }
+        function toggleEssaySolution(idx) {
+            const sol = document.getElementById(`essay-sol-${idx}`); sol.classList.toggle('hidden');
+            if (window.renderMathInElement) renderMathInElement(sol, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        }
+
+        const remKeys = ['20', '20 m/s'], remHint = '20 m/s (40 × 0,5 = 20 m/s)';
+        const enrKeys = ['60', '60 m', '60 meter'], enrHint = '60 m (t = √(2×45/10) = 3 s; x = 20 × 3 = 60 m)';
+        async function submitRemedialWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const ans = document.getElementById('remedial-ans-inp').value.trim().toLowerCase();
+            const fb = document.getElementById('remedial-fb'); fb.classList.remove('hidden');
+            const ok = remKeys.some(k => ans === k || (ans.length > 0 && ans.includes(k)));
+            fb.className = ok ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-700';
+            fb.textContent = ok ? `✅ Jawaban remedial tepat! (${remHint})` : `❌ Belum tepat. Kunci & pembahasan: ${remHint}`;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Remedial', skor: ok ? getKKM() : 65,
+                ringkasan: `Jawaban Remedial: "${ans || '(kosong)'}" | Status Benar: ${ok ? 'Ya' : 'Perlu Bimbingan'}`
+            });
+            showToast('Tugas remedial terkirim ke Portal Guru!', 'success');
+        }
+        async function submitPengayaanWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const ans = document.getElementById('pengayaan-ans-inp').value.trim().toLowerCase();
+            const fb = document.getElementById('pengayaan-fb'); fb.classList.remove('hidden');
+            const ok = enrKeys.some(k => ans === k || (ans.length > 0 && ans.includes(k)));
+            fb.className = ok ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-amber-800';
+            fb.textContent = ok ? `🌟 Hebat! Tantangan pengayaan terjawab tepat! (${enrHint})` : `💡 Pembahasan pengayaan: ${enrHint}`;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Pengayaan', skor: 100,
+                ringkasan: `Jawaban Pengayaan STEM: "${ans || '(kosong)'}" | Status Benar: ${ok ? 'Ya' : 'Tercatat'}`
+            });
+            showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
+        }
+    
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'glbb', 'label': 'Asesmen 2A: Gerak Lurus', 'title': 'Subbab 2A: Kinematika Gerak Lurus (GLB, GLBB & Gerak Relatif)', 'mcq_idx': [4, 5, 6, 7, 8, 12, 14], 'short_idx': [7, 8, 9], 'essay_idx': [2]}, {'id': 'parabola', 'label': 'Asesmen 2B: Gerak Parabola', 'title': 'Subbab 2B: Kinematika Gerak Parabola', 'mcq_idx': [0, 1, 2, 3, 9], 'short_idx': [0, 1, 2, 3, 4, 5, 6], 'essay_idx': [0, 1]}, {'id': 'gmb', 'label': 'Asesmen 2C: Gerak Melingkar', 'title': 'Subbab 2C: Gerak Melingkar Beraturan (GMB)', 'mcq_idx': [10, 11, 13], 'short_idx': [], 'essay_idx': []}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
+        window.onload = function() {
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            renderLKPDTable();
+            initQuizUI();
+            switchQuizSubbab('all');
+            initSim();
+            if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        };
     </script>
 </body>
 </html>
