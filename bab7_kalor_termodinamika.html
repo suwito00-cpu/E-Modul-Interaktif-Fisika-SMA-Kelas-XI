@@ -620,6 +620,11 @@
                     <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Suhu, Kalor & Hukum Termodinamika</h2>
                     <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
                 </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('kalor')" id="quiz-subtab-kalor" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 7A: Suhu & Kalor</button><button type="button" onclick="switchQuizSubbab('termodinamika')" id="quiz-subtab-termodinamika" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 7B: Termodinamika</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
                 <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
                     <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
                     <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
@@ -627,7 +632,7 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 space-y-5">
-                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
                 <div id="mcq-container" class="space-y-4"></div>
             </div>
 
@@ -1095,7 +1100,7 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
             showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
         }
 
-        const mcqData = [{'q': '1. Satuan kalor dalam Sistem Internasional (SI) adalah ....', 'options': ['Kalori', 'Joule', 'Watt', 'Kelvin', 'Pascal'], 'answer': 1}, {'q': '2. Perpindahan kalor yang disertai dengan perpindahan partikel-partikel zat perantaranya disebut ....', 'options': ['Konduksi', 'Konveksi', 'Radiasi', 'Isolasi', 'Sublimasi'], 'answer': 1}, {'q': '3. Kalor yang diperlukan untuk menaikkan suhu $2\\text{ kg}$ air ($c = 4200\\text{ J/kg}^\\circ\\text{C}$) sebesar $10^\\circ\\text{C}$ adalah ....', 'options': ['$4.200\\text{ J}$', '$8.400\\text{ J}$', '$42.000\\text{ J}$', '$84.000\\text{ J}$', '$420.000\\text{ J}$'], 'answer': 3}, {'q': '4. Proses termodinamika yang berlangsung pada suhu tetap disebut proses ....', 'options': ['Isobarik', 'Isokhorik', 'Isotermik', 'Adiabatik', 'Isoelektronik'], 'answer': 2}, {'q': '5. Pada proses isokhorik (volume tetap), usaha luar yang dilakukan oleh gas ideal bernilai ....', 'options': ['Maksimum', 'Nol', 'Negatif', 'Sama dengan kalor', 'Tak hingga'], 'answer': 1}];
+        const mcqData = [{'q': '1. Satuan kalor dalam Sistem Internasional (SI) adalah ....', 'options': ['Kalori', 'Joule', 'Watt', 'Kelvin', 'Pascal'], 'answer': 1}, {'q': '2. Perpindahan kalor yang disertai dengan perpindahan partikel-partikel zat perantaranya disebut ....', 'options': ['Konduksi', 'Konveksi', 'Radiasi', 'Isolasi', 'Sublimasi'], 'answer': 1}, {'q': '3. Kalor yang diperlukan untuk menaikkan suhu $2\\text{ kg}$ air ($c = 4200\\text{ J/kg}^\\circ\\text{C}$) sebesar $10^\\circ\\text{C}$ adalah ....', 'options': ['$4.200\\text{ J}$', '$8.400\\text{ J}$', '$42.000\\text{ J}$', '$84.000\\text{ J}$', '$420.000\\text{ J}$'], 'answer': 3}, {'q': '4. Proses termodinamika yang berlangsung pada suhu tetap disebut proses ....', 'options': ['Isobarik', 'Isokhorik', 'Isotermik', 'Adiabatik', 'Isoelektronik'], 'answer': 2}, {'q': '5. Pada proses isokhorik (volume tetap), usaha luar yang dilakukan oleh gas ideal bernilai ....', 'options': ['Maksimum', 'Nol', 'Negatif', 'Sama dengan kalor', 'Tak hingga'], 'answer': 1}, {'q': '6. Kalor yang diperlukan untuk meleburkan $2\\text{ kg}$ es pada suhu $0^\\circ\\text{C}$ menjadi air $0^\\circ\\text{C}$ ($L_{\\text{lebur}} = 334\\text{ kJ/kg}$) adalah ....', 'options': ['$668\\text{ kJ}$', '$167\\text{ kJ}$', '$334\\text{ kJ}$', '$66,8\\text{ kJ}$', '$1336\\text{ kJ}$'], 'answer': 0}, {'q': '7. Suhu $27^\\circ\\text{C}$ apabila dikonversi ke dalam skala suhu mutlak Kelvin adalah ....', 'options': ['$300\\text{ K}$', '$246\\text{ K}$', '$273\\text{ K}$', '$327\\text{ K}$', '$27\\text{ K}$'], 'answer': 0}, {'q': '8. Sebatang logam panjang mula-mula $2\\text{ m}$ dipanaskan sehingga suhunya naik $50^\\circ\\text{C}$. Jika koefisien muai panjang logam $1,2 \\times 10^{-5}/^\\circ\\text{C}$, pertambahan panjangnya adalah ....', 'options': ['$1,2\\text{ mm}$', '$0,6\\text{ mm}$', '$12\\text{ mm}$', '$2,4\\text{ mm}$', '$0,12\\text{ mm}$'], 'answer': 0}, {'q': '9. Bagian dinding dalam termos air panas dilapisi kaca mengilap (perak) dengan tujuan utama untuk mencegah perpindahan kalor secara ....', 'options': ['Radiasi', 'Konduksi', 'Konveksi', 'Evaporasi', 'Sublimasi'], 'answer': 0}, {'q': '10. Pada proses isotermik ($T$ tetap) gas ideal, perubahan energi dalam gas ($\\Delta U$) bernilai ....', 'options': ['Nol', 'Positif maksimum', 'Negatif maksimum', 'Sama dengan dua kali usaha', 'Tak hingga'], 'answer': 0}, {'q': '11. Hukum Boyle menyatakan bahwa pada suhu tetap, tekanan gas ideal berbanding terbalik dengan ....', 'options': ['Volumenya', 'Jumlah molnya', 'Massa molekulnya', 'Konstanta gas umum', 'Suhu mutlaknya'], 'answer': 0}, {'q': '12. Suatu gas memuai secara isobarik pada tekanan tetap $2 \\times 10^5\\text{ Pa}$ dari volume $0,01\\text{ m}^3$ menjadi $0,03\\text{ m}^3$. Usaha yang dilakukan gas adalah ....', 'options': ['$4.000\\text{ J}$', '$2.000\\text{ J}$', '$6.000\\text{ J}$', '$8.000\\text{ J}$', '$400\\text{ J}$'], 'answer': 0}, {'q': '13. Besaran termodinamika yang menyatakan ukuran ketidakteraturan suatu sistem dan selalu meningkat pada proses alami ireversibel adalah ....', 'options': ['Entropi', 'Entalpi', 'Kapasitas kalor', 'Kalor jenis', 'Emisivitas'], 'answer': 0}, {'q': '14. Sebuah mesin kalor Carnot menyerap kalor $1000\\text{ J}$ dari reservoir panas dan membuang $600\\text{ J}$ ke reservoir dingin. Efisiensi mesin tersebut adalah ....', 'options': ['$40\\%$', '$60\\%$', '$50\\%$', '$25\\%$', '$75\\%$'], 'answer': 0}, {'q': '15. Sistem termodinamika yang tidak memungkinkan terjadinya pertukaran massa maupun energi dengan lingkungannya disebut sistem ....', 'options': ['Terisolir', 'Terbuka', 'Tertutup', 'Isobarik', 'Isotermik'], 'answer': 0}];
         const shortAnswerData = [{'q': '1. Energi panas yang berpindah dari benda bersuhu tinggi ke suhu rendah disebut ....', 'keys': ['kalor'], 'hint': 'kalor'}, {'q': '2. Satuan suhu mutlak dalam Sistem Internasional (SI) adalah ....', 'keys': ['kelvin', 'k'], 'hint': 'Kelvin'}, {'q': '3. Perpindahan kalor dari matahari ke bumi terjadi secara ....', 'keys': ['radiasi'], 'hint': 'radiasi'}, {'q': '4. Perubahan wujud dari padat langsung menjadi gas disebut ....', 'keys': ['menyublim', 'sublimasi'], 'hint': 'menyublim'}, {'q': '5. Asas Black menyatakan kalor lepas sama dengan kalor ....', 'keys': ['terima', 'diterima'], 'hint': 'terima'}, {'q': '6. Proses termodinamika pada tekanan tetap disebut ....', 'keys': ['isobarik'], 'hint': 'isobarik'}, {'q': '7. Proses termodinamika tanpa ada kalor masuk maupun keluar sistem disebut ....', 'keys': ['adiabatik'], 'hint': 'adiabatik'}, {'q': '8. Hukum I Termodinamika merupakan bentuk hukum kekekalan ....', 'keys': ['energi'], 'hint': 'energi'}, {'q': '9. Alat untuk mengukur kalor jenis suatu bahan disebut ....', 'keys': ['kalorimeter'], 'hint': 'kalorimeter'}, {'q': '10. Titik didih air pada tekanan $1\\text{ atm}$ adalah .... derajat Celcius.', 'keys': ['100'], 'hint': '100'}];
         const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Hitunglah kalor yang dibutuhkan untuk memanaskan $0,5\\text{ kg}$ air dari suhu $30^\\circ\\text{C}$ menjadi $80^\\circ\\text{C}$ jika kalor jenis air $4200\\text{ J/kg}^\\circ\\text{C}$!', 'solution': '$Q = 0,5 \\times 4200 \\times 50 = \\mathbf{105.000\\text{ J}} = \\mathbf{105\\text{ kJ}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Air bermassa $200\\text{ gram}$ bersuhu $80^\\circ\\text{C}$ dicampur dengan $300\\text{ gram}$ air bersuhu $30^\\circ\\text{C}$. Berapakah suhu akhir campuran tersebut?', 'solution': '$200(80 - T_c) = 300(T_c - 30) \\implies T_c = \\mathbf{50^\\circ\\text{C}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Suatu gas menyerap kalor sebesar $500\\text{ J}$ dan melakukan usaha luar sebesar $300\\text{ J}$. Hitunglah perubahan energi dalam gas tersebut!', 'solution': '$\\Delta U = 500 - 300 = \\mathbf{200\\text{ J}}$'}];
 
@@ -1108,23 +1113,26 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
                         <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
                     </label>
                 `).join('');
-                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
             });
             const shortBox = document.getElementById('short-container');
             shortAnswerData.forEach((item, i) => {
-                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
             });
             const essayBox = document.getElementById('essay-container');
             essayData.forEach((item, i) => {
-                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
             });
         }
         async function gradeAndSubmitQuiz(downloadFile = false) {
             const st = ensureStudentIdentity();
             if (!st) return;
 
-            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
-            mcqData.forEach((item, i) => {
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
                 const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
                 const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
                 item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
@@ -1137,7 +1145,8 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
                     fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
                 }
             });
-            shortAnswerData.forEach((item, i) => {
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
                 const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
                 const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
                 const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
@@ -1149,12 +1158,11 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
                     fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
                 }
             });
-            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
             document.getElementById('total-score-card').classList.remove('hidden');
             document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
 
-            // Automatically reveal Essay solutions after submission
-            essayData.forEach((_, i) => {
+            activeIdx.essay.forEach((i) => {
                 const sol = document.getElementById(`essay-sol-${i}`);
                 const bdg = document.getElementById(`essay-badge-${i}`);
                 if (sol) sol.classList.remove('hidden');
@@ -1167,11 +1175,14 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
                 renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
             }
 
-            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
             const rec = await saveSubmissionRecord({
                 nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
-                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
-                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
             });
             if (downloadFile) exportSubmissionJSON(rec);
 
@@ -1181,13 +1192,12 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
             if (finalScore < kkmVal) {
                 document.getElementById('remedial-box').classList.remove('hidden');
                 document.getElementById('pengayaan-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
             } else {
                 document.getElementById('pengayaan-box').classList.remove('hidden');
                 document.getElementById('remedial-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
             }
-    
         }
         function resetObjectiveQuiz() {
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -1240,11 +1250,74 @@ let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT =
             showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
         }
     
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'kalor', 'label': 'Asesmen 7A: Suhu & Kalor', 'title': 'Subbab 7A: Suhu, Kalor Jenis, Kalor Laten, Asas Black, Pemuaian & Perpindahan Kalor', 'mcq_idx': [0, 1, 2, 5, 6, 7, 8], 'short_idx': [0, 1, 2, 3, 4, 8, 9], 'essay_idx': [0, 1]}, {'id': 'termodinamika', 'label': 'Asesmen 7B: Termodinamika', 'title': 'Subbab 7B: Teori Kinetik Gas, Hukum I & II Termodinamika & Mesin Carnot', 'mcq_idx': [3, 4, 9, 10, 11, 12, 13, 14], 'short_idx': [5, 6, 7], 'essay_idx': [2]}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
         window.onload = function() {
             syncStudentBadges();
             document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
             renderLKPDTable();
             initQuizUI();
+            switchQuizSubbab('all');
             initSim();
             if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
         };

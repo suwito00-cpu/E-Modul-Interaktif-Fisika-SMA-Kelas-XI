@@ -681,6 +681,11 @@
                     <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Dinamika Gerak & Hukum Newton</h2>
                     <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
                 </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('h1')" id="quiz-subtab-h1" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 3A: Hukum I Newton</button><button type="button" onclick="switchQuizSubbab('h2')" id="quiz-subtab-h2" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 3B: Hukum II Newton</button><button type="button" onclick="switchQuizSubbab('h3')" id="quiz-subtab-h3" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 3C: Hukum III Newton</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
                 <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
                     <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
                     <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
@@ -688,7 +693,7 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 space-y-5">
-                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
                 <div id="mcq-container" class="space-y-4"></div>
             </div>
 
@@ -1189,7 +1194,7 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
             showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
         }
 
-        const mcqData = [{'q': '1. Hukum yang menyatakan benda tetap diam atau GLB kecuali dipengaruhi gaya luar adalah ....', 'options': ['Hukum Newton I', 'Hukum Newton II', 'Hukum Newton III', 'Hukum Gravitasi', 'Hukum Usaha'], 'answer': 0}, {'q': '2. Rumus Hukum Newton II adalah ....', 'options': ['$F = m / a$', '$F = m \\times a$', '$F = a / m$', '$F = m + a$', '$F = m - a$'], 'answer': 1}, {'q': '3. Satuan gaya dalam Sistem Internasional (SI) adalah ....', 'options': ['Joule', 'Watt', 'Newton', 'Pascal', 'Meter'], 'answer': 2}, {'q': '4. Gaya gesek kinetis bekerja dengan arah yang selalu ....', 'options': ['Searah gerak benda', 'Berlawanan arah gerak benda', 'Menuju pusat bumi', 'Tegak lurus bidang', 'Ke atas'], 'answer': 1}, {'q': '5. Contoh penerapan Hukum Newton III dalam kehidupan sehari-hari adalah ....', 'options': ['Bola diam di lantai', 'Mobil melaju konstan', 'Roket menyemburkan gas ke bawah dan meluncur ke atas', 'Buku jatuh bebas', 'Air mendidih'], 'answer': 2}];
+        const mcqData = [{'q': '1. Hukum yang menyatakan benda tetap diam atau GLB kecuali dipengaruhi gaya luar adalah ....', 'options': ['Hukum Newton I', 'Hukum Newton II', 'Hukum Newton III', 'Hukum Gravitasi', 'Hukum Usaha'], 'answer': 0}, {'q': '2. Rumus Hukum Newton II adalah ....', 'options': ['$F = m / a$', '$F = m \\times a$', '$F = a / m$', '$F = m + a$', '$F = m - a$'], 'answer': 1}, {'q': '3. Satuan gaya dalam Sistem Internasional (SI) adalah ....', 'options': ['Joule', 'Watt', 'Newton', 'Pascal', 'Meter'], 'answer': 2}, {'q': '4. Gaya gesek kinetis bekerja dengan arah yang selalu ....', 'options': ['Searah gerak benda', 'Berlawanan arah gerak benda', 'Menuju pusat bumi', 'Tegak lurus bidang', 'Ke atas'], 'answer': 1}, {'q': '5. Contoh penerapan Hukum Newton III dalam kehidupan sehari-hari adalah ....', 'options': ['Bola diam di lantai', 'Mobil melaju konstan', 'Roket menyemburkan gas ke bawah dan meluncur ke atas', 'Buku jatuh bebas', 'Air mendidih'], 'answer': 2}, {'q': '6. Balok bermassa $10\\text{ kg}$ diam di atas bidang datar kasar dengan koefisien gesek statis $\\mu_s = 0,4$ ($g = 10\\text{ m/s}^2$). Gaya gesek statis maksimumnya adalah ....', 'options': ['$40\\text{ N}$', '$4\\text{ N}$', '$100\\text{ N}$', '$25\\text{ N}$', '$10\\text{ N}$'], 'answer': 0}, {'q': '7. Benda bermassa $4\\text{ kg}$ berada pada bidang miring licin dengan sudut kemiringan $30^\\circ$ ($g = 10\\text{ m/s}^2$). Besar gaya normal yang bekerja pada benda adalah ....', 'options': ['$20\\sqrt{3}\\text{ N}$', '$20\\text{ N}$', '$40\\text{ N}$', '$10\\sqrt{3}\\text{ N}$', '$40\\sqrt{3}\\text{ N}$'], 'answer': 0}, {'q': '8. Mobil bermassa $1000\\text{ kg}$ menikung pada jalan datar berjari-jari $25\\text{ m}$ dengan kelajuan $10\\text{ m/s}$. Gaya sentripetal yang diperlukan adalah ....', 'options': ['$4.000\\text{ N}$', '$400\\text{ N}$', '$250\\text{ N}$', '$10.000\\text{ N}$', '$2.500\\text{ N}$'], 'answer': 0}, {'q': '9. Penerjun payung yang jatuh di udara akhirnya mencapai kecepatan terminal yang konstan ketika ....', 'options': ['Gaya hambat udara sama dengan gaya berat', 'Gaya gravitasi menjadi nol', 'Massa penerjun berkurang', 'Gaya normal lebih besar dari berat', 'Percepatan sama dengan $g$'], 'answer': 0}, {'q': '10. Benda bermassa $2\\text{ kg}$ bergerak dengan kecepatan $6\\text{ m/s}$. Besar momentum linear benda tersebut adalah ....', 'options': ['$12\\text{ kg}\\cdot\\text{m/s}$', '$3\\text{ kg}\\cdot\\text{m/s}$', '$8\\text{ kg}\\cdot\\text{m/s}$', '$36\\text{ kg}\\cdot\\text{m/s}$', '$4\\text{ kg}\\cdot\\text{m/s}$'], 'answer': 0}, {'q': '11. Penggunaan kantung udara (airbag) pada mobil bertujuan mengurangi gaya benturan pada pengemudi dengan cara ....', 'options': ['Memperlama selang waktu kontak tumbukan', 'Memperbesar perubahan momentum', 'Memperkecil massa pengemudi', 'Menghilangkan energi kinetik sebelum tabrakan', 'Mempercepat waktu berhenti'], 'answer': 0}, {'q': '12. Pada peristiwa tumbukan lenting sempurna antara dua bola, nilai koefisien restitusinya ($e$) adalah ....', 'options': ['$1$', '$0$', '$0,5$', '$-1$', '$2$'], 'answer': 0}, {'q': '13. Dua benda bertumbukan dan setelah tumbukan kedua benda bergerak menyatu bersama-sama. Jenis tumbukan tersebut adalah ....', 'options': ['Tidak lenting sama sekali ($e = 0$)', 'Lenting sempurna ($e = 1$)', 'Lenting sebagian ($0 < e < 1$)', 'Elastis ideal', 'Tumbukan bebas gaya'], 'answer': 0}, {'q': '14. Gaya sebesar $25\\text{ N}$ bekerja pada benda selama $0,4\\text{ s}$. Besar impuls yang diberikan pada benda adalah ....', 'options': ['$10\\text{ N}\\cdot\\text{s}$', '$62,5\\text{ N}\\cdot\\text{s}$', '$25,4\\text{ N}\\cdot\\text{s}$', '$100\\text{ N}\\cdot\\text{s}$', '$2,5\\text{ N}\\cdot\\text{s}$'], 'answer': 0}, {'q': '15. Syarat berlakunya Hukum Kekekalan Momentum pada sistem dua benda yang bertumbukan adalah ....', 'options': ['Resultan gaya luar yang bekerja pada sistem nol', 'Kedua benda memiliki massa sama', 'Tumbukan harus lenting sempurna', 'Salah satu benda harus diam', 'Kecepatan kedua benda selalu tetap'], 'answer': 0}];
         const shortAnswerData = [{'q': '1. Gaya adalah ....', 'keys': ['tarikan atau dorongan', 'tarikan', 'dorongan'], 'hint': 'tarikan atau dorongan'}, {'q': '2. Satuan gaya dalam SI adalah ....', 'keys': ['newton', 'n'], 'hint': 'Newton'}, {'q': '3. Hukum Newton I disebut juga hukum ....', 'keys': ['kelembaman', 'inersia'], 'hint': 'kelembaman / inersia'}, {'q': '4. Jika $\\Sigma F = 0$ maka percepatan benda bernilai ....', 'keys': ['0', 'nol'], 'hint': '0'}, {'q': '5. Rumus Hukum Newton II adalah ....', 'keys': ['f = m x a', 'f=ma', 'f = ma'], 'hint': 'F = m × a'}, {'q': '6. Gaya aksi dan reaksi memiliki arah yang ....', 'keys': ['berlawanan'], 'hint': 'berlawanan'}, {'q': '7. Gaya berat ($w = m \\cdot g$) dipengaruhi massa dan ....', 'keys': ['gravitasi'], 'hint': 'percepatan gravitasi'}, {'q': '8. Gaya yang arahnya selalu tegak lurus bidang sentuh disebut gaya ....', 'keys': ['normal'], 'hint': 'normal'}, {'q': '9. Pada massa tetap, semakin besar gaya maka semakin besar ....', 'keys': ['percepatan'], 'hint': 'percepatan'}, {'q': '10. Koefisien gesek statis umumnya lebih .... daripada koefisien gesek kinetis.', 'keys': ['besar'], 'hint': 'besar'}];
         const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Sebuah benda bermassa $5\\text{ kg}$ mengalami percepatan $2\\text{ m/s}^2$. Hitunglah gaya yang bekerja pada benda!', 'solution': '$F = m \\times a = 5 \\times 2 = \\mathbf{10\\text{ N}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Sebuah balok $4\\text{ kg}$ ditarik gaya $28\\text{ N}$ pada lantai datar dengan gaya gesek kinetis $8\\text{ N}$. Tentukan percepatan balok!', 'solution': '$a = \\frac{\\Sigma F}{m} = \\frac{28 - 8}{4} = \\mathbf{5\\text{ m/s}^2}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Sebuah buku bermassa $2\\text{ kg}$ diletakkan diam di atas meja ($g = 10\\text{ m/s}^2$). Berapakah gaya normal yang dikerjakan meja pada buku?', 'solution': '$N = w = m \\cdot g = 2 \\times 10 = \\mathbf{20\\text{ N}}$'}];
 
@@ -1202,23 +1207,26 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
                         <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
                     </label>
                 `).join('');
-                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
             });
             const shortBox = document.getElementById('short-container');
             shortAnswerData.forEach((item, i) => {
-                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
             });
             const essayBox = document.getElementById('essay-container');
             essayData.forEach((item, i) => {
-                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
             });
         }
         async function gradeAndSubmitQuiz(downloadFile = false) {
             const st = ensureStudentIdentity();
             if (!st) return;
 
-            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
-            mcqData.forEach((item, i) => {
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
                 const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
                 const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
                 item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
@@ -1231,7 +1239,8 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
                     fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
                 }
             });
-            shortAnswerData.forEach((item, i) => {
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
                 const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
                 const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
                 const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
@@ -1243,12 +1252,11 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
                     fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
                 }
             });
-            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
             document.getElementById('total-score-card').classList.remove('hidden');
             document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
 
-            // Automatically reveal Essay solutions after submission
-            essayData.forEach((_, i) => {
+            activeIdx.essay.forEach((i) => {
                 const sol = document.getElementById(`essay-sol-${i}`);
                 const bdg = document.getElementById(`essay-badge-${i}`);
                 if (sol) sol.classList.remove('hidden');
@@ -1261,11 +1269,14 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
                 renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
             }
 
-            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
             const rec = await saveSubmissionRecord({
                 nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
-                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
-                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
             });
             if (downloadFile) exportSubmissionJSON(rec);
 
@@ -1275,13 +1286,12 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
             if (finalScore < kkmVal) {
                 document.getElementById('remedial-box').classList.remove('hidden');
                 document.getElementById('pengayaan-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
             } else {
                 document.getElementById('pengayaan-box').classList.remove('hidden');
                 document.getElementById('remedial-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
             }
-    
         }
         function resetObjectiveQuiz() {
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -1334,11 +1344,74 @@ let labDataStore = { h1: [], h2: [], h3: [] }, currentLab = 'h1', animT = 0;
             showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
         }
     
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'h1', 'label': 'Asesmen 3A: Hukum I Newton', 'title': 'Subbab 3A: Hukum I Newton & Kelembaman', 'mcq_idx': [0, 8], 'short_idx': [0, 2, 3], 'essay_idx': [2]}, {'id': 'h2', 'label': 'Asesmen 3B: Hukum II Newton', 'title': 'Subbab 3B: Hukum II Newton, Gaya Normal, Gesek & Sentripetal', 'mcq_idx': [1, 2, 3, 5, 6, 7], 'short_idx': [1, 4, 6, 7, 8, 9], 'essay_idx': [0, 1]}, {'id': 'h3', 'label': 'Asesmen 3C: Hukum III Newton', 'title': 'Subbab 3C: Hukum III Newton, Momentum, Impuls & Tumbukan', 'mcq_idx': [4, 9, 10, 11, 12, 13, 14], 'short_idx': [5], 'essay_idx': []}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
         window.onload = function() {
             syncStudentBadges();
             document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
             renderLKPDTable();
             initQuizUI();
+            switchQuizSubbab('all');
             initSim();
             if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
         };

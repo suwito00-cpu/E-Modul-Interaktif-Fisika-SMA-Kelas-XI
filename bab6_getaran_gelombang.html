@@ -394,7 +394,7 @@
                     <span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 1 PBL: Orientasi Masalah</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 2 PBL: Mengorganisasikan Belajar</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 3 PBL: Membimbing Penyelidikan</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 4 PBL: Mengembangkan & Menyajikan Hasil</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 5 PBL: Menganalisis & Mengevaluasi</span>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="switchSubLab('getaran')" id="sublab-btn-getaran" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Getaran Harmonis (Bandul)</button><button type="button" onclick="switchSubLab('gelombang')" id="sublab-btn-gelombang" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Gelombang Mekanik (v = λ·f)</button>
+                        <button type="button" onclick="switchSubLab('getaran')" id="sublab-btn-getaran" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Getaran Harmonis (Bandul)</button><button type="button" onclick="switchSubLab('gelombang')" id="sublab-btn-gelombang" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Gelombang Mekanik (v = λ·f)</button><button type="button" onclick="switchSubLab('bunyicahaya')" id="sublab-btn-bunyicahaya" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">3. Gelombang Bunyi (Doppler) &amp; Cahaya</button>
                     </div>
                 </div>
             </div>
@@ -440,6 +440,20 @@
             </div>
             <button type="button" onclick="recordSubLabData('gelombang')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 6B</button>
                         </div>
+
+                        <div id="sublab-panel-bunyicahaya" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 6C: Gelombang Bunyi (Efek Doppler) &amp; Interferensi Cahaya</p>
+                                <p>Uji kecepatan sumber bunyi v_s terhadap pengamat diam (v = 340 m/s) untuk mengamati pergeseran frekuensi Doppler f_p.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Frekuensi Sumber (f_s)</span><span><span id="bc-fs-lbl">680</span> Hz</span></div>
+                                <input type="range" id="bc-fs" min="340" max="1020" step="170" value="680" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Kelajuan Sumber Mendekat (v_s)</span><span><span id="bc-vs-lbl">20</span> m/s</span></div>
+                                <input type="range" id="bc-vs" min="0" max="60" step="10" value="20" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <button type="button" onclick="recordSubLabData('bunyicahaya')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 6C</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -476,7 +490,7 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2 pt-1 no-print">
-                        <button type="button" onclick="switchLKPDSheet('getaran')" id="lkpd-tab-getaran" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 6A: Getaran Harmonis</button><button type="button" onclick="switchLKPDSheet('gelombang')" id="lkpd-tab-gelombang" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 6B: Gelombang Mekanik</button>
+                        <button type="button" onclick="switchLKPDSheet('getaran')" id="lkpd-tab-getaran" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 6A: Getaran Harmonis</button><button type="button" onclick="switchLKPDSheet('gelombang')" id="lkpd-tab-gelombang" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 6B: Gelombang Mekanik</button><button type="button" onclick="switchLKPDSheet('bunyicahaya')" id="lkpd-tab-bunyicahaya" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 6C: Bunyi &amp; Cahaya</button>
                     </div>
                 </div>
 
@@ -588,6 +602,36 @@
             </div>
         
 
+
+            <div id="lkpd-sheet-bunyicahaya" class="hidden space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">STEM Terpadu</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Subbab 6C</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 6C: Gelombang Bunyi (Efek Doppler, Pipa Organa) &amp; Gelombang Cahaya</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('bunyicahaya')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('bunyicahaya', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 6C: Bunyi &amp; Cahaya):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">f_s (Hz)</th><th class="p-2 border border-pastel-200">v_s (m/s)</th><th class="p-2 border border-pastel-200">f_p Terdengar</th><th class="p-2 border border-pastel-200">Analisis</th></tr></thead>
+                            <tbody id="lkpd-tbody-bunyicahaya" class="bg-white divide-y divide-pastel-100"><tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Analisis Konsep &amp; Penerapan STEM (Subbab 6C)</span>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800">Jelaskan perubahan frekuensi Efek Doppler pada sirene ambulans, perbedaan harmonik pipa organa terbuka vs tertutup, serta bukti cahaya sebagai gelombang transversal (interferensi/polarisasi)!</label>
+                            <textarea rows="3" data-sheet="bunyicahaya" data-step="Analisis Subbab 6C: Bunyi & Cahaya" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, perhitungan, dan kesimpulan kelompokmu..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
                 <!-- Unggah Gambar / Sketsa / File Laporan LKPD -->
                 <div class="glass-card rounded-2xl p-6 space-y-4 border-2 border-sky-200 bg-sky-50/30">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
@@ -620,6 +664,11 @@
                     <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Getaran Harmonis & Gelombang Mekanik</h2>
                     <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
                 </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('getaran')" id="quiz-subtab-getaran" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 6A: Getaran Harmonis</button><button type="button" onclick="switchQuizSubbab('gelombang')" id="quiz-subtab-gelombang" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 6B: Gelombang Mekanik</button><button type="button" onclick="switchQuizSubbab('bunyicahaya')" id="quiz-subtab-bunyicahaya" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 6C: Bunyi & Cahaya</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
                 <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
                     <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
                     <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
@@ -627,7 +676,7 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 space-y-5">
-                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
                 <div id="mcq-container" class="space-y-4"></div>
             </div>
 
@@ -849,10 +898,10 @@
         }
         function togglePemantik(id) { document.getElementById(`pemantik-ans-${id}`).classList.toggle('hidden'); }
 
-let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT = 0, waveHist = [];
+let labDataStore = { getaran: [], gelombang: [], bunyicahaya: [] }, currentLab = 'getaran', waveT = 0, waveHist = [];
         function switchSubLab(lid) {
             currentLab = lid;
-            ['getaran', 'gelombang'].forEach(k => {
+            ['getaran', 'gelombang', 'bunyicahaya'].forEach(k => {
                 document.getElementById('sublab-panel-' + k).classList.toggle('hidden', k !== lid);
                 const b = document.getElementById('sublab-btn-' + k);
                 if (b) b.className = (k === lid) ? 'px-3 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
@@ -861,16 +910,20 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                 document.getElementById('hud-lbl-1').textContent = 'Periode (T)';
                 document.getElementById('hud-lbl-2').textContent = 'Frekuensi (f)';
                 document.getElementById('hud-lbl-3').textContent = 'Panjang Tali L';
-            } else {
+            } else if (lid === 'gelombang') {
                 document.getElementById('hud-lbl-1').textContent = 'Panjang λ';
                 document.getElementById('hud-lbl-2').textContent = 'Frekuensi f';
                 document.getElementById('hud-lbl-3').textContent = 'Cepat Rambat v';
+            } else {
+                document.getElementById('hud-lbl-1').textContent = 'Frekuensi Sumber fs';
+                document.getElementById('hud-lbl-2').textContent = 'Kelajuan Sumber vs';
+                document.getElementById('hud-lbl-3').textContent = 'Frekuensi Pendengar fp';
             }
             updateSubLabUI();
         }
         function openLabForSheet(lid) { switchTab('virtuallab'); switchSubLab(lid); }
         function switchLKPDSheet(sid) {
-            ['getaran', 'gelombang'].forEach(k => {
+            ['getaran', 'gelombang', 'bunyicahaya'].forEach(k => {
                 document.getElementById('lkpd-sheet-' + k).classList.toggle('hidden', k !== sid);
                 const b = document.getElementById('lkpd-tab-' + k);
                 if (b) b.className = (k === sid) ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
@@ -887,17 +940,28 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
             document.getElementById('w-lam-lbl').textContent = lam.toFixed(1); document.getElementById('w-f-lbl').textContent = f.toFixed(1);
             return { lam, f, v: lam*f };
         }
+        function getBCVals() {
+            const fs = parseFloat(document.getElementById('bc-fs').value), vs = parseFloat(document.getElementById('bc-vs').value);
+            document.getElementById('bc-fs-lbl').textContent = fs; document.getElementById('bc-vs-lbl').textContent = vs;
+            const fp = (340 / (340 - vs)) * fs;
+            return { fs, vs, fp };
+        }
         function updateSubLabUI() {
             if (currentLab === 'getaran') {
                 const v = getGetaranVals();
                 document.getElementById('hud-1').textContent = `${v.T.toFixed(2)} s`;
                 document.getElementById('hud-2').textContent = `${v.f.toFixed(2)} Hz`;
                 document.getElementById('hud-3').textContent = `${v.L.toFixed(1)} m`;
-            } else {
+            } else if (currentLab === 'gelombang') {
                 const v = getGelombangVals();
                 document.getElementById('hud-1').textContent = `${v.lam.toFixed(1)} m`;
                 document.getElementById('hud-2').textContent = `${v.f.toFixed(1)} Hz`;
                 document.getElementById('hud-3').textContent = `${v.v.toFixed(1)} m/s`;
+            } else {
+                const v = getBCVals();
+                document.getElementById('hud-1').textContent = `${v.fs} Hz`;
+                document.getElementById('hud-2').textContent = `${v.vs} m/s`;
+                document.getElementById('hud-3').textContent = `${v.fp.toFixed(1)} Hz`;
             }
         }
         function animateWaveLoop() {
@@ -952,10 +1016,16 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                 const v = getGetaranVals();
                 labDataStore.getaran.push({ L: v.L.toFixed(1), m: v.m.toFixed(1), T: v.T.toFixed(2), f: v.f.toFixed(2) });
                 showToast('Data getaran dicatat ke LKPD 6A!', 'success');
-            } else {
+            } else if (lid === 'gelombang') {
                 const v = getGelombangVals();
                 labDataStore.gelombang.push({ lam: v.lam.toFixed(1), f: v.f.toFixed(1), v: v.v.toFixed(1), note: `v=${v.v.toFixed(1)}m/s` });
                 showToast('Data gelombang dicatat ke LKPD 6B!', 'success');
+            } else {
+                const v = getBCVals();
+                labDataStore.bunyicahaya.push({ fs: v.fs, vs: v.vs, fp: v.fp.toFixed(1), note: `fp=${v.fp.toFixed(1)}Hz` });
+                const tbBC = document.getElementById('lkpd-tbody-bunyicahaya');
+                if (tbBC) tbBC.innerHTML = labDataStore.bunyicahaya.map((r, i) => `<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.fs}</td><td class="p-2 border border-pastel-200">${r.vs}</td><td class="p-2 border border-pastel-200 font-bold text-sky-700">${r.fp} Hz</td><td class="p-2 border border-pastel-200">${r.note}</td></tr>`).join('');
+                showToast('Data bunyi & cahaya dicatat ke LKPD 6C!', 'success');
             }
             renderLKPDTable();
         }
@@ -1095,7 +1165,7 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
             showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
         }
 
-        const mcqData = [{'q': '1. Gerak bolak-balik suatu benda secara periodik melalui titik kesetimbangannya disebut ....', 'options': ['Gelombang', 'Getaran', 'Rotasi', 'Translasi', 'Difraksi'], 'answer': 1}, {'q': '2. Pada ayunan bandul sederhana dengan sudut kecil, periode ayunan dipengaruhi oleh ....', 'options': ['Massa beban saja', 'Panjang tali dan percepatan gravitasi', 'Amplitudo saja', 'Warna beban', 'Massa jenis beban'], 'answer': 1}, {'q': '3. Jika dalam waktu $20\\text{ sekon}$ terjadi $40\\text{ getaran}$, maka frekuensi getarannya adalah ....', 'options': ['$0,5\\text{ Hz}$', '$2\\text{ Hz}$', '$20\\text{ Hz}$', '$40\\text{ Hz}$', '$800\\text{ Hz}$'], 'answer': 1}, {'q': '4. Gelombang yang arah getarnya tegak lurus terhadap arah rambatnya disebut gelombang ....', 'options': ['Longitudinal', 'Transversal', 'Elektromagnetik saja', 'Stasioner', 'Bunyi'], 'answer': 1}, {'q': '5. Sebuah gelombang memiliki panjang gelombang $2\\text{ m}$ dan frekuensi $50\\text{ Hz}$. Cepat rambat gelombang tersebut adalah ....', 'options': ['$25\\text{ m/s}$', '$52\\text{ m/s}$', '$100\\text{ m/s}$', '$0,04\\text{ m/s}$', '$200\\text{ m/s}$'], 'answer': 2}];
+        const mcqData = [{'q': '1. Gerak bolak-balik suatu benda secara periodik melalui titik kesetimbangannya disebut ....', 'options': ['Gelombang', 'Getaran', 'Rotasi', 'Translasi', 'Difraksi'], 'answer': 1}, {'q': '2. Pada ayunan bandul sederhana dengan sudut kecil, periode ayunan dipengaruhi oleh ....', 'options': ['Massa beban saja', 'Panjang tali dan percepatan gravitasi', 'Amplitudo saja', 'Warna beban', 'Massa jenis beban'], 'answer': 1}, {'q': '3. Jika dalam waktu $20\\text{ sekon}$ terjadi $40\\text{ getaran}$, maka frekuensi getarannya adalah ....', 'options': ['$0,5\\text{ Hz}$', '$2\\text{ Hz}$', '$20\\text{ Hz}$', '$40\\text{ Hz}$', '$800\\text{ Hz}$'], 'answer': 1}, {'q': '4. Gelombang yang arah getarnya tegak lurus terhadap arah rambatnya disebut gelombang ....', 'options': ['Longitudinal', 'Transversal', 'Elektromagnetik saja', 'Stasioner', 'Bunyi'], 'answer': 1}, {'q': '5. Sebuah gelombang memiliki panjang gelombang $2\\text{ m}$ dan frekuensi $50\\text{ Hz}$. Cepat rambat gelombang tersebut adalah ....', 'options': ['$25\\text{ m/s}$', '$52\\text{ m/s}$', '$100\\text{ m/s}$', '$0,04\\text{ m/s}$', '$200\\text{ m/s}$'], 'answer': 2}, {'q': '6. Pada pipa organa terbuka, perbandingan frekuensi nada dasar, nada atas pertama, dan nada atas kedua ($f_1 : f_2 : f_3$) adalah ....', 'options': ['$1 : 2 : 3$', '$1 : 3 : 5$', '$2 : 4 : 6$', '$1 : 4 : 9$', '$1 : 2 : 4$'], 'answer': 0}, {'q': '7. Pada pipa organa tertutup, perbandingan frekuensi nada dasar, nada atas pertama, dan nada atas kedua ($f_1 : f_2 : f_3$) adalah ....', 'options': ['$1 : 3 : 5$', '$1 : 2 : 3$', '$2 : 3 : 4$', '$1 : 4 : 7$', '$3 : 5 : 7$'], 'answer': 0}, {'q': '8. Sebuah mobil ambulans bergerak mendekati pendengar yang diam sambil membunyikan sirene. Frekuensi bunyi yang didengar pendengar akan ....', 'options': ['Lebih tinggi daripada frekuensi sumber', 'Lebih rendah daripada frekuensi sumber', 'Sama dengan frekuensi sumber', 'Menjadi nol', 'Berubah-ubah tak teratur'], 'answer': 0}, {'q': '9. Dua garpu tala berfrekuensi $256\\text{ Hz}$ dan $260\\text{ Hz}$ dibunyikan secara bersamaan. Frekuensi layangan bunyi yang terdengar adalah ....', 'options': ['$4\\text{ Hz}$', '$516\\text{ Hz}$', '$258\\text{ Hz}$', '$2\\text{ Hz}$', '$8\\text{ Hz}$'], 'answer': 0}, {'q': '10. Taraf intensitas bunyi sebuah mesin dengan intensitas $10^{-6}\\text{ W/m}^2$ (intensitas ambang $I_0 = 10^{-12}\\text{ W/m}^2$) adalah ....', 'options': ['$60\\text{ dB}$', '$6\\text{ dB}$', '$120\\text{ dB}$', '$80\\text{ dB}$', '$40\\text{ dB}$'], 'answer': 0}, {'q': '11. Gelombang bunyi dengan frekuensi di atas $20.000\\text{ Hz}$ yang dimanfaatkan untuk pemeriksaan USG medis dan pendeteksian retakan logam (NDT) disebut gelombang ....', 'options': ['Ultrasonik', 'Infrasonik', 'Audiosonik', 'Mikro', 'Inframerah'], 'answer': 0}, {'q': '12. Pada percobaan interferensi celah ganda Young, pola terang terjadi apabila selisih lintasan kedua berkas cahaya memenuhi syarat ....', 'options': ['$d \\sin\\theta = n\\lambda$', '$d \\sin\\theta = (n + \\frac{1}{2})\\lambda$', '$d \\cos\\theta = n\\lambda$', '$d \\tan\\theta = \\lambda/2$', '$d \\sin\\theta = \\lambda/4$'], 'answer': 0}, {'q': '13. Peristiwa terserapnya sebagian arah getar gelombang cahaya sehingga hanya memiliki satu arah getar tertentu disebut ....', 'options': ['Polarisasi', 'Refraksi', 'Dispersi', 'Refleksi', 'Resonansi'], 'answer': 0}, {'q': '14. Beda fase antara dua titik pada gelombang berjalan yang berjarak $\\Delta x = \\frac{1}{2}\\lambda$ adalah ....', 'options': ['$0,5$', '$1,0$', '$2,0$', '$0,25$', '$0$'], 'answer': 0}, {'q': '15. Ikut bergetarnya suatu benda karena pengaruh getaran benda lain yang memiliki frekuensi alami sama disebut peristiwa ....', 'options': ['Resonansi', 'Polarisasi', 'Difraksi', 'Dispersi', 'Interferensi destruktif'], 'answer': 0}];
         const shortAnswerData = [{'q': '1. Waktu yang diperlukan untuk melakukan satu kali getaran penuh disebut ....', 'keys': ['periode'], 'hint': 'periode'}, {'q': '2. Banyaknya getaran yang terjadi setiap satu sekon disebut ....', 'keys': ['frekuensi'], 'hint': 'frekuensi'}, {'q': '3. Satuan frekuensi dalam Sistem Internasional (SI) adalah ....', 'keys': ['hertz', 'hz'], 'hint': 'Hertz (Hz)'}, {'q': '4. Simpangan terjauh benda dari titik kesetimbangan disebut ....', 'keys': ['amplitudo'], 'hint': 'amplitudo'}, {'q': '5. Jarak antara dua puncak gelombang yang berdekatan sama dengan .... panjang gelombang.', 'keys': ['1', 'satu'], 'hint': '1'}, {'q': '6. Gelombang bunyi di udara termasuk jenis gelombang ....', 'keys': ['longitudinal'], 'hint': 'longitudinal'}, {'q': '7. Gaya yang selalu mengarah ke titik kesetimbangan pada getaran harmonis disebut gaya ....', 'keys': ['pemulih'], 'hint': 'pemulih'}, {'q': '8. Jika periode getaran $0,25\\text{ s}$, maka frekuensinya adalah .... Hz.', 'keys': ['4', 'empat'], 'hint': '4'}, {'q': '9. Peristiwa perpaduan dua gelombang disebut ....', 'keys': ['interferensi'], 'hint': 'interferensi'}, {'q': '10. Peristiwa pembelokan gelombang saat melewati celah sempit disebut ....', 'keys': ['difraksi'], 'hint': 'difraksi'}];
         const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Sebuah bandul sederhana memiliki panjang tali $0,4\\text{ m}$ berayun di tempat dengan percepatan gravitasi $g = 10\\text{ m/s}^2$. Tentukan periode ayunan bandul tersebut!', 'solution': '$T = 2\\pi \\sqrt{\\frac{0,4}{10}} = \\mathbf{0,4\\pi\\text{ s}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Sebuah pegas berkonstanta $100\\text{ N/m}$ digantungi beban bermassa $1\\text{ kg}$. Hitunglah periode getaran pegas tersebut!', 'solution': '$T = 2\\pi \\sqrt{\\frac{1}{100}} = \\mathbf{0,2\\pi\\text{ s}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Gelombang permukaan air merambat dengan cepat rambat $6\\text{ m/s}$. Jika jarak antara dua puncak gelombang berurutan adalah $1,5\\text{ m}$, hitunglah frekuensi gelombangnya!', 'solution': '$f = \\frac{6}{1,5} = \\mathbf{4\\text{ Hz}}$'}];
 
@@ -1108,23 +1178,26 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                         <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
                     </label>
                 `).join('');
-                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
             });
             const shortBox = document.getElementById('short-container');
             shortAnswerData.forEach((item, i) => {
-                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
             });
             const essayBox = document.getElementById('essay-container');
             essayData.forEach((item, i) => {
-                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
             });
         }
         async function gradeAndSubmitQuiz(downloadFile = false) {
             const st = ensureStudentIdentity();
             if (!st) return;
 
-            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
-            mcqData.forEach((item, i) => {
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
                 const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
                 const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
                 item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
@@ -1137,7 +1210,8 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                     fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
                 }
             });
-            shortAnswerData.forEach((item, i) => {
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
                 const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
                 const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
                 const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
@@ -1149,12 +1223,11 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                     fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
                 }
             });
-            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
             document.getElementById('total-score-card').classList.remove('hidden');
             document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
 
-            // Automatically reveal Essay solutions after submission
-            essayData.forEach((_, i) => {
+            activeIdx.essay.forEach((i) => {
                 const sol = document.getElementById(`essay-sol-${i}`);
                 const bdg = document.getElementById(`essay-badge-${i}`);
                 if (sol) sol.classList.remove('hidden');
@@ -1167,11 +1240,14 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
                 renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
             }
 
-            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
             const rec = await saveSubmissionRecord({
                 nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
-                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
-                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
             });
             if (downloadFile) exportSubmissionJSON(rec);
 
@@ -1181,13 +1257,12 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
             if (finalScore < kkmVal) {
                 document.getElementById('remedial-box').classList.remove('hidden');
                 document.getElementById('pengayaan-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
             } else {
                 document.getElementById('pengayaan-box').classList.remove('hidden');
                 document.getElementById('remedial-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
             }
-    
         }
         function resetObjectiveQuiz() {
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -1240,11 +1315,74 @@ let labDataStore = { getaran: [], gelombang: [] }, currentLab = 'getaran', waveT
             showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
         }
     
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'getaran', 'label': 'Asesmen 6A: Getaran Harmonis', 'title': 'Subbab 6A: Getaran Harmonis Sederhana (Bandul & Pegas)', 'mcq_idx': [0, 1, 2], 'short_idx': [0, 1, 2, 3, 6, 7], 'essay_idx': [0, 1]}, {'id': 'gelombang', 'label': 'Asesmen 6B: Gelombang Mekanik', 'title': 'Subbab 6B: Karakteristik & Persamaan Gelombang Mekanik', 'mcq_idx': [3, 4, 13, 14], 'short_idx': [4, 5, 8, 9], 'essay_idx': [2]}, {'id': 'bunyicahaya', 'label': 'Asesmen 6C: Bunyi & Cahaya', 'title': 'Subbab 6C: Gelombang Bunyi (Doppler, Pipa Organa) & Gelombang Cahaya', 'mcq_idx': [5, 6, 7, 8, 9, 10, 11, 12], 'short_idx': [], 'essay_idx': []}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
         window.onload = function() {
             syncStudentBadges();
             document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
             renderLKPDTable();
             initQuizUI();
+            switchQuizSubbab('all');
             initSim();
             if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
         };

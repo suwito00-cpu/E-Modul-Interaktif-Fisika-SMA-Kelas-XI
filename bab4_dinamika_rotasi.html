@@ -639,6 +639,11 @@
                     <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Dinamika Rotasi & Kesetimbangan Benda Tegar</h2>
                     <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
                 </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('torsi')" id="quiz-subtab-torsi" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 4A: Torsi & Momen Inersia</button><button type="button" onclick="switchQuizSubbab('kesetimbangan')" id="quiz-subtab-kesetimbangan" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 4B: Kesetimbangan & Titik Berat</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
                 <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
                     <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
                     <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
@@ -646,7 +651,7 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 space-y-5">
-                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
                 <div id="mcq-container" class="space-y-4"></div>
             </div>
 
@@ -1121,7 +1126,7 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
             showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
         }
 
-        const mcqData = [{'q': '1. Besaran yang menyebabkan benda dapat melakukan gerak rotasi adalah ....', 'options': ['Gaya berat', 'Momen gaya (torsi)', 'Momentum linear', 'Impuls', 'Tekanan'], 'answer': 1}, {'q': '2. Satuan momen gaya dalam Sistem Internasional (SI) adalah ....', 'options': ['$\\text{N/m}$', '$\\text{N}\\cdot\\text{m}$', '$\\text{kg}\\cdot\\text{m/s}$', '$\\text{Watt}$', '$\\text{Pascal}$'], 'answer': 1}, {'q': '3. Sebuah gaya $20\\text{ N}$ bekerja tegak lurus pada ujung batang sepanjang $0,5\\text{ m}$ yang berporos di ujung lainnya. Besar torsinya adalah ....', 'options': ['$5\\text{ N}\\cdot\\text{m}$', '$10\\text{ N}\\cdot\\text{m}$', '$20\\text{ N}\\cdot\\text{m}$', '$40\\text{ N}\\cdot\\text{m}$', '$100\\text{ N}\\cdot\\text{m}$'], 'answer': 1}, {'q': '4. Syarat suatu benda tegar berada dalam kesetimbangan statis adalah ....', 'options': ['$\\Sigma F = 0$ saja', '$\\Sigma \\tau = 0$ saja', '$\\Sigma F = 0$ dan $\\Sigma \\tau = 0$', '$\\Sigma F > 0$ dan $\\Sigma \\tau = 0$', '$\\Sigma F = 0$ dan $\\Sigma \\tau > 0$'], 'answer': 2}, {'q': '5. Penari balet yang melipat tangannya ke dada akan berputar lebih cepat karena ....', 'options': ['Momen inersianya mengecil', 'Momen inersianya membesar', 'Massanya berkurang', 'Gaya gravitasinya hilang', 'Momentum sudutnya nol'], 'answer': 0}];
+        const mcqData = [{'q': '1. Besaran yang menyebabkan benda dapat melakukan gerak rotasi adalah ....', 'options': ['Gaya berat', 'Momen gaya (torsi)', 'Momentum linear', 'Impuls', 'Tekanan'], 'answer': 1}, {'q': '2. Satuan momen gaya dalam Sistem Internasional (SI) adalah ....', 'options': ['$\\text{N/m}$', '$\\text{N}\\cdot\\text{m}$', '$\\text{kg}\\cdot\\text{m/s}$', '$\\text{Watt}$', '$\\text{Pascal}$'], 'answer': 1}, {'q': '3. Sebuah gaya $20\\text{ N}$ bekerja tegak lurus pada ujung batang sepanjang $0,5\\text{ m}$ yang berporos di ujung lainnya. Besar torsinya adalah ....', 'options': ['$5\\text{ N}\\cdot\\text{m}$', '$10\\text{ N}\\cdot\\text{m}$', '$20\\text{ N}\\cdot\\text{m}$', '$40\\text{ N}\\cdot\\text{m}$', '$100\\text{ N}\\cdot\\text{m}$'], 'answer': 1}, {'q': '4. Syarat suatu benda tegar berada dalam kesetimbangan statis adalah ....', 'options': ['$\\Sigma F = 0$ saja', '$\\Sigma \\tau = 0$ saja', '$\\Sigma F = 0$ dan $\\Sigma \\tau = 0$', '$\\Sigma F > 0$ dan $\\Sigma \\tau = 0$', '$\\Sigma F = 0$ dan $\\Sigma \\tau > 0$'], 'answer': 2}, {'q': '5. Penari balet yang melipat tangannya ke dada akan berputar lebih cepat karena ....', 'options': ['Momen inersianya mengecil', 'Momen inersianya membesar', 'Massanya berkurang', 'Gaya gravitasinya hilang', 'Momentum sudutnya nol'], 'answer': 0}, {'q': '6. Momen inersia sebuah partikel bermassa $2\\text{ kg}$ yang berjarak $0,5\\text{ m}$ dari sumbu putar adalah ....', 'options': ['$0,5\\text{ kg}\\cdot\\text{m}^2$', '$1,0\\text{ kg}\\cdot\\text{m}^2$', '$2,0\\text{ kg}\\cdot\\text{m}^2$', '$4,0\\text{ kg}\\cdot\\text{m}^2$', '$0,25\\text{ kg}\\cdot\\text{m}^2$'], 'answer': 0}, {'q': '7. Momen inersia silinder pejal bermassa $M$ dan berjari-jari $R$ terhadap sumbu simetrinya dirumuskan sebagai ....', 'options': ['$\\frac{1}{2}MR^2$', '$MR^2$', '$\\frac{2}{5}MR^2$', '$\\frac{1}{12}MR^2$', '$\\frac{2}{3}MR^2$'], 'answer': 0}, {'q': '8. Sebuah roda dengan momen inersia $2\\text{ kg}\\cdot\\text{m}^2$ berputar dengan kecepatan sudut $10\\text{ rad/s}$. Besar momentum sudut roda tersebut adalah ....', 'options': ['$20\\text{ kg}\\cdot\\text{m}^2/\\text{s}$', '$5\\text{ kg}\\cdot\\text{m}^2/\\text{s}$', '$100\\text{ kg}\\cdot\\text{m}^2/\\text{s}$', '$12\\text{ kg}\\cdot\\text{m}^2/\\text{s}$', '$0,2\\text{ kg}\\cdot\\text{m}^2/\\text{s}$'], 'answer': 0}, {'q': '9. Energi kinetik total benda bermassa $m$ yang menggelinding tanpa selip dengan kelajuan pusat massa $v$ dan kecepatan sudut $\\omega$ adalah ....', 'options': ['$\\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$', '$\\frac{1}{2}mv^2$ saja', '$\\frac{1}{2}I\\omega^2$ saja', '$mv^2 + I\\omega^2$', '$mgh + \\frac{1}{2}mv^2$'], 'answer': 0}, {'q': '10. Sebuah gaya $40\\text{ N}$ membentuk sudut $30^\\circ$ terhadap batang sepanjang $2\\text{ m}$ yang berporos di salah satu ujungnya. Besar momen gayanya adalah ....', 'options': ['$40\\text{ N}\\cdot\\text{m}$', '$40\\sqrt{3}\\text{ N}\\cdot\\text{m}$', '$80\\text{ N}\\cdot\\text{m}$', '$20\\text{ N}\\cdot\\text{m}$', '$0\\text{ N}\\cdot\\text{m}$'], 'answer': 0}, {'q': '11. Letak titik berat bidang persegi panjang homogen berukuran panjang $8\\text{ cm}$ dan lebar $6\\text{ cm}$ diukur dari salah satu sudutnya adalah ....', 'options': ['$(4\\text{ cm}; 3\\text{ cm})$', '$(8\\text{ cm}; 6\\text{ cm})$', '$(2\\text{ cm}; 1,5\\text{ cm})$', '$(3\\text{ cm}; 4\\text{ cm})$', '$(0\\text{ cm}; 0\\text{ cm})$'], 'answer': 0}, {'q': '12. Suatu benda dikatakan berada dalam kesetimbangan labil (tidak stabil) apabila setelah diberi gangguan kecil, titik beratnya akan ....', 'options': ['Turun dan benda menjauhi posisi semula', 'Naik dan kembali ke posisi semula', 'Tetap pada ketinggian yang sama', 'Berada tepat di luar bidang tumpu sejak awal', 'Berubah massanya'], 'answer': 0}, {'q': '13. Besar usaha yang dilakukan oleh momen gaya konstan $\\tau$ untuk memutar benda sejauh sudut $\\theta$ radian adalah ....', 'options': ['$W = \\tau \\cdot \\theta$', '$W = \\tau / \\theta$', '$W = I \\cdot \\theta$', '$W = \\alpha \\cdot \\theta$', '$W = L \\cdot \\theta$'], 'answer': 0}, {'q': '14. Jika silinder pejal, cincin tipis, dan bola pejal bermassa dan berjari-jari sama dilepas bersamaan dari puncak bidang miring kasar, urutan yang tiba di dasar paling cepat adalah ....', 'options': ['Bola pejal, silinder pejal, cincin tipis', 'Cincin tipis, silinder pejal, bola pejal', 'Silinder pejal, bola pejal, cincin tipis', 'Ketiganya tiba bersamaan', 'Bola pejal dan cincin tipis bersamaan'], 'answer': 0}, {'q': '15. Analog massa ($m$) pada dinamika gerak rotasi adalah ....', 'options': ['Momen inersia ($I$)', 'Momen gaya ($\\tau$)', 'Kecepatan sudut ($\\omega$)', 'Percepatan sudut ($\\alpha$)', 'Momentum sudut ($L$)'], 'answer': 0}];
         const shortAnswerData = [{'q': '1. Hasil perkalian gaya dengan lengan momen tegak lurus disebut ....', 'keys': ['torsi', 'momen gaya'], 'hint': 'torsi / momen gaya'}, {'q': '2. Ukuran kelembaman suatu benda untuk berotasi disebut momen ....', 'keys': ['inersia'], 'hint': 'inersia'}, {'q': '3. Jika gaya bekerja tepat pada poros putar ($r = 0$), besar torsinya adalah ....', 'keys': ['0', 'nol'], 'hint': '0'}, {'q': '4. Agar jungkat-jungkit setimbang, resultan torsi harus bernilai ....', 'keys': ['0', 'nol'], 'hint': '0'}, {'q': '5. Beban yang lebih berat harus diletakkan lebih .... dari titik tumpu agar setimbang.', 'keys': ['dekat'], 'hint': 'dekat'}, {'q': '6. Titik tangkap gaya berat benda secara keseluruhan disebut titik ....', 'keys': ['berat', 'massa', 'pusat massa'], 'hint': 'berat / pusat massa'}, {'q': '7. Hukum kekekalan momentum sudut dirumuskan sebagai $I_1 \\omega_1 = I_2 \\dots$', 'keys': ['w2', 'omega 2', 'omega2'], 'hint': 'ω₂'}, {'q': '8. Satuan momen inersia dalam SI adalah ....', 'keys': ['kg.m^2', 'kg m2', 'kg m^2'], 'hint': 'kg·m²'}, {'q': '9. Momen inersia partikel bermassa $m$ berjarak $r$ dari poros adalah $I = m \\dots$', 'keys': ['r^2', 'r2', 'r kuadrat'], 'hint': 'r²'}, {'q': '10. Analog gaya ($F$) pada gerak rotasi adalah ....', 'keys': ['torsi', 'momen gaya'], 'hint': 'torsi'}];
         const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Sebuah batang homogen sepanjang $3\\text{ m}$ diberi gaya $30\\text{ N}$ tegak lurus di ujungnya. Hitung besar momen gaya jika poros berada di ujung batang yang lain!', 'solution': '$\\tau = 3\\text{ m} \\times 30\\text{ N} = \\mathbf{90\\text{ N}\\cdot\\text{m}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Pada jungkat-jungkit, anak bermassa $30\\text{ kg}$ duduk sejauh $2\\text{ m}$ di sebelah kiri tumpuan. Di manakah anak bermassa $40\\text{ kg}$ harus duduk di sebelah kanan agar setimbang?', 'solution': '$30(2) = 40 \\cdot r_2 \\implies r_2 = \\mathbf{1,5\\text{ m}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Sebuah roda memiliki momen inersia $4\\text{ kg}\\cdot\\text{m}^2$ diberi torsi tetap sebesar $12\\text{ N}\\cdot\\text{m}$. Tentukan percepatan sudut roda tersebut!', 'solution': '$\\alpha = \\frac{12}{4} = \\mathbf{3\\text{ rad/s}^2}$'}];
 
@@ -1134,23 +1139,26 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
                         <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
                     </label>
                 `).join('');
-                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
             });
             const shortBox = document.getElementById('short-container');
             shortAnswerData.forEach((item, i) => {
-                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
             });
             const essayBox = document.getElementById('essay-container');
             essayData.forEach((item, i) => {
-                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
             });
         }
         async function gradeAndSubmitQuiz(downloadFile = false) {
             const st = ensureStudentIdentity();
             if (!st) return;
 
-            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
-            mcqData.forEach((item, i) => {
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
                 const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
                 const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
                 item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
@@ -1163,7 +1171,8 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
                     fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
                 }
             });
-            shortAnswerData.forEach((item, i) => {
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
                 const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
                 const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
                 const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
@@ -1175,12 +1184,11 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
                     fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
                 }
             });
-            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
             document.getElementById('total-score-card').classList.remove('hidden');
             document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
 
-            // Automatically reveal Essay solutions after submission
-            essayData.forEach((_, i) => {
+            activeIdx.essay.forEach((i) => {
                 const sol = document.getElementById(`essay-sol-${i}`);
                 const bdg = document.getElementById(`essay-badge-${i}`);
                 if (sol) sol.classList.remove('hidden');
@@ -1193,11 +1201,14 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
                 renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
             }
 
-            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
             const rec = await saveSubmissionRecord({
                 nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
-                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
-                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
             });
             if (downloadFile) exportSubmissionJSON(rec);
 
@@ -1207,13 +1218,12 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
             if (finalScore < kkmVal) {
                 document.getElementById('remedial-box').classList.remove('hidden');
                 document.getElementById('pengayaan-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
             } else {
                 document.getElementById('pengayaan-box').classList.remove('hidden');
                 document.getElementById('remedial-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
             }
-    
         }
         function resetObjectiveQuiz() {
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -1266,11 +1276,74 @@ let labDataStore = { torsi: [], kesetimbangan: [] }, currentLab = 'torsi', curTi
             showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
         }
     
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'torsi', 'label': 'Asesmen 4A: Torsi & Momen Inersia', 'title': 'Subbab 4A: Momen Gaya (Torsi), Momen Inersia & Momentum Sudut', 'mcq_idx': [0, 1, 2, 4, 5, 6, 7, 8, 9, 12, 13, 14], 'short_idx': [0, 1, 2, 6, 7, 8, 9], 'essay_idx': [0, 2]}, {'id': 'kesetimbangan', 'label': 'Asesmen 4B: Kesetimbangan & Titik Berat', 'title': 'Subbab 4B: Kesetimbangan Benda Tegar & Titik Berat', 'mcq_idx': [3, 10, 11], 'short_idx': [3, 4, 5], 'essay_idx': [1]}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
         window.onload = function() {
             syncStudentBadges();
             document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
             renderLKPDTable();
             initQuizUI();
+            switchQuizSubbab('all');
             initSim();
             if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
         };

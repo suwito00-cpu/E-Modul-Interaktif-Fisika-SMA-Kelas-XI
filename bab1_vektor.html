@@ -392,7 +392,7 @@
                     <span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 1 PBL: Orientasi Masalah</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 2 PBL: Mengorganisasikan Belajar</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 3 PBL: Membimbing Penyelidikan</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 4 PBL: Mengembangkan & Menyajikan Hasil</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 5 PBL: Menganalisis & Mengevaluasi</span>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="switchSubLab('uraian')" id="sublab-btn-uraian" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Penguraian Vektor (Fx, Fy)</button><button type="button" onclick="switchSubLab('resultan')" id="sublab-btn-resultan" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Resultan & Jajaran Genjang (R)</button>
+                        <button type="button" onclick="switchSubLab('uraian')" id="sublab-btn-uraian" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Penguraian Vektor (Fx, Fy)</button><button type="button" onclick="switchSubLab('resultan')" id="sublab-btn-resultan" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Resultan & Jajaran Genjang (R)</button><button type="button" onclick="switchSubLab('perkalian')" id="sublab-btn-perkalian" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">3. Perkalian Vektor (Dot &amp; Cross)</button>
                     </div>
                 </div>
             </div>
@@ -444,6 +444,22 @@
             </div>
             <button type="button" onclick="recordSubLabData('resultan')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 1B</button>
                         </div>
+
+                        <div id="sublab-panel-perkalian" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 1C: Perkalian Titik (Dot Product) &amp; Perkalian Silang (Cross Product)</p>
+                                <p>Uji vektor A, vektor B, dan sudut apit α untuk menghitung A·B = AB cos α (usaha/skalar) dan |A×B| = AB sin α (torsi/vektor).</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Besar Vektor A</span><span><span id="pk-a-lbl">10</span></span></div>
+                                <input type="range" id="pk-a" min="2" max="20" step="2" value="10" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Besar Vektor B</span><span><span id="pk-b-lbl">8</span></span></div>
+                                <input type="range" id="pk-b" min="2" max="20" step="2" value="8" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-amber-800"><span>Sudut Apit (α)</span><span><span id="pk-t-lbl">60</span>°</span></div>
+                                <input type="range" id="pk-t" min="0" max="180" step="15" value="60" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <button type="button" onclick="recordSubLabData('perkalian')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 1C</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -480,7 +496,7 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2 pt-1 no-print">
-                        <button type="button" onclick="switchLKPDSheet('uraian')" id="lkpd-tab-uraian" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 1A: Penguraian Vektor</button><button type="button" onclick="switchLKPDSheet('resultan')" id="lkpd-tab-resultan" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 1B: Resultan Vektor</button>
+                        <button type="button" onclick="switchLKPDSheet('uraian')" id="lkpd-tab-uraian" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 1A: Penguraian Vektor</button><button type="button" onclick="switchLKPDSheet('resultan')" id="lkpd-tab-resultan" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 1B: Resultan Vektor</button><button type="button" onclick="switchLKPDSheet('perkalian')" id="lkpd-tab-perkalian" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 1C: Perkalian Vektor</button>
                     </div>
                 </div>
 
@@ -592,6 +608,36 @@
             </div>
         
 
+
+            <div id="lkpd-sheet-perkalian" class="hidden space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">STEM Terpadu</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Subbab 1C</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 1C: Perkalian Titik (Dot Product) &amp; Perkalian Silang (Cross Product)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('perkalian')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('perkalian', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 1C: Perkalian Vektor):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">Vektor A &amp; B</th><th class="p-2 border border-pastel-200">Sudut α</th><th class="p-2 border border-pastel-200">Dot (A·B)</th><th class="p-2 border border-pastel-200">Cross (|A×B|)</th></tr></thead>
+                            <tbody id="lkpd-tbody-perkalian" class="bg-white divide-y divide-pastel-100"><tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Analisis Konsep &amp; Penerapan STEM (Subbab 1C)</span>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800">Bandingkan nilai Dot Product ($A\cdot B\cos\alpha$) dan Cross Product ($AB\sin\alpha$) pada sudut $0^\circ, 60^\circ, 90^\circ$, dan jelaskan penerapannya pada usaha mekanik dan torsi!</label>
+                            <textarea rows="3" data-sheet="perkalian" data-step="Analisis Subbab 1C: Perkalian Vektor" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, perhitungan, dan kesimpulan kelompokmu..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
                 <!-- Unggah Gambar / Sketsa / File Laporan LKPD -->
                 <div class="glass-card rounded-2xl p-6 space-y-4 border-2 border-sky-200 bg-sky-50/30">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
@@ -624,6 +670,11 @@
                     <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Vektor & Penguraian Gaya</h2>
                     <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
                 </div>
+                <div class="w-full pt-3 border-t border-pastel-100 space-y-2">
+                    <p class="text-xs font-extrabold text-pastel-700 uppercase">Pilih Asesmen Per Subbab (Selaras Virtual Lab &amp; E-LKPD):</p>
+                    <div id="quiz-subbab-tabs" class="flex flex-wrap gap-2"><button type="button" onclick="switchQuizSubbab('all')" id="quiz-subtab-all" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">Semua Subbab (Gabungan)</button><button type="button" onclick="switchQuizSubbab('uraian')" id="quiz-subtab-uraian" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 1A: Penguraian Vektor</button><button type="button" onclick="switchQuizSubbab('resultan')" id="quiz-subtab-resultan" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 1B: Resultan Vektor</button><button type="button" onclick="switchQuizSubbab('perkalian')" id="quiz-subtab-perkalian" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">Asesmen 1C: Perkalian Vektor</button></div>
+                    <p id="quiz-subbab-active-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl inline-block">Menampilkan: Semua Subbab (Gabungan Lengkap)</p>
+                </div>
                 <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
                     <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
                     <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
@@ -631,7 +682,7 @@
             </div>
 
             <div class="glass-card rounded-2xl p-6 space-y-5">
-                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (15 Soal)</h3>
                 <div id="mcq-container" class="space-y-4"></div>
             </div>
 
@@ -853,10 +904,10 @@
         }
         function togglePemantik(id) { document.getElementById(`pemantik-ans-${id}`).classList.toggle('hidden'); }
 
-let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 0;
+let labDataStore = { uraian: [], resultan: [], perkalian: [] }, currentLab = 'uraian', vAnim = 0;
         function switchSubLab(lid) {
             currentLab = lid;
-            ['uraian', 'resultan'].forEach(k => {
+            ['uraian', 'resultan', 'perkalian'].forEach(k => {
                 document.getElementById('sublab-panel-' + k).classList.toggle('hidden', k !== lid);
                 const b = document.getElementById('sublab-btn-' + k);
                 if (b) b.className = (k === lid) ? 'px-3 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
@@ -865,16 +916,20 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                 document.getElementById('hud-lbl-1').textContent = 'Komponen Fx';
                 document.getElementById('hud-lbl-2').textContent = 'Komponen Fy';
                 document.getElementById('hud-lbl-3').textContent = 'Vektor F & Sudut';
-            } else {
+            } else if (lid === 'resultan') {
                 document.getElementById('hud-lbl-1').textContent = 'Resultan ΣFx';
                 document.getElementById('hud-lbl-2').textContent = 'Resultan ΣFy';
                 document.getElementById('hud-lbl-3').textContent = 'Resultan R & θ_R';
+            } else {
+                document.getElementById('hud-lbl-1').textContent = 'Dot Product (A·B)';
+                document.getElementById('hud-lbl-2').textContent = 'Cross Product |A×B|';
+                document.getElementById('hud-lbl-3').textContent = 'Sudut Apit α';
             }
             updateSubLabUI();
         }
         function openLabForSheet(lid) { switchTab('virtuallab'); switchSubLab(lid); }
         function switchLKPDSheet(sid) {
-            ['uraian', 'resultan'].forEach(k => {
+            ['uraian', 'resultan', 'perkalian'].forEach(k => {
                 document.getElementById('lkpd-sheet-' + k).classList.toggle('hidden', k !== sid);
                 const b = document.getElementById('lkpd-tab-' + k);
                 if (b) b.className = (k === sid) ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
@@ -897,17 +952,28 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
             let ang = Math.atan2(ry, rx) * 180 / Math.PI; if (ang < 0) ang += 360;
             return { f1, t1, f2, t2, r1, r2, rx, ry, res, ang };
         }
+        function getPerkalianVals() {
+            const a = parseFloat(document.getElementById('pk-a').value), b = parseFloat(document.getElementById('pk-b').value), t = parseFloat(document.getElementById('pk-t').value);
+            document.getElementById('pk-a-lbl').textContent = a; document.getElementById('pk-b-lbl').textContent = b; document.getElementById('pk-t-lbl').textContent = t;
+            const rad = t * Math.PI / 180;
+            return { a, b, t, dot: a * b * Math.cos(rad), cross: a * b * Math.sin(rad) };
+        }
         function updateSubLabUI() {
             if (currentLab === 'uraian') {
                 const v = getUraianVals();
                 document.getElementById('hud-1').textContent = `${v.fx.toFixed(1)} N`;
                 document.getElementById('hud-2').textContent = `${v.fy.toFixed(1)} N`;
                 document.getElementById('hud-3').textContent = `${v.f} N (${v.t}°)`;
-            } else {
+            } else if (currentLab === 'resultan') {
                 const v = getResVals();
                 document.getElementById('hud-1').textContent = `${v.rx.toFixed(1)} N`;
                 document.getElementById('hud-2').textContent = `${v.ry.toFixed(1)} N`;
                 document.getElementById('hud-3').textContent = `${v.res.toFixed(2)} N (${v.ang.toFixed(1)}°)`;
+            } else {
+                const v = getPerkalianVals();
+                document.getElementById('hud-1').textContent = `${v.dot.toFixed(1)}`;
+                document.getElementById('hud-2').textContent = `${v.cross.toFixed(1)}`;
+                document.getElementById('hud-3').textContent = `${v.t}°`;
             }
         }
         function drawArrow(ctx, x1, y1, x2, y2, color, lbl, dash=false, lw=3.5) {
@@ -979,10 +1045,16 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                 const v = getUraianVals();
                 labDataStore.uraian.push({ f: v.f, t: v.t, fx: v.fx.toFixed(1), fy: v.fy.toFixed(1) });
                 showToast('Data penguraian vektor dicatat ke LKPD 1A!', 'success');
-            } else {
+            } else if (lid === 'resultan') {
                 const v = getResVals();
                 labDataStore.resultan.push({ f1: v.f1, t1: v.t1, f2: v.f2, t2: v.t2, rx: v.rx.toFixed(1), ry: v.ry.toFixed(1), res: v.res.toFixed(2), ang: v.ang.toFixed(1) });
                 showToast('Data resultan vektor dicatat ke LKPD 1B!', 'success');
+            } else {
+                const v = getPerkalianVals();
+                labDataStore.perkalian.push({ ab: `A=${v.a}, B=${v.b}`, t: v.t, dot: v.dot.toFixed(1), cross: v.cross.toFixed(1) });
+                const tbP = document.getElementById('lkpd-tbody-perkalian');
+                if (tbP) tbP.innerHTML = labDataStore.perkalian.map((r, i) => `<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.ab}</td><td class="p-2 border border-pastel-200">${r.t}°</td><td class="p-2 border border-pastel-200 font-bold text-sky-700">${r.dot}</td><td class="p-2 border border-pastel-200 font-bold text-emerald-700">${r.cross}</td></tr>`).join('');
+                showToast('Data perkalian vektor dicatat ke LKPD 1C!', 'success');
             }
             renderLKPDTable();
         }
@@ -1122,7 +1194,7 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
             showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
         }
 
-        const mcqData = [{'q': '1. Besaran berikut yang termasuk kelompok besaran vektor adalah ....', 'options': ['Massa, waktu, suhu', 'Gaya, kecepatan, percepatan', 'Kelajuan, jarak, energi', 'Volume, massa jenis, daya', 'Usaha, tekanan, kalor'], 'answer': 1}, {'q': '2. Dua vektor gaya masing-masing $30\\text{ N}$ dan $40\\text{ N}$ saling tegak lurus ($90^\\circ$). Besar resultannya adalah ....', 'options': ['$10\\text{ N}$', '$50\\text{ N}$', '$70\\text{ N}$', '$1200\\text{ N}$', '$25\\text{ N}$'], 'answer': 1}, {'q': '3. Sebuah gaya $F = 20\\text{ N}$ membentuk sudut $60^\\circ$ terhadap sumbu X positif. Komponen gaya pada sumbu X adalah ....', 'options': ['$10\\text{ N}$', '$10\\sqrt{2}\\text{ N}$', '$10\\sqrt{3}\\text{ N}$', '$20\\text{ N}$', '$5\\text{ N}$'], 'answer': 0}, {'q': '4. Resultan dua buah vektor akan bernilai maksimum apabila kedua vektor membentuk sudut ....', 'options': ['$0^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$', '$180^\\circ$'], 'answer': 0}, {'q': '5. Jika $\\Sigma F_x = 6\\text{ N}$ dan $\\Sigma F_y = 8\\text{ N}$, maka besar resultan vektor gaya tersebut adalah ....', 'options': ['$2\\text{ N}$', '$10\\text{ N}$', '$14\\text{ N}$', '$48\\text{ N}$', '$100\\text{ N}$'], 'answer': 1}];
+        const mcqData = [{'q': '1. Besaran berikut yang termasuk kelompok besaran vektor adalah ....', 'options': ['Massa, waktu, suhu', 'Gaya, kecepatan, percepatan', 'Kelajuan, jarak, energi', 'Volume, massa jenis, daya', 'Usaha, tekanan, kalor'], 'answer': 1}, {'q': '2. Dua vektor gaya masing-masing $30\\text{ N}$ dan $40\\text{ N}$ saling tegak lurus ($90^\\circ$). Besar resultannya adalah ....', 'options': ['$10\\text{ N}$', '$50\\text{ N}$', '$70\\text{ N}$', '$1200\\text{ N}$', '$25\\text{ N}$'], 'answer': 1}, {'q': '3. Sebuah gaya $F = 20\\text{ N}$ membentuk sudut $60^\\circ$ terhadap sumbu X positif. Komponen gaya pada sumbu X adalah ....', 'options': ['$10\\text{ N}$', '$10\\sqrt{2}\\text{ N}$', '$10\\sqrt{3}\\text{ N}$', '$20\\text{ N}$', '$5\\text{ N}$'], 'answer': 0}, {'q': '4. Resultan dua buah vektor akan bernilai maksimum apabila kedua vektor membentuk sudut ....', 'options': ['$0^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$', '$180^\\circ$'], 'answer': 0}, {'q': '5. Jika $\\Sigma F_x = 6\\text{ N}$ dan $\\Sigma F_y = 8\\text{ N}$, maka besar resultan vektor gaya tersebut adalah ....', 'options': ['$2\\text{ N}$', '$10\\text{ N}$', '$14\\text{ N}$', '$48\\text{ N}$', '$100\\text{ N}$'], 'answer': 1}, {'q': '6. Vektor $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ memiliki besar (magnitudo) sebesar ....', 'options': ['5', '7', '12', '25', '1'], 'answer': 0}, {'q': '7. Jika vektor $\\vec{P} = 2\\hat{i} + 3\\hat{j}$ dan $\\vec{Q} = 4\\hat{i} - 2\\hat{j}$, maka hasil $\\vec{P} + \\vec{Q}$ adalah ....', 'options': ['$6\\hat{i} + \\hat{j}$', '$6\\hat{i} + 5\\hat{j}$', '$-2\\hat{i} + 5\\hat{j}$', '$8\\hat{i} - 6\\hat{j}$', '$2\\hat{i} + \\hat{j}$'], 'answer': 0}, {'q': '8. Perkalian titik (dot product) antara dua vektor yang saling tegak lurus ($90^\\circ$) selalu bernilai ....', 'options': ['Nol', 'Maksimum', 'Negatif satu', 'Tak hingga', 'Sama dengan perkalian panjangnya'], 'answer': 0}, {'q': '9. Besaran fisika berikut yang merupakan hasil perkalian titik (dot product) antara vektor gaya dan vektor perpindahan adalah ....', 'options': ['Usaha', 'Momen gaya', 'Momentum sudut', 'Kecepatan sudut', 'Percepatan'], 'answer': 0}, {'q': '10. Perkalian silang (cross product) antara vektor posisi $\\vec{r}$ dan vektor gaya $\\vec{F}$ menghasilkan besaran ....', 'options': ['Momen gaya (torsi)', 'Usaha', 'Daya', 'Energi potensial', 'Impuls'], 'answer': 0}, {'q': '11. Sebuah gaya $50\\text{ N}$ membentuk sudut $37^\\circ$ terhadap sumbu X positif ($\\cos 37^\\circ = 0,8; \\sin 37^\\circ = 0,6$). Besar komponen $F_x$ dan $F_y$ berturut-turut adalah ....', 'options': ['$40\\text{ N}$ dan $30\\text{ N}$', '$30\\text{ N}$ dan $40\\text{ N}$', '$25\\text{ N}$ dan $25\\text{ N}$', '$50\\text{ N}$ dan $0\\text{ N}$', '$20\\text{ N}$ dan $30\\text{ N}$'], 'answer': 0}, {'q': '12. Dua vektor gaya masing-masing $10\\text{ N}$ mengapit sudut $120^\\circ$. Besar resultan kedua gaya tersebut adalah ....', 'options': ['$10\\text{ N}$', '$10\\sqrt{2}\\text{ N}$', '$10\\sqrt{3}\\text{ N}$', '$20\\text{ N}$', '$0\\text{ N}$'], 'answer': 0}, {'q': '13. Vektor satuan searah sumbu Z dalam koordinat Kartesius tiga dimensi dilambangkan dengan ....', 'options': ['$\\hat{k}$', '$\\hat{i}$', '$\\hat{j}$', '$\\hat{r}$', '$\\hat{n}$'], 'answer': 0}, {'q': '14. Jika suatu benda ditarik tiga gaya sebidang dan membentuk poligon tertutup saat dijumlahkan secara grafis, maka besar resultannya adalah ....', 'options': ['Nol', 'Sama dengan gaya terbesar', 'Dua kali gaya terkecil', 'Tak tentu', 'Maksimum'], 'answer': 0}, {'q': '15. Hasil dari $\\hat{i} \\times \\hat{j}$ menurut kaidah tangan kanan adalah ....', 'options': ['$\\hat{k}$', '$-\\hat{k}$', '$0$', '$1$', '$\\hat{i}$'], 'answer': 0}];
         const shortAnswerData = [{'q': '1. Besaran yang memiliki nilai dan arah disebut besaran ....', 'keys': ['vektor'], 'hint': 'vektor'}, {'q': '2. Komponen vektor $F$ pada sumbu horizontal ($X$) dirumuskan sebagai $F \\cdot \\dots$', 'keys': ['cos', 'cosinus'], 'hint': 'cos θ'}, {'q': '3. Komponen vektor $F$ pada sumbu vertikal ($Y$) dirumuskan sebagai $F \\cdot \\dots$', 'keys': ['sin', 'sinus'], 'hint': 'sin θ'}, {'q': '4. Dua vektor sama besar $10\\text{ N}$ berlawanan arah ($180^\\circ$) memiliki resultan .... N', 'keys': ['0', 'nol'], 'hint': '0'}, {'q': '5. Nilai dari $\\cos 60^\\circ$ adalah ....', 'keys': ['0,5', '0.5', '1/2', 'setengah'], 'hint': '0,5'}, {'q': '6. Nilai dari $\\sin 30^\\circ$ adalah ....', 'keys': ['0,5', '0.5', '1/2', 'setengah'], 'hint': '0,5'}, {'q': '7. Sudut istimewa yang memiliki nilai $\\sin \\theta = \\cos \\theta$ adalah .... derajat', 'keys': ['45'], 'hint': '45'}, {'q': '8. Vektor satuan pada arah sumbu X positif dilambangkan dengan huruf ....', 'keys': ['i'], 'hint': 'i'}, {'q': '9. Vektor satuan pada arah sumbu Y positif dilambangkan dengan huruf ....', 'keys': ['j'], 'hint': 'j'}, {'q': '10. Jika benda dalam kesetimbangan translasi, maka resultan vektor gaya bernilai ....', 'keys': ['0', 'nol'], 'hint': '0'}];
         const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Sebuah gaya tarik sebesar $40\\text{ N}$ membentuk sudut $30^\\circ$ terhadap lantai mendatar. Hitung komponen gaya horizontal ($F_x$) dan vertikal ($F_y$)!', 'solution': '$F_x = 40 \\cos 30^\\circ = \\mathbf{20\\sqrt{3}\\text{ N}}$, $F_y = 40 \\sin 30^\\circ = \\mathbf{20\\text{ N}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Dua vektor gaya masing-masing $10\\text{ N}$ dan $10\\text{ N}$ mengapit sudut $60^\\circ$. Tentukan besar resultan kedua vektor!', 'solution': '$R = \\sqrt{10^2 + 10^2 + 2(10)(10)\\cos 60^\\circ} = \\mathbf{10\\sqrt{3}\\text{ N}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Sebuah perahu bergerak ke timur dengan kecepatan $8\\text{ m/s}$ menyeberangi sungai berarus ke utara $6\\text{ m/s}$. Berapa besar kecepatan resultan perahu?', 'solution': '$v_R = \\sqrt{8^2 + 6^2} = \\mathbf{10\\text{ m/s}}$'}];
 
@@ -1135,23 +1207,26 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                         <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
                     </label>
                 `).join('');
-                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
             });
             const shortBox = document.getElementById('short-container');
             shortAnswerData.forEach((item, i) => {
-                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
             });
             const essayBox = document.getElementById('essay-container');
             essayData.forEach((item, i) => {
-                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
             });
         }
         async function gradeAndSubmitQuiz(downloadFile = false) {
             const st = ensureStudentIdentity();
             if (!st) return;
 
-            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
-            mcqData.forEach((item, i) => {
+            const activeIdx = getActiveQuizIndices();
+            let scorePoints = 0, totalItems = activeIdx.mcq.length + activeIdx.short.length;
+
+            activeIdx.mcq.forEach((i) => {
+                const item = mcqData[i];
                 const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
                 const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
                 item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
@@ -1164,7 +1239,8 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                     fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
                 }
             });
-            shortAnswerData.forEach((item, i) => {
+            activeIdx.short.forEach((i) => {
+                const item = shortAnswerData[i];
                 const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
                 const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
                 const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
@@ -1176,12 +1252,11 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                     fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
                 }
             });
-            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            const finalScore = totalItems > 0 ? Math.round((scorePoints / totalItems) * 100) : 0;
             document.getElementById('total-score-card').classList.remove('hidden');
             document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
 
-            // Automatically reveal Essay solutions after submission
-            essayData.forEach((_, i) => {
+            activeIdx.essay.forEach((i) => {
                 const sol = document.getElementById(`essay-sol-${i}`);
                 const bdg = document.getElementById(`essay-badge-${i}`);
                 if (sol) sol.classList.remove('hidden');
@@ -1194,11 +1269,14 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
                 renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
             }
 
-            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const essays = activeIdx.essay.map((i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
             const rec = await saveSubmissionRecord({
                 nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
-                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
-                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+                bab: CURRENT_BAB_LABEL, jenis: `Kuis (${activeIdx.label})`, skor: finalScore,
+                ringkasan: `[${activeIdx.label}] Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
             });
             if (downloadFile) exportSubmissionJSON(rec);
 
@@ -1208,13 +1286,12 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
             if (finalScore < kkmVal) {
                 document.getElementById('remedial-box').classList.remove('hidden');
                 document.getElementById('pengayaan-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
             } else {
                 document.getElementById('pengayaan-box').classList.remove('hidden');
                 document.getElementById('remedial-box').classList.add('hidden');
-                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+                showToast(`Skor ${activeIdx.label}: ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
             }
-    
         }
         function resetObjectiveQuiz() {
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -1267,11 +1344,74 @@ let labDataStore = { uraian: [], resultan: [] }, currentLab = 'uraian', vAnim = 
             showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
         }
     
+        
+        const SUBBAB_QUIZ_SPECS = [{'id': 'uraian', 'label': 'Asesmen 1A: Penguraian Vektor', 'title': 'Subbab 1A: Penguraian Komponen Vektor & Vektor Satuan', 'mcq_idx': [0, 2, 5, 10, 12], 'short_idx': [0, 1, 2, 4, 5, 6, 7, 8], 'essay_idx': [0]}, {'id': 'resultan', 'label': 'Asesmen 1B: Resultan Vektor', 'title': 'Subbab 1B: Penjumlahan & Resultan Vektor', 'mcq_idx': [1, 3, 4, 6, 11, 13], 'short_idx': [3, 9], 'essay_idx': [1, 2]}, {'id': 'perkalian', 'label': 'Asesmen 1C: Perkalian Vektor', 'title': 'Subbab 1C: Perkalian Titik (Dot) & Silang (Cross)', 'mcq_idx': [7, 8, 9, 14], 'short_idx': [], 'essay_idx': []}];
+        let activeQuizSubbab = 'all';
+
+        function getActiveQuizIndices() {
+            if (activeQuizSubbab === 'all') {
+                return {
+                    mcq: mcqData.map((_, i) => i),
+                    short: shortAnswerData.map((_, i) => i),
+                    essay: essayData.map((_, i) => i),
+                    label: 'Semua Subbab'
+                };
+            }
+            const found = SUBBAB_QUIZ_SPECS.find(s => s.id === activeQuizSubbab) || SUBBAB_QUIZ_SPECS[0];
+            return {
+                mcq: found.mcq_idx,
+                short: found.short_idx,
+                essay: found.essay_idx,
+                label: found.label
+            };
+        }
+
+        function switchQuizSubbab(subId) {
+            activeQuizSubbab = subId;
+            ['all', ...SUBBAB_QUIZ_SPECS.map(s => s.id)].forEach(id => {
+                const btn = document.getElementById('quiz-subtab-' + id);
+                if (btn) {
+                    btn.className = (id === subId)
+                        ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+                }
+            });
+            const idxObj = getActiveQuizIndices();
+            const titleEl = document.getElementById('quiz-subbab-active-title');
+            if (titleEl) {
+                const spec = SUBBAB_QUIZ_SPECS.find(s => s.id === subId);
+                titleEl.textContent = spec ? `Menampilkan: ${spec.title}` : 'Menampilkan: Semua Subbab (Gabungan Lengkap)';
+            }
+            mcqData.forEach((_, i) => {
+                const el = document.getElementById(`mcq-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.mcq.includes(i));
+            });
+            shortAnswerData.forEach((_, i) => {
+                const el = document.getElementById(`short-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.short.includes(i));
+            });
+            essayData.forEach((_, i) => {
+                const el = document.getElementById(`essay-card-${i}`);
+                if (el) el.classList.toggle('hidden', !idxObj.essay.includes(i));
+            });
+            const shortSection = document.getElementById('short-container')?.parentElement;
+            if (shortSection) {
+                const hasShort = idxObj.short.length > 0;
+                document.getElementById('short-container').classList.toggle('hidden', !hasShort);
+            }
+            const essaySection = document.getElementById('essay-container')?.parentElement;
+            if (essaySection) {
+                essaySection.classList.toggle('hidden', idxObj.essay.length === 0);
+            }
+            document.getElementById('total-score-card').classList.add('hidden');
+        }
+    
         window.onload = function() {
             syncStudentBadges();
             document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
             renderLKPDTable();
             initQuizUI();
+            switchQuizSubbab('all');
             initSim();
             if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
         };
