@@ -3,117 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Modul Interaktif Fisika Kelas XI - Simulasi Per Bab</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>E-Modul Interaktif Fisika Kelas XI — Erna Wahyu Septianna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff5f8; color: #1e293b; }
+    </style>
 </head>
-<body>
-    <header class="hero">
-        <h1>E-Modul Interaktif Fisika Kelas XI</h1>
-        <p>Berbasis Pendekatan STEM dengan Laboratorium Simulasi Interaktif Per Bab</p>
-        <p style="font-size:0.9rem;">Penyusun: Intan Diah Ayu Lestari (NPM: 2623022004) — Magister Pendidikan Fisika, Universitas Lampung</p>
-        <span class="badge">Revisi Simulasi Per Bab (Bab 1–7) • Lengkap</span>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-gradient-to-r from-pink-700 via-rose-600 to-pink-600 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-8 text-center">
+            <span class="inline-block bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2.5">E-Modul Fisika SMA Kelas XI • Bab 1–7 Lengkap</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">E-Modul Interaktif Fisika Kelas XI</h1>
+            <p class="text-pink-100 text-sm sm:text-base max-w-2xl mx-auto">Berbasis Pendekatan STEM dengan Laboratorium Simulasi Interaktif Per Bab</p>
+            <p class="text-xs sm:text-sm font-medium text-white/95 mt-3 bg-pink-900/30 inline-block px-4 py-1.5 rounded-xl border border-white/15">Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung</p>
+        </div>
     </header>
-    <nav class="navbar">
-<a href="index.html" class="active">Beranda</a>
-<a href="bab1_vektor.html">Bab 1</a>
-<a href="bab2_kinematika.html">Bab 2</a>
-<a href="bab3_hukum_newton.html">Bab 3</a>
-<a href="bab4_dinamika_rotasi.html">Bab 4</a>
-<a href="bab5_fluida.html">Bab 5</a>
-<a href="bab6_getaran_gelombang.html">Bab 6</a>
-<a href="bab7_kalor_termodinamika.html">Bab 7</a>
-<a href="guru.html">Panduan Guru</a>
-</nav>
-    <main class="container">
-        <section class="card">
-            <h2>Daftar Bab & Simulasi Interaktif (Bab 1–7)</h2>
-            <p>Setiap bab dilengkapi ringkasan konsep, integrasi STEM, simulasi interaktif khusus bab tersebut, serta lembar refleksi pemecahan masalah.</p>
-            <div class="grid-chapters">
-                <div class="chapter-box">
-        <div>
-            <strong>Bab 1</strong>
-            <h3>Vektor dalam Fisika</h3>
-            <p style="font-size:0.88rem;color:#444;">Penguraian Vektor, Resultan & Trigonometri, serta Perkalian Titik & Silang</p>
+
+    <nav class="sticky top-0 z-30 bg-pink-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap justify-center gap-1.5">
+            <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-pink-800 shadow-sm">Beranda</a>
+<a href="bab1_vektor.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 1</a>
+<a href="bab2_kinematika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 2</a>
+<a href="bab3_hukum_newton.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 3</a>
+<a href="bab4_dinamika_rotasi.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 4</a>
+<a href="bab5_fluida.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 5</a>
+<a href="bab6_getaran_gelombang.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 6</a>
+<a href="bab7_kalor_termodinamika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 7</a>
+<a href="guru.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Panduan Guru</a>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab1_vektor.html" class="btn">Buka Bab 1</a>
-            <a href="simulasi/simulasi_bab_1.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+    </nav>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+        
+<section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-pink-600">
+    <h2 class="text-xl sm:text-2xl font-extrabold text-pink-900">Daftar Bab &amp; Simulasi Interaktif (Bab 1–7)</h2>
+    <p class="text-sm text-slate-600 mt-1">Setiap bab dilengkapi ringkasan konsep fisika, integrasi STEM, simulasi interaktif khusus bab tersebut, serta lembar refleksi pemecahan masalah.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+        
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+        <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 1</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Vektor dalam Fisika</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Penguraian Vektor, Resultan & Trigonometri, serta Perkalian Titik & Silang</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab1_vektor.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 1</a>
+            <a href="simulasi/simulasi_bab_1.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 2</strong>
-            <h3>Kinematika Gerak</h3>
-            <p style="font-size:0.88rem;color:#444;">Gerak Lurus (GLB, GLBB, Vertikal & Jarak Henti), Gerak Parabola, & Gerak Melingkar</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 2</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Kinematika Gerak</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Gerak Lurus (GLB, GLBB, Vertikal & Jarak Henti), Gerak Parabola, & Gerak Melingkar</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab2_kinematika.html" class="btn">Buka Bab 2</a>
-            <a href="simulasi/simulasi_bab_2.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab2_kinematika.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 2</a>
+            <a href="simulasi/simulasi_bab_2.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 3</strong>
-            <h3>Dinamika Gerak & Rotasi</h3>
-            <p style="font-size:0.88rem;color:#444;">Hukum I, II, III Newton, Impuls & Momentum, serta Gerak Rotasi Benda Tegar</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 3</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Dinamika Gerak & Rotasi</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Hukum I, II, III Newton, Impuls & Momentum, serta Gerak Rotasi Benda Tegar</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab3_hukum_newton.html" class="btn">Buka Bab 3</a>
-            <a href="simulasi/simulasi_bab_3.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab3_hukum_newton.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 3</a>
+            <a href="simulasi/simulasi_bab_3.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 4</strong>
-            <h3>Mekanika Fluida (Statis & Dinamis)</h3>
-            <p style="font-size:0.88rem;color:#444;">Tekanan Hidrostatis, Hukum Archimedes, Kapilaritas/Stokes, Kontinuitas & Bernoulli</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 4</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Mekanika Fluida (Statis & Dinamis)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Tekanan Hidrostatis, Hukum Archimedes, Kapilaritas/Stokes, Kontinuitas & Bernoulli</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab4_dinamika_rotasi.html" class="btn">Buka Bab 4</a>
-            <a href="simulasi/simulasi_bab_4.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab4_dinamika_rotasi.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 4</a>
+            <a href="simulasi/simulasi_bab_4.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 5</strong>
-            <h3>Gelombang, Bunyi & Cahaya</h3>
-            <p style="font-size:0.88rem;color:#444;">Gelombang Mekanik & Stasioner, Efek Doppler, Pipa Organa, Interferensi & Polarisasi</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 5</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Gelombang, Bunyi & Cahaya</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Gelombang Mekanik & Stasioner, Efek Doppler, Pipa Organa, Interferensi & Polarisasi</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab5_fluida.html" class="btn">Buka Bab 5</a>
-            <a href="simulasi/simulasi_bab_5.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab5_fluida.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 5</a>
+            <a href="simulasi/simulasi_bab_5.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 6</strong>
-            <h3>Kalor & Perpindahan Panas</h3>
-            <p style="font-size:0.88rem;color:#444;">Konversi Termometer, Kalor Jenis & Laten, Asas Black, Pemuaian, & Konduksi/Konveksi/Radiasi</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 6</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Kalor & Perpindahan Panas</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Konversi Termometer, Kalor Jenis & Laten, Asas Black, Pemuaian, & Konduksi/Konveksi/Radiasi</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab6_getaran_gelombang.html" class="btn">Buka Bab 6</a>
-            <a href="simulasi/simulasi_bab_6.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab6_getaran_gelombang.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 6</a>
+            <a href="simulasi/simulasi_bab_6.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-<div class="chapter-box">
+    
+    <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
         <div>
-            <strong>Bab 7</strong>
-            <h3>Termodinamika</h3>
-            <p style="font-size:0.88rem;color:#444;">Hukum Gas Ideal (PV = nRT), Sistem Termodinamika, Proses 4-Tahap, Hukum I & Siklus Carnot</p>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-pink-700 bg-pink-200/70 px-2.5 py-0.5 rounded-md">Bab 7</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">Termodinamika</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Hukum Gas Ideal (PV = nRT), Sistem Termodinamika, Proses 4-Tahap, Hukum I & Siklus Carnot</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-            <a href="bab7_kalor_termodinamika.html" class="btn">Buka Bab 7</a>
-            <a href="simulasi/simulasi_bab_7.html" target="_blank" class="btn btn-outline">Simulasi Layar Penuh</a>
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-pink-200/70">
+            <a href="bab7_kalor_termodinamika.html" class="flex-1 text-center bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl transition-all">Buka Bab 7</a>
+            <a href="simulasi/simulasi_bab_7.html" target="_blank" class="bg-white hover:bg-pink-100 text-pink-800 border border-pink-300 text-xs font-bold py-2 px-3 rounded-xl transition-all">Simulasi ↗</a>
         </div>
     </div>
-            </div>
-        </section>
-        <section class="card">
-            <h2>Panduan & Rubrik Guru</h2>
-            <p>Akses panduan pembelajaran STEM dan rubrik asesmen pemecahan masalah pada halaman khusus guru.</p>
-            <a href="guru.html" class="btn">Buka Halaman Guru (guru.html)</a>
-        </section>
+    
+    </div>
+</section>
+
+<section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-rose-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-pink-900">Panduan &amp; Rubrik Asesmen Guru</h2>
+        <p class="text-sm text-slate-600 mt-1">Akses sintaks pembelajaran STEM, tabel simulasi terintegrasi, dan rubrik penilaian pemecahan masalah.</p>
+    </div>
+    <a href="guru.html" class="bg-pink-800 hover:bg-pink-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm whitespace-nowrap transition-all">Buka Halaman Guru →</a>
+</section>
+
     </main>
-    <script src="assets/js/script.js"></script>
+
+    <footer class="bg-white border-t border-pink-100 py-5 text-center text-xs text-slate-500 mt-auto">
+        E-Modul Interaktif Fisika SMA Kelas XI • Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung
+    </footer>
+
+    <script>
+        function simpanRefleksi(babId, storageKey) {
+            const nama = document.getElementById('nama_' + babId)?.value.trim() || 'Peserta Didik';
+            const ide = document.getElementById('ide_' + babId)?.value.trim() || '';
+            const analisis = document.getElementById('analisis_' + babId)?.value.trim() || '';
+            const out = document.getElementById('res_' + babId);
+            if (!ide && !analisis) {
+                out.innerHTML = 'Silakan isi rancangan solusi STEM atau analisis masalah terlebih dahulu.';
+                return;
+            }
+            const payload = { nama, ide, analisis, waktu: new Date().toLocaleString('id-ID') };
+            localStorage.setItem(storageKey, JSON.stringify(payload));
+            out.innerHTML = `Tersimpan untuk <strong>${nama}</strong> (${payload.waktu})<br><strong>Rancangan STEM:</strong> ${ide || '-'}<br><strong>Analisis:</strong> ${analisis || '-'}`;
+        }
+    </script>
 </body>
 </html>

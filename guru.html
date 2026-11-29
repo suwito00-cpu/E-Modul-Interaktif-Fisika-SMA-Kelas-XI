@@ -3,53 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panduan Guru - E-Modul Fisika Kelas XI</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Panduan Guru — E-Modul Fisika Kelas XI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff5f8; color: #1e293b; }
+    </style>
 </head>
-<body>
-    <header class="hero">
-        <h1>Halaman Panduan & Asesmen Guru</h1>
-        <p>E-Modul Interaktif Fisika Kelas XI Berbasis STEM</p>
-        <span class="badge">Penyusun: Intan Diah Ayu Lestari</span>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-gradient-to-r from-pink-700 via-rose-600 to-pink-600 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-8 text-center">
+            <span class="inline-block bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2.5">Panduan Pendidik • Bab 1–7</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">Halaman Panduan & Asesmen Guru</h1>
+            <p class="text-pink-100 text-sm sm:text-base max-w-2xl mx-auto">E-Modul Interaktif Fisika Kelas XI Berbasis STEM</p>
+            <p class="text-xs sm:text-sm font-medium text-white/95 mt-3 bg-pink-900/30 inline-block px-4 py-1.5 rounded-xl border border-white/15">Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung</p>
+        </div>
     </header>
-    <nav class="navbar">
-<a href="index.html">Beranda</a>
-<a href="bab1_vektor.html">Bab 1</a>
-<a href="bab2_kinematika.html">Bab 2</a>
-<a href="bab3_hukum_newton.html">Bab 3</a>
-<a href="bab4_dinamika_rotasi.html">Bab 4</a>
-<a href="bab5_fluida.html">Bab 5</a>
-<a href="bab6_getaran_gelombang.html">Bab 6</a>
-<a href="bab7_kalor_termodinamika.html">Bab 7</a>
-<a href="guru.html" class="active">Panduan Guru</a>
-</nav>
-    <main class="container">
-        <section class="card">
-            <h2>Panduan Penggunaan Simulasi Per Bab</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Bab</th>
-                        <th>Topik Utama</th>
-                        <th>File Simulasi Terintegrasi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Bab 1</td><td>Analisis Vektor (1A, 1B, 1C)</td><td><code>simulasi/simulasi_bab_1.html</code></td></tr>
-                    <tr><td>Bab 2</td><td>Kinematika Gerak (2A, 2B, 2C)</td><td><code>simulasi/simulasi_bab_2.html</code></td></tr>
-                    <tr><td>Bab 3</td><td>Dinamika Gerak & Rotasi (A, B, C)</td><td><code>simulasi/simulasi_bab_3.html</code></td></tr>
-                    <tr><td>Bab 4</td><td>Mekanika Fluida (4A Statis & 4B Dinamis)</td><td><code>simulasi/simulasi_bab_4.html</code></td></tr>
-                    <tr><td>Bab 5</td><td>Gelombang, Bunyi & Cahaya (5A, 5B, 5C)</td><td><code>simulasi/simulasi_bab_5.html</code></td></tr>
-                    <tr><td>Bab 6</td><td>Kalor & Perpindahan Panas (6A & 6B)</td><td><code>simulasi/simulasi_bab_6.html</code></td></tr>
-                    <tr><td>Bab 7</td><td>Termodinamika (7A & 7B)</td><td><code>simulasi/simulasi_bab_7.html</code></td></tr>
-                </tbody>
-            </table>
-            <div class="nav-footer">
-                <a href="bab7_kalor_termodinamika.html" class="btn">Kembali ke Bab 7</a>
-                <a href="index.html" class="btn">Kembali ke Beranda</a>
-            </div>
-        </section>
+
+    <nav class="sticky top-0 z-30 bg-pink-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap justify-center gap-1.5">
+            <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Beranda</a>
+<a href="bab1_vektor.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 1</a>
+<a href="bab2_kinematika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 2</a>
+<a href="bab3_hukum_newton.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 3</a>
+<a href="bab4_dinamika_rotasi.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 4</a>
+<a href="bab5_fluida.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 5</a>
+<a href="bab6_getaran_gelombang.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 6</a>
+<a href="bab7_kalor_termodinamika.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-white/90 hover:bg-pink-700/70 hover:text-white">Bab 7</a>
+<a href="guru.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-pink-800 shadow-sm">Panduan Guru</a>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+        
+<section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-pink-600 space-y-4">
+    <h2 class="text-xl font-extrabold text-pink-900">Daftar Simulasi Interaktif Per Bab</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+                <tr class="bg-pink-100 text-pink-900">
+                    <th class="p-3 border border-pink-200">Bab</th>
+                    <th class="p-3 border border-pink-200">Materi Pokok</th>
+                    <th class="p-3 border border-pink-200">Sub-Simulasi</th>
+                    <th class="p-3 border border-pink-200">Akses</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 1</td><td class="p-3 border border-pink-200">Vektor dalam Fisika</td><td class="p-3 border border-pink-200">1A Penguraian, 1B Resultan &amp; Trigonometri, 1C Dot &amp; Cross</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_1.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 2</td><td class="p-3 border border-pink-200">Kinematika Gerak</td><td class="p-3 border border-pink-200">2A Gerak Lurus, 2B Gerak Parabola, 2C Gerak Melingkar</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_2.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 3</td><td class="p-3 border border-pink-200">Dinamika Gerak &amp; Rotasi</td><td class="p-3 border border-pink-200">A Hukum I–III Newton, B Impuls &amp; Momentum, C Gerak Rotasi</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_3.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 4</td><td class="p-3 border border-pink-200">Mekanika Fluida</td><td class="p-3 border border-pink-200">4A Fluida Statis &amp; 4B Fluida Dinamis (Kontinuitas &amp; Bernoulli)</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_4.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 5</td><td class="p-3 border border-pink-200">Gelombang, Bunyi &amp; Cahaya</td><td class="p-3 border border-pink-200">5A Gelombang Mekanik, 5B Gelombang Bunyi, 5C Gelombang Cahaya</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_5.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 6</td><td class="p-3 border border-pink-200">Kalor &amp; Perpindahan Panas</td><td class="p-3 border border-pink-200">6A Suhu, Kalor &amp; Pemuaian; 6B Konduksi, Konveksi &amp; Radiasi</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_6.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Bab 7</td><td class="p-3 border border-pink-200">Termodinamika</td><td class="p-3 border border-pink-200">7A Gas Ideal &amp; Sistem; 7B Proses, Hukum I &amp; II (Carnot)</td><td class="p-3 border border-pink-200"><a href="simulasi/simulasi_bab_7.html" target="_blank" class="text-pink-700 font-bold underline">Buka Simulasi</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-pink-100 border-t-4 border-t-rose-600 space-y-4">
+    <h2 class="text-xl font-extrabold text-pink-900">Rubrik Penilaian Pemecahan Masalah STEM (Skala 1–4)</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+                <tr class="bg-pink-100 text-pink-900">
+                    <th class="p-3 border border-pink-200">Aspek</th>
+                    <th class="p-3 border border-pink-200">Skor 4 (Sangat Baik)</th>
+                    <th class="p-3 border border-pink-200">Skor 2–3 (Cukup/Baik)</th>
+                    <th class="p-3 border border-pink-200">Skor 1 (Perlu Bimbingan)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="p-3 border border-pink-200 font-bold">Identifikasi Masalah &amp; Variabel</td><td class="p-3 border border-pink-200">Menentukan seluruh besaran, satuan, dan kondisi fisis secara tepat.</td><td class="p-3 border border-pink-200">Menentukan sebagian besar variabel dengan sedikit kekeliruan satuan.</td><td class="p-3 border border-pink-200">Belum mampu mengidentifikasi variabel utama masalah.</td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Strategi &amp; Eksperimen Simulasi</td><td class="p-3 border border-pink-200">Menguji variabel secara sistematis dan menerapkan prinsip/rumus dengan akurat.</td><td class="p-3 border border-pink-200">Langkah cukup runtut namun terdapat kekeliruan kecil pada analisis data.</td><td class="p-3 border border-pink-200">Strategi penyelesaian belum terarah atau tidak sesuai konsep.</td></tr>
+                <tr><td class="p-3 border border-pink-200 font-bold">Solusi Rekayasa (Engineering)</td><td class="p-3 border border-pink-200">Merancang solusi teknis realistis berbasis data simulasi &amp; konsep fisika.</td><td class="p-3 border border-pink-200">Memberikan rancangan umum yang cukup relevan dengan permasalahan.</td><td class="p-3 border border-pink-200">Kesimpulan belum menjawab permasalahan yang diajukan.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="flex justify-between pt-4 border-t border-pink-100">
+        <a href="bab7_kalor_termodinamika.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all">← Kembali ke Bab 7</a>
+        <a href="index.html" class="bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition-all">Beranda →</a>
+    </div>
+</section>
+
     </main>
-    <script src="assets/js/script.js"></script>
+
+    <footer class="bg-white border-t border-pink-100 py-5 text-center text-xs text-slate-500 mt-auto">
+        E-Modul Interaktif Fisika SMA Kelas XI • Penyusun: Erna Wahyu Septianna — Magister Pendidikan Fisika, Universitas Lampung
+    </footer>
+
+    <script>
+        function simpanRefleksi(babId, storageKey) {
+            const nama = document.getElementById('nama_' + babId)?.value.trim() || 'Peserta Didik';
+            const ide = document.getElementById('ide_' + babId)?.value.trim() || '';
+            const analisis = document.getElementById('analisis_' + babId)?.value.trim() || '';
+            const out = document.getElementById('res_' + babId);
+            if (!ide && !analisis) {
+                out.innerHTML = 'Silakan isi rancangan solusi STEM atau analisis masalah terlebih dahulu.';
+                return;
+            }
+            const payload = { nama, ide, analisis, waktu: new Date().toLocaleString('id-ID') };
+            localStorage.setItem(storageKey, JSON.stringify(payload));
+            out.innerHTML = `Tersimpan untuk <strong>${nama}</strong> (${payload.waktu})<br><strong>Rancangan STEM:</strong> ${ide || '-'}<br><strong>Analisis:</strong> ${analisis || '-'}`;
+        }
+    </script>
 </body>
 </html>
