@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7: Suhu, Kalor & Hukum Termodinamika | E-Modul Fisika Kelas XI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        pastel: { 50: '#fff5f7', 100: '#ffe4ea', 200: '#fecdd8', 300: '#fda4b8', 400: '#fb7192', 500: '#f43f6e', 600: '#e11d54', 700: '#be1244', 800: '#9f123e', 900: '#88133a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fff8fa; color: #33292c; scroll-behavior: smooth; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid #fecdd8; box-shadow: 0 10px 25px -5px rgba(244, 63, 110, 0.08), 0 8px 10px -6px rgba(244, 63, 110, 0.04); }
+        .tab-active { background: linear-gradient(135deg, #f43f6e 0%, #fb7192 100%); color: white; box-shadow: 0 4px 14px rgba(244, 63, 110, 0.35); }
+        .tab-inactive { background-color: white; color: #6b4c55; border: 1px solid #fecdd8; }
+        .tab-inactive:hover { background-color: #fff5f7; color: #e11d54; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #e11d54; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; margin-top: -7px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #fecdd8; border-radius: 999px; }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-lkpd, #printable-lkpd * { visibility: visible; }
+            #printable-lkpd { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pastel-200 selection:text-pastel-900">
+    
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    
+    <div id="student-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-pastel-200 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-pastel-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base text-gray-900">Identitas Peserta Didik</h3>
+                        <p class="text-[11px] text-gray-500">Wajib diisi untuk perekaman nilai E-LKPD & Kuis</p>
+                    </div>
+                </div>
+                <button onclick="closeStudentModal()" class="text-gray-400 hover:text-gray-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitStudentModal(event)" class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="modal-st-nama" required placeholder="Contoh: Aulia Rahma" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label>
+                        <input type="text" id="modal-st-kelas" required placeholder="XI IPA 1" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">No. Absen / NISN</label>
+                        <input type="text" id="modal-st-absen" placeholder="05" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Kelompok (Opsional)</label>
+                    <input type="text" id="modal-st-kelompok" placeholder="Contoh: Kelompok 2" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeStudentModal()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer">Simpan Identitas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="bg-pastel-900 text-white text-xs py-1.5 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="inline-flex items-center gap-1 font-bold text-pink-200 hover:text-white transition">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Portal Siswa
+                </a>
+                
+                <span class="text-pastel-400">|</span>
+                <a href="bab6_getaran_gelombang.html" class="text-pink-200 hover:text-white transition hidden sm:inline">← Sebelumnya</a>
+                <span class="text-pastel-400 hidden sm:inline">|</span>
+                <a href="index.html" class="text-pink-200 hover:text-white transition hidden sm:inline">Berikutnya →</a>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openStudentModal()" id="active-student-badge" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold text-white transition cursor-pointer">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>
+                </button>
+                <select id="chapter-jump" onchange="if(this.value) window.location.href=this.value" class="bg-pastel-800 text-white border border-pastel-600 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none cursor-pointer">
+                    <option value="index.html">🏠 Portal Utama & Rekap Guru</option><option value="bab1_vektor.html" >Bab 1: Vektor — Vektor & Penguraian Gaya</option><option value="bab2_kinematika.html" >Bab 2: Kinematika — Kinematika Gerak Lurus & Parabola</option><option value="bab3_hukum_newton.html" >Bab 3: Hukum Newton — Dinamika Gerak & Hukum Newton</option><option value="bab4_dinamika_rotasi.html" >Bab 4: Dinamika Rotasi — Dinamika Rotasi & Kesetimbangan Benda Tegar</option><option value="bab5_fluida.html" >Bab 5: Fluida — Fluida Statis & Fluida Dinamis</option><option value="bab6_getaran_gelombang.html" >Bab 6: Getaran & Gelombang — Getaran Harmonis & Gelombang Mekanik</option><option value="bab7_kalor_termodinamika.html" selected>Bab 7: Kalor & Termodinamika — Suhu, Kalor & Hukum Termodinamika</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <header class="bg-gradient-to-r from-pastel-100 via-pastel-50 to-pink-100 border-b border-pastel-200 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-500 to-pastel-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-800">Bab 7 • Kelas XI Fase F</span>
+                            <span class="text-[11px] font-medium text-pastel-700 hidden sm:inline">Problem Based Learning (PBL) • STEM</span>
+                        </div>
+                        <h1 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900 leading-tight">
+                            E-Modul Interaktif: <span class="text-pastel-600">Suhu, Kalor & Hukum Termodinamika</span>
+                        </h1>
+                    </div>
+                </div>
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <button onclick="switchTab('beranda')" id="nav-beranda" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="compass" class="w-4 h-4"></i><span>Apersepsi & Sintaks</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="nav-materi" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="book-open" class="w-4 h-4"></i><span>Bahan Ajar Lengkap</span>
+                    </button>
+                    <button onclick="switchTab('virtuallab')" id="nav-virtuallab" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i><span>Virtual Lab</span>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-bold">Simulasi</span>
+                    </button>
+                    <button onclick="switchTab('lkpd')" id="nav-lkpd" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>E-LKPD Sintaks</span>
+                    </button>
+                    <button onclick="switchTab('asesmen')" id="nav-asesmen" class="tab-btn tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="award" class="w-4 h-4"></i><span>Asesmen & Kuis</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- TAB 1: APERSEPSI BERITA/VIDEO & SINTAKS MODEL -->
+        <section id="tab-beranda" class="tab-content space-y-8">
+            <div class="rounded-3xl bg-gradient-to-br from-pastel-500 via-pastel-400 to-rose-400 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Kurikulum Merdeka Fase F • Problem Based Learning (PBL) • STEM</span>
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">Bab 7: Suhu, Kalor & Hukum Termodinamika</h2>
+                        <p class="text-pink-50 text-sm sm:text-base leading-relaxed max-w-2xl">Mengadopsi Buku Resmi Fisika SMA/MA Kelas XI (Kemendikbudristek, 2022). Pelajari kalor jenis, kalor laten, Asas Black, perpindahan kalor, dan Hukum I & II Termodinamika pada gas ideal mengikuti 5 sintaks PBL-STEM.</p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="openStudentModal()" class="px-5 py-2.5 rounded-xl bg-white text-pastel-700 font-bold text-sm shadow-md hover:bg-pastel-50 transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> 1. Isi Identitas Siswa
+                            </button>
+                            <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-xl bg-pastel-800/40 hover:bg-pastel-800/60 border border-white/40 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> 2. Pelajari Bahan Ajar
+                            </button>
+                            <button onclick="switchTab('lkpd')" class="px-5 py-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-700 border border-white/40 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i> 3. Kerjakan E-LKPD Sintaks
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="bg-white/95 text-gray-800 rounded-2xl p-5 shadow-lg border border-pastel-200 max-w-xs w-full animate-float space-y-2.5">
+                            <p class="text-xs font-extrabold text-pastel-600 uppercase">Integrasi 4 Pilar STEM</p>
+                            <div class="text-xs space-y-1.5 text-gray-700">
+                                <p><strong class="text-pastel-700">S (Science):</strong> Kalor jenis, kalor laten, Asas Black, konduksi-konveksi-radiasi, dan Hukum I & II Termodinamika.</p>
+                                <p><strong class="text-sky-700">T (Technology):</strong> Simulasi Kalorimeter Pemanas Digital dengan indikator termometer dan perubahan suhu real-time.</p>
+                                <p><strong class="text-emerald-700">E (Engineering):</strong> Rekayasa isolator termal pada termos vakum ganda dan kotak rantai dingin (cold chain) distribusi vaksin.</p>
+                                <p><strong class="text-purple-700">M (Mathematics):</strong> Persamaan kesetimbangan energi termal $Q = m c \Delta T$, $\Delta U = Q - W$, dan efisiensi Carnot $\eta = (1 - T_2/T_1) \times 100\%$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDI KASUS BERITA & TAUTAN VIDEO APERSEPSI -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-pastel-300">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-pastel-100 pb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Berita Inovasi Rantai Dingin & Video Apersepsi • Sintak 1 PBL</span>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Tantangan Distribusi Rantai Dingin (Cold Chain) Vaksin ke Pelosok Nusantara & Efek Urban Heat Island</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Sumber Konteks: Konteks Kesehatan Masyarakat & Lingkungan Perkotaan Indonesia</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=perpindahan+kalor+dan+hukum+termodinamika+dalam+kehidupan+sehari+hari" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md flex items-center gap-2 shrink-0 transition">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                        <span>Buka Video Apersepsi (YouTube)</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                            <div class="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase">
+                                <i data-lucide="newspaper" class="w-4 h-4"></i> Kutipan Artikel & Fenomena Kontekstual
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-800 leading-relaxed text-justify">Dalam distribusi vaksin dan obat-obatan ke wilayah kepulauan terpencil di Indonesia, suhu penyimpanan harus dijaga stabil di kisaran $2^\circ\text{C} - 8^\circ\text{C}$ menggunakan kotak pendingin (vaccine carrier) berinsulasi khusus dan ice pack. Jika kalor dari luar merembes masuk melalui konduksi, konveksi, atau radiasi, vaksin akan rusak. Di sisi lain, fenomena meningkatnya suhu udara di kota-kota besar (Urban Heat Island) juga berkaitan erat dengan kapasitas kalor beton/aspal perkotaan dibandingkan kawasan hijau dan perairan.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <p class="text-xs font-extrabold text-sky-900">Tonton Video Fenomena: Mekanisme Isolator Termal (Termos/Cold Box) & Cara Kerja Mesin Kalor/Pendingin</p>
+                                <p class="text-[11px] text-sky-800">Amati bagaimana kalor menaikkan suhu zat, mengubah wujud es menjadi uap, serta bagaimana gas ideal melakukan usaha.</p>
+                            </div>
+                            <a href="https://www.youtube.com/results?search_query=perpindahan+kalor+dan+hukum+termodinamika+dalam+kehidupan+sehari+hari" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs whitespace-nowrap text-center">
+                                Tonton Video →
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3">
+                        <p class="text-xs font-extrabold text-pastel-700 uppercase tracking-wider">Diskusi Awal & Pertanyaan Pemantik:</p>
+                        <div onclick="togglePemantik(1)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 1</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">1. Mengapa dalam kotak pendingin vaksin (cold box) digunakan gel/es yang sedang melebur ($0^\circ\text{C}$) dan dinding berlapis busa poliuretan serta aluminium foil?</p><div id="pemantik-ans-1" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Saat es melebur, ia menyerap kalor laten yang sangat besar ($L_f = 334\text{ kJ/kg}$) tanpa naik suhunya. Busa poliuretan menghambat konduksi, sedangkan aluminium foil memantulkan radiasi panas.</div></div><div onclick="togglePemantik(2)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 2</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">2. Pada siang hari yang terik, mengapa pasir pantai jauh lebih cepat panas daripada air laut meskipun menerima radiasi matahari yang sama?</p><div id="pemantik-ans-2" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Kalor jenis air ($c = 4200\text{ J/kg}^\circ\text{C}$) jauh lebih besar daripada pasir ($\approx 800\text{ J/kg}^\circ\text{C}$), sehingga kenaikan suhu air $\Delta T = Q/(mc)$ jauh lebih kecil.</div></div><div onclick="togglePemantik(3)" class="rounded-2xl border-2 border-pastel-200 bg-gradient-to-b from-white to-pastel-50 p-4 cursor-pointer hover:border-pastel-400 transition-all shadow-sm"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-pastel-700">Pertanyaan Pemantik 3</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-700">Klik Pembahasan</span></div><p class="text-xs sm:text-sm font-medium text-gray-800">3. Mengapa bagian belakang kulkas atau unit outdoor AC mengeluarkan udara panas padahal fungsi alat tersebut adalah mendinginkan ruangan?</p><div id="pemantik-ans-3" class="hidden mt-3 pt-2.5 border-t border-pastel-200 text-xs text-gray-700 bg-white p-3 rounded-xl"><strong class="text-emerald-700 block mb-1">💡 Analisis Fisika:</strong>Sesuai Hukum II Termodinamika, mesin pendingin memompa kalor dari ruang dingin ke lingkungan luar yang lebih panas disertai pelepasan kalor hasil kerja kompresor.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALUR SINTAKS PEMBELAJARAN (PBL / PjBL) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Desain Kegiatan Pembelajaran</span>
+                        <h3 class="font-heading font-extrabold text-xl text-gray-900">Alur Sintaks Problem Based Learning (PBL) • STEM</h3>
+                    </div>
+                    <button onclick="switchTab('lkpd')" class="px-4 py-2 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer self-start">
+                        Isi Lembar Kerja Sintaks →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">1</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 1 PBL: Orientasi Peserta Didik pada Masalah</p><p class="text-xs text-gray-600 mt-0.5">Berdasarkan berita tantangan distribusi rantai dingin (cold chain) vaksin di pelosok Indonesia, rumuskan masalah fisika terkait perpindahan kalor dan kapasitas kalor:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">2</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 2 PBL: Mengorganisasikan Peserta Didik untuk Belajar</p><p class="text-xs text-gray-600 mt-0.5">Tuliskan hipotesis kelompokmu tentang pengaruh energi kalor ($Q$) dan massa zat ($m$) terhadap kenaikan suhu ($\Delta T$):</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">3</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 3 PBL: Membimbing Penyelidikan Individu/Kelompok</p><p class="text-xs text-gray-600 mt-0.5">Lakukan percobaan di Virtual Lab Kalorimeter (variasi kalor $Q$ pada $m=0,5\text{ kg}$ & variasi massa $m$ pada $Q=84\text{ kJ}$), catat ke tabel di atas, dan analisis hasilnya:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">4</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 4 PBL: Mengembangkan dan Menyajikan Hasil Karya</p><p class="text-xs text-gray-600 mt-0.5">Rancang rekomendasi lapisan dinding kotak penyimpan vaksin (cold box) terbaik untuk menghambat konduksi, konveksi, dan radiasi sekaligus:</p></div></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="px-2.5 py-1 rounded-lg bg-pastel-100 text-pastel-800 font-extrabold text-xs shrink-0">5</span><div><p class="font-bold text-xs sm:text-sm text-gray-900">Sintak 5 PBL: Menganalisis dan Mengevaluasi Proses Pemecahan Masalah</p><p class="text-xs text-gray-600 mt-0.5">Bandingkan kenaikan suhu hasil simulasi dengan rumus $\Delta T = \frac{Q}{m \cdot c}$, lalu tuliskan kesimpulan akhir kelompok:</p></div></div>
+                </div>
+            </div>
+
+            <!-- CP & TP -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 space-y-3">
+                    <h3 class="font-heading font-bold text-lg text-pastel-800">Identitas & Referensi Resmi</h3>
+                    <div class="divide-y divide-pastel-100 text-xs sm:text-sm">
+                        <div class="py-2 flex justify-between"><span class="text-gray-500">Kelas / Fase</span><span class="font-semibold">XI SMA / Fase F</span></div>
+                        <div class="py-2 flex justify-between"><span class="text-gray-500">Alokasi Waktu</span><span class="font-semibold">6 JP (6 × 45 Menit)</span></div>
+                        <div class="py-2 flex justify-between"><span class="text-gray-500">Model</span><span class="font-semibold text-pastel-700">PBL • STEM</span></div>
+                        <div class="py-2"><span class="text-gray-500 block mb-1">Sumber Buku Resmi:</span><span class="font-medium text-gray-800 text-xs">Buku Siswa Fisika SMA/MA Kelas XI Kemendikbudristek (Marianna M. Radjawane dkk., 2022).</span></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 lg:col-span-2 space-y-4">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-pastel-800 mb-1">Capaian Pembelajaran (CP) Fase F</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 bg-pastel-50 p-3.5 rounded-xl border border-pastel-100">Pada akhir Fase F, peserta didik mampu menganalisis pengaruh kalor terhadap perubahan suhu dan wujud zat serta menerapkan Hukum I dan II Termodinamika pada mesin kalor dan rekayasa termal.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-base text-gray-800 mb-2">Tujuan Pembelajaran (TP)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span><p class="text-xs sm:text-sm text-gray-700">Menghitung kalor yang dibutuhkan untuk mengubah suhu ($Q = m c \Delta T$) dan mengubah wujud zat ($Q = m L$) serta membaca grafik kalor-suhu.</p></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span><p class="text-xs sm:text-sm text-gray-700">Menerapkan Asas Black ($Q_{\text{lepas}} = Q_{\text{terima}}$) pada pencampuran dua zat bersuhu berbeda.</p></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><p class="text-xs sm:text-sm text-gray-700">Menganalisis hubungan usaha ($W$), kalor ($Q$), dan perubahan energi dalam ($\Delta U$) pada empat proses termodinamika (isobarik, isokhorik, isotermik, adiabatik).</p></div><div class="p-3.5 rounded-xl bg-white border border-pastel-200 flex gap-3 items-start"><span class="w-6 h-6 rounded-lg bg-pastel-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span><p class="text-xs sm:text-sm text-gray-700">Mengevaluasi efisiensi isolator termal (termos/kemasan rantai dingin vaksin) dan mesin kalor Carnot (STEM).</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BAHAN AJAR LENGKAP -->
+        <section id="tab-materi" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="border-b border-pastel-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Buku Ajar Digital • Kurikulum Merdeka Fase F</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-gray-900">Bahan Ajar Lengkap: Suhu, Kalor & Hukum Termodinamika</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">Disusun mengacu pada Buku Fisika Kelas XI Kemendikbudristek (2022) & Fisika Dasar Halliday-Resnick.</p>
+                    </div>
+                    <button onclick="switchTab('virtuallab')" class="px-4 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer self-start">
+                        Lanjut ke Virtual Lab →
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                        <h4 class="font-heading font-bold text-sm sm:text-base text-amber-950">📌 Keterangan Variabel Utama &amp; Satuan Internasional (SI) — Bab 7 (Kalor &amp; Termodinamika)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-gray-800">
+                            <div>• $T, \Delta T$: Suhu mutlak &amp; perubahan suhu — satuan SI: <strong>Kelvin ($\text{K}$)</strong> (selisih $\Delta T$ dalam $\text{K} \equiv {}^\circ\text{C}$)</div>
+                            <div>• $Q, W, \Delta U$: Kalor, usaha gas &amp; perubahan energi dalam — satuan SI: <strong>Joule ($\text{J}$)</strong></div>
+                            <div>• $m, c, C, L$: Massa (<strong>$\text{kg}$</strong>), kalor jenis (<strong>$\text{J/kg}\cdot\text{K}$</strong>), kapasitas kalor (<strong>$\text{J/K}$</strong>), kalor laten (<strong>$\text{J/kg}$</strong>)</div>
+                            <div>• $\alpha, \beta, \gamma$: Koefisien muai panjang, luas &amp; volume — satuan SI: <strong>per Kelvin ($\text{K}^{-1}$ atau ${}^\circ\text{C}^{-1}$)</strong></div>
+                            <div>• $H, k, e$: Laju kalor (<strong>$\text{Watt}, \text{W} = \text{J/s}$</strong>), konduktivitas termal (<strong>$\text{W/m}\cdot\text{K}$</strong>), emisivitas (<strong>$0\text{–}1$, tanpa satuan</strong>)</div>
+                            <div>• $p, V, n, R, \Delta S, \eta$: Tekanan (<strong>$\text{Pa}$</strong>), volume (<strong>$\text{m}^3$</strong>), mol (<strong>$\text{mol}$</strong>), $R=8,314\text{ J/mol}\cdot\text{K}$, entropi (<strong>$\text{J/K}$</strong>), efisiensi (<strong>$\%$</strong>)</div>
+                        </div>
+                    </div>
+
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">Bab 6 Buku Kemendikbudristek</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 151–169</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">A. Suhu, Kalor Jenis, Kalor Laten, Asas Black, Pemuaian &amp; Perpindahan Kalor</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Suhu, Kalor Sensibel, Kalor Laten &amp; Asas Black:</strong> Suhu mengukur energi kinetik rata-rata partikel, sedangkan kalor ($Q$) adalah energi yang berpindah akibat beda suhu ($1\text{ kal} = 4,2\text{ J}$).<br>
+                            • <em>Kalor Sensibel (ubah suhu):</em> $Q = m c \Delta T = C \Delta T$ ($C = mc$ kapasitas kalor).<br>
+                            • <em>Kalor Laten (ubah wujud pada suhu tetap):</em> $Q = m L$ ($L_{\text{lebur air}} = 334\text{ kJ/kg}$, $L_{\text{uap air}} = 2256\text{ kJ/kg}$).<br>
+                            • <em>Asas Black:</em> Pada pencampuran dalam sistem terisolasi berlaku $Q_{\text{lepas}} = Q_{\text{terima}}$.</p>
+                            <p><strong>2. Pemuaian Zat ($\Delta T$):</strong><br>
+                            • Muai panjang: $\Delta L = \alpha L_0 \Delta T$ | Muai luas: $\Delta A = \beta A_0 \Delta T$ ($\beta = 2\alpha$) | Muai volume: $\Delta V = \gamma V_0 \Delta T$ ($\gamma = 3\alpha$).</p>
+                            <p><strong>3. Tiga Mekanisme Perpindahan Kalor (Desain Termos Vakum):</strong><br>
+                            • <em>Konduksi (hantaran tanpa pindah partikel):</em> $H = \frac{Q}{t} = \frac{k A \Delta T}{\Delta x}$.<br>
+                            • <em>Konveksi (aliran fluida beda massa jenis):</em> $H = h A \Delta T$.<br>
+                            • <em>Radiasi (gelombang elektromagnetik Stefan-Boltzmann):</em> $H = e \sigma A T^4$ ($\sigma = 5,67 \times 10^{-8}\text{ W/m}^2\text{K}^4$).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold">Subbab A–B • Bab 7 Buku Kemendikbudristek</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 176–184</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">B. Teori Kinetik Gas Ideal, Hukum-Hukum Gas &amp; Sistem Termodinamika</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Hukum-Hukum Gas &amp; Persamaan Gas Ideal:</strong><br>
+                            • <em>Hukum Boyle ($T, n$ tetap):</em> $p_1 V_1 = p_2 V_2$ (penerapan pada mekanisme inspirasi-ekspirasi paru-paru).<br>
+                            • <em>Hukum Charles ($p, n$ tetap):</em> $\frac{V_1}{T_1} = \frac{V_2}{T_2}$ | <em>Hukum Gay-Lussac ($V, n$ tetap):</em> $\frac{p_1}{T_1} = \frac{p_2}{T_2}$ | <em>Hukum Avogadro ($p, T$ tetap):</em> $\frac{V_1}{n_1} = \frac{V_2}{n_2}$.<br>
+                            • <strong>Persamaan Gas Ideal:</strong> $pV = nRT = NkT$ ($R = 8,314\text{ J/mol}\cdot\text{K}$, $k = 1,38\times 10^{-23}\text{ J/K}$, $T$ dalam Kelvin). Gas nyata mendekati gas ideal pada tekanan rendah dan suhu tinggi.</p>
+                            <p><strong>2. Sistem, Lingkungan &amp; Variabel Keadaan:</strong><br>
+                            • <em>Sistem terbuka</em> (tukar materi &amp; energi, misal panci terbuka), <em>sistem tertutup</em> (tukar energi saja, misal panci tekan), dan <em>sistem terisolir</em> (tidak bertukar keduanya, misal termos ideal).<br>
+                            • Variabel keadaan: tekanan ($p$), volume ($V$), suhu ($T$), energi dalam ($U$), dan entropi ($S$).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Subbab C–E • Bab 7 Buku Kemendikbudristek</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 184–203</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">C. Hukum 0, I &amp; II Termodinamika, Proses Gas, Entropi &amp; Mesin Carnot</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>1. Hukum ke-0 &amp; Hukum I Termodinamika ($\Delta U = Q - W$):</strong><br>
+                            • <em>Hukum ke-0:</em> Dasar kesetimbangan termal dan kerja termometer.<br>
+                            • <em>Hukum I (Kekekalan Energi):</em> $\Delta U = Q - W$, dengan usaha gas sama dengan luas kurva pada diagram $p-V$ ($W = \int p\,dV$).<br>
+                            • <strong>Empat Proses Termodinamika:</strong> (a) <em>Isobarik</em> ($p$ tetap, $W = p\Delta V$), (b) <em>Isokhorik</em> ($V$ tetap, $W = 0, \Delta U = Q$), (c) <em>Isotermik</em> ($T$ tetap, $\Delta U = 0, Q = W = nRT\ln(V_2/V_1)$), dan (d) <em>Adiabatik</em> ($Q = 0, \Delta U = -W$). Kapasitas kalor gas monoatomik: $C_V = \frac{3}{2}nR$, $C_p = \frac{5}{2}nR$.</p>
+                            <p><strong>2. Hukum II Termodinamika (Entropi, Clausius &amp; Kelvin-Planck):</strong> Proses alami (ireversibel) berlangsung spontan disertai kenaikan ketidakteraturan/<strong>entropi</strong> ($\Delta S = Q/T$, $\Delta S_{\text{total}} > 0$). Kalor tidak mengalir spontan dari suhu rendah ke suhu tinggi (Clausius), dan tidak ada mesin siklus yang mengubah 100% kalor menjadi usaha (Kelvin-Planck).</p>
+                            <p><strong>3. Mesin Kalor Carnot &amp; Pompa Kalor (Kulkas/AC):</strong> $$\eta_{\text{Carnot}} = \left(1 - \frac{T_2}{T_1}\right) \times 100\%, \qquad COP_{\text{pendingin}} = \frac{Q_2}{W} = \frac{T_2}{T_1 - T_2}$$</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">Latihan Soal Buku Siswa &amp; Pembahasan</span>
+                            <span class="text-[11px] text-gray-400 font-semibold">Hlm. 160, 182, 192</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">D. Contoh Soal Terbimbing (Asas Black, Gas Ideal &amp; Hukum I Termodinamika)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2.5">
+                            <p><strong>Contoh 1 (Buku Siswa Hlm. 160 — Asas Black):</strong> $2\text{ liter}$ ($2\text{ kg}$) air bersuhu $20^\circ\text{C}$ dicampur dengan $3\text{ liter}$ ($3\text{ kg}$) air bersuhu $80^\circ\text{C}$. Suhu akhir campuran ($T_c$): $$3 \cdot c \cdot (80 - T_c) = 2 \cdot c \cdot (T_c - 20) \implies 240 - 3T_c = 2T_c - 40 \implies 5T_c = 280 \implies T_c = \mathbf{56^\circ\text{C}}$$</p>
+                            <p><strong>Contoh 2 (Buku Siswa Hlm. 182 — Hukum Gas Ideal):</strong> Gas nitrogen $V_1 = 10,0\text{ m}^3$ pada $T_1 = 27^\circ\text{C} = 300\text{ K}$ dan $p_1 = 15\text{ atm}$ dipanaskan hingga $T_2 = 37^\circ\text{C} = 310\text{ K}$ dan dimampatkan menjadi $V_2 = 8,0\text{ m}^3$. Tekanan akhirnya: $$p_2 = p_1 \frac{V_1 T_2}{V_2 T_1} = 15 \times \frac{10,0 \times 310}{8,0 \times 300} = \mathbf{19,375\text{ atm}}$$</p>
+                            <p><strong>Contoh 3 (Buku Siswa Hlm. 192 — Hukum I Termodinamika Isobarik):</strong> Gas dimampatkan pada tekanan tetap $1\text{ atm} \approx 10^5\text{ Pa}$ dari $9\text{ L}$ menjadi $2\text{ L}$ ($\Delta V = -7 \times 10^{-3}\text{ m}^3$) sambil melepas kalor $Q = -400\text{ J}$. Usaha $W = p\Delta V = -700\text{ J}$, maka $\Delta U = Q - W = -400 - (-700) = \mathbf{+300\text{ J}}$.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: VIRTUAL LAB -->
+        <section id="tab-virtuallab" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-500 text-white text-xs font-bold">Laboratorium Virtual STEM • Tingkat SMA (Fase F)</span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-gray-900 mt-1">Virtual Lab Interaktif Per Subbab (Sintak Penyelidikan)</h2>
+                        <p class="text-xs sm:text-sm text-gray-600">Pilih praktikum subbab, amati visualisasi vektor/energi/dinamika tingkat SMA, dan catat hasilnya langsung ke <strong>LKPD Subbab</strong> terkait.</p>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-pastel-100 flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-extrabold text-gray-600 mr-1">Sintaks PBL:</span>
+                    <span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 1 PBL: Orientasi Masalah</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 2 PBL: Mengorganisasikan Belajar</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 3 PBL: Membimbing Penyelidikan</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 4 PBL: Mengembangkan & Menyajikan Hasil</span><span class="px-2.5 py-1 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-300 text-[11px] font-bold">Sintak 5 PBL: Menganalisis & Mengevaluasi</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchSubLab('kalor')" id="sublab-btn-kalor" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">1. Kalor & Kenaikan Suhu</button><button type="button" onclick="switchSubLab('termodinamika')" id="sublab-btn-termodinamika" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">2. Termodinamika & Carnot</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-pastel-300 shadow-lg bg-white">
+                        <div class="p-3 bg-pastel-50 border-b border-pastel-200 flex flex-wrap gap-3 justify-around">
+                            <div class="text-center"><span id="hud-lbl-1" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 1</span><span id="hud-1" class="font-heading font-extrabold text-sm sm:text-base text-sky-700">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-2" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 2</span><span id="hud-2" class="font-heading font-extrabold text-sm sm:text-base text-pastel-600">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-3" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 3</span><span id="hud-3" class="font-heading font-extrabold text-sm sm:text-base text-emerald-700">-</span></div>
+                        </div>
+                        <canvas id="sim-canvas" class="w-full h-[380px] block"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-heading font-bold text-base text-gray-900 border-b border-pastel-100 pb-2">Panel Kontrol Eksperimen</h3>
+                        
+                        <div id="sublab-panel-kalor" class=" space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 7A: Kalor Sensibel (Q = m·c·ΔT), Termometer & Gelembung Termal</p>
+                                <p>Uji massa m dan kalor Q dengan gelembung konveksi termal, nyala api dinamis, dan kolom termometer.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Massa Air (m)</span><span><span id="k-m-lbl">0.5</span> kg</span></div>
+                <input type="range" id="k-m" min="0.2" max="2.0" step="0.2" value="0.5" oninput="updateSubLabUI()" class="w-full">
+                <div class="flex justify-between text-xs font-bold text-rose-700"><span>Energi Kalor (Q)</span><span><span id="k-q-lbl">63</span> kJ</span></div>
+                <input type="range" id="k-q" min="0" max="210" step="21" value="63" oninput="updateSubLabUI()" class="w-full">
+            </div>
+            <button type="button" onclick="recordSubLabData('kalor')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 7A</button>
+                        </div>
+                        <div id="sublab-panel-termodinamika" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Subbab 7B: Termodinamika — Siklus Mesin Kalor & Efisiensi Carnot (η)</p>
+                                <p>Uji suhu T1 dan T2 dengan diagram aliran kalor Q1, usaha W, kalor buang Q2, dan efisiensi η.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold text-rose-700"><span>Suhu Tinggi (T1)</span><span><span id="td-t1-lbl">600</span> K</span></div>
+                <input type="range" id="td-t1" min="400" max="1000" step="50" value="600" oninput="updateSubLabUI()" class="w-full">
+                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Suhu Rendah (T2)</span><span><span id="td-t2-lbl">300</span> K</span></div>
+                <input type="range" id="td-t2" min="200" max="380" step="20" value="300" oninput="updateSubLabUI()" class="w-full">
+            </div>
+            <button type="button" onclick="recordSubLabData('termodinamika')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke LKPD 7B</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: E-LKPD SESUAI SINTAKS PBL / PjBL -->
+        <section id="tab-lkpd" class="tab-content hidden space-y-6">
+            <div id="printable-lkpd" class="space-y-6">
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-pastel-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">E-LKPD Per Subbab Berbasis Sintaks Lengkap • STEM</span>
+                            <h2 class="font-heading font-bold text-2xl text-gray-900">E-LKPD Per Subbab (Memuat Seluruh Tahapan Sintaks)</h2>
+                            <p class="text-xs sm:text-sm text-gray-600">Pilih tab LKPD subbab di bawah. Setiap LKPD subbab memuat seluruh tahapan sintaks pembelajaran beserta tabel data Virtual Lab yang tersambung.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button onclick="submitLKPDToTeacher(false)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Semua LKPD Bab Ini
+                            </button>
+                            <button onclick="submitLKPDToTeacher(true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i> Simpan &amp; Unduh (.JSON)
+                            </button>
+                            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-pastel-50/70 p-4 rounded-xl border border-pastel-100">
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Nama Siswa <span class="text-rose-500">*</span></label><input type="text" id="lkpd-nama" placeholder="Nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label><input type="text" id="lkpd-kelas" placeholder="XI IPA 1" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">No. Absen</label><input type="text" id="lkpd-absen" placeholder="01" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                        <div><label class="block text-xs font-bold text-gray-700 mb-1">Kelompok</label><input type="text" id="lkpd-kelompok" placeholder="Kelompok 1" class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-sm"></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1 no-print">
+                        <button type="button" onclick="switchLKPDSheet('kalor')" id="lkpd-tab-kalor" class="px-3.5 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">LKPD 7A: Kalor & Suhu</button><button type="button" onclick="switchLKPDSheet('termodinamika')" id="lkpd-tab-termodinamika" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">LKPD 7B: Termodinamika</button>
+                    </div>
+                </div>
+
+                
+            <div id="lkpd-sheet-kalor" class=" space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">Sintaks PBL Aktif</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Khusus Subbab + Sintaks Lengkap</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 7A (Sintaks PBL Lengkap): Kalor Jenis & Rantai Dingin</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('kalor')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('kalor', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('kalor', true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow cursor-pointer">Unduh .JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 7A: Kalor & Suhu):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">m (kg)</th><th class="p-2 border border-pastel-200">Q (kJ)</th><th class="p-2 border border-pastel-200">ΔT (°C)</th><th class="p-2 border border-pastel-200">Tt (°C)</th></tr></thead>
+                            <tbody id="lkpd-tbody-kalor" class="bg-white divide-y divide-pastel-100"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="space-y-3">
+                        
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 1 PBL: Orientasi Masalah</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rumuskan masalah fisika & variabel yang terlibat berdasarkan konteks nyata/simulasi subbab ini. <span class="text-pastel-800 font-bold">(Fokus: pengendalian suhu pada rantai dingin vaksin & kapasitas kalor).</span></label>
+                    <textarea rows="2" data-sheet="kalor" data-step="Sintak 1 PBL: Orientasi Masalah" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 2 PBL: Mengorganisasikan Belajar</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Tuliskan hipotesis hubungan antarvariabel beserta persamaan/rumus dasar SMA yang relevan. <span class="text-pastel-800 font-bold">(Tuliskan Q = m · c · ΔT dan Asas Black Q_lepas = Q_terima).</span></label>
+                    <textarea rows="2" data-sheet="kalor" data-step="Sintak 2 PBL: Mengorganisasikan Belajar" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 3 PBL: Membimbing Penyelidikan</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Catat & bandingkan minimal 3 variasi data Virtual Lab dengan perhitungan analitis/trigonometri/vektor. <span class="text-pastel-800 font-bold">(Catat variasi m dan Q di Virtual Lab Kalorimeter).</span></label>
+                    <textarea rows="2" data-sheet="kalor" data-step="Sintak 3 PBL: Membimbing Penyelidikan" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 4 PBL: Mengembangkan & Menyajikan Hasil</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Sajikan analisis mendalam, grafik/pola kuantitatif, dan solusi rekayasa STEM yang dirancang. <span class="text-pastel-800 font-bold">(Rancang susunan lapisan isolator termal untuk menahan rembesan kalor).</span></label>
+                    <textarea rows="2" data-sheet="kalor" data-step="Sintak 4 PBL: Mengembangkan & Menyajikan Hasil" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 5 PBL: Menganalisis & Mengevaluasi</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Evaluasi keakuratan model/asumsi ideal (seperti bidang licin/gaya luar) dan tarik kesimpulan akhir. <span class="text-pastel-800 font-bold">(Evaluasi batas suhu 100°C saat terjadi perubahan wujud/pendidihan).</span></label>
+                    <textarea rows="2" data-sheet="kalor" data-step="Sintak 5 PBL: Menganalisis & Mengevaluasi" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div id="lkpd-sheet-termodinamika" class="hidden space-y-5">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">Sintaks PBL Aktif</span> <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">LKPD Khusus Subbab + Sintaks Lengkap</span>
+                            <h3 class="font-heading font-extrabold text-lg text-gray-900 mt-1">LKPD 7B (Sintaks PBL Lengkap): Hukum I & II Termodinamika (Carnot)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="openLabForSheet('termodinamika')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs cursor-pointer">🧪 Virtual Lab Subbab Ini</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('termodinamika', false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim LKPD Subbab</button>
+                            <button type="button" onclick="submitSingleLKPDSheet('termodinamika', true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow cursor-pointer">Unduh .JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <p class="text-xs font-bold text-gray-700 mb-2">Tabel Data Virtual Lab Terhubung (LKPD 7B: Termodinamika):</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">No</th><th class="p-2 border border-pastel-200">T1 (K)</th><th class="p-2 border border-pastel-200">T2 (K)</th><th class="p-2 border border-pastel-200">Efisiensi η</th><th class="p-2 border border-pastel-200">Analisis</th></tr></thead>
+                            <tbody id="lkpd-tbody-termodinamika" class="bg-white divide-y divide-pastel-100"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="space-y-3">
+                        
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 1 PBL: Orientasi Masalah</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Rumuskan masalah fisika & variabel yang terlibat berdasarkan konteks nyata/simulasi subbab ini. <span class="text-pastel-800 font-bold">(Fokus: konversi kalor menjadi usaha mekanik & batas efisiensi mesin).</span></label>
+                    <textarea rows="2" data-sheet="termodinamika" data-step="Sintak 1 PBL: Orientasi Masalah" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 2 PBL: Mengorganisasikan Belajar</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Tuliskan hipotesis hubungan antarvariabel beserta persamaan/rumus dasar SMA yang relevan. <span class="text-pastel-800 font-bold">(Tuliskan ΔU = Q − W dan η_Carnot = (1 − T2/T1) × 100%, T dalam Kelvin).</span></label>
+                    <textarea rows="2" data-sheet="termodinamika" data-step="Sintak 2 PBL: Mengorganisasikan Belajar" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 3 PBL: Membimbing Penyelidikan</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Catat & bandingkan minimal 3 variasi data Virtual Lab dengan perhitungan analitis/trigonometri/vektor. <span class="text-pastel-800 font-bold">(Catat variasi T1 dan T2 di Virtual Lab Termodinamika).</span></label>
+                    <textarea rows="2" data-sheet="termodinamika" data-step="Sintak 3 PBL: Membimbing Penyelidikan" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 4 PBL: Mengembangkan & Menyajikan Hasil</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Sajikan analisis mendalam, grafik/pola kuantitatif, dan solusi rekayasa STEM yang dirancang. <span class="text-pastel-800 font-bold">(Bandingkan cara menaikkan η: memperbesar T1 vs menurunkan T2).</span></label>
+                    <textarea rows="2" data-sheet="termodinamika" data-step="Sintak 4 PBL: Mengembangkan & Menyajikan Hasil" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">Sintak 5 PBL: Menganalisis & Mengevaluasi</span>
+                    <label class="block text-xs sm:text-sm font-semibold text-gray-800">Evaluasi keakuratan model/asumsi ideal (seperti bidang licin/gaya luar) dan tarik kesimpulan akhir. <span class="text-pastel-800 font-bold">(Evaluasi mengapa efisiensi 100% mustahil tercapai menurut Hukum II).</span></label>
+                    <textarea rows="2" data-sheet="termodinamika" data-step="Sintak 5 PBL: Menganalisis & Mengevaluasi" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-pastel-500" placeholder="Tuliskan analisis, penurunan rumus/perhitungan, dan jawaban kelompokmu..."></textarea>
+                </div>
+                    </div>
+                </div>
+            </div>
+        
+
+                <!-- Unggah Gambar / Sketsa / File Laporan LKPD -->
+                <div class="glass-card rounded-2xl p-6 space-y-4 border-2 border-sky-200 bg-sky-50/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">Lampiran Bukti Kerja / Desain Prototipe</span>
+                            <h3 class="font-heading font-bold text-lg text-gray-900 mt-1">Unggah Gambar Sketsa, Foto Percobaan, atau File Proyek</h3>
+                            <p class="text-xs text-gray-600">Unggah foto sketsa rancangan prototipe, dokumentasi percobaan, atau dokumen pendukung (PNG, JPG, PDF, DOCX).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-sky-300 rounded-2xl bg-white hover:bg-sky-50 cursor-pointer transition text-center space-y-2">
+                            <i data-lucide="image-plus" class="w-8 h-8 text-sky-600"></i>
+                            <span class="text-xs sm:text-sm font-bold text-sky-900">Klik untuk Memilih Gambar / File</span>
+                            <span class="text-[11px] text-gray-500">Format: JPG, PNG, WEBP, PDF, DOCX (Maks. 5 MB)</span>
+                            <input type="file" id="lkpd-file-upload" accept="image/*,.pdf,.doc,.docx" onchange="handleLKPDFileUpload(event)" class="hidden">
+                        </label>
+                        <div id="lkpd-upload-preview-box" class="p-4 rounded-2xl bg-white border border-sky-200 min-h-[130px] flex flex-col items-center justify-center text-center">
+                            <p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: ASESMEN & KUIS -->
+        <section id="tab-asesmen" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Evaluasi Formatif & Sumatif</span>
+                    <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Suhu, Kalor & Hukum Termodinamika</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal di bawah ini, lalu klik <strong>"Periksa & Kirim Nilai ke Rekap Guru"</strong>.</p>
+                </div>
+                <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
+                    <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
+                    <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda (5 Soal)</h3>
+                <div id="mcq-container" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian B: Isian Singkat (10 Soal)</h3>
+                <div id="short-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="gradeAndSubmitQuiz(false)" class="px-6 py-3 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="check-square" class="w-4 h-4"></i> Periksa & Kirim Nilai ke Rekap Guru
+                    </button>
+                    <button onclick="gradeAndSubmitQuiz(true)" class="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Periksa & Unduh File Nilai (.JSON)
+                    </button>
+                    <button onclick="resetObjectiveQuiz()" class="px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm cursor-pointer">Ulangi Kuis</button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3"><h3 class="font-heading font-bold text-lg text-gray-900">Bagian C: Latihan Uraian Hitungan</h3><span class="text-xs font-semibold text-pastel-700">Pembahasan otomatis muncul setelah klik "Periksa &amp; Kirim Nilai ke Rekap Guru"</span></div>
+                <div id="essay-container" class="space-y-4"></div>
+            </div>
+            
+            <div id="adaptive-kkm-panel" class="hidden space-y-6">
+                <div id="remedial-box" class="hidden rounded-3xl bg-rose-50/90 border-2 border-rose-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">🔁 FITUR REMEDIAL OTOMATIS (Skor di bawah KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-rose-800">Wajib diselesaikan untuk perbaikan nilai</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-rose-950">Modul Remedial Kalor & Termodinamika (Skor < KKM)</h3>
+                    <p class="text-xs sm:text-sm text-gray-800"><strong>Fokus Perbaikan:</strong> Penguatan perhitungan kalor untuk menaikkan suhu ($Q = m \cdot c \cdot \Delta T$).</p>
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-200 text-xs text-gray-700">
+                        <strong class="text-rose-700">💡 Ringkasan & Tips Rumus:</strong> Kalor yang diserap untuk menaikkan suhu: $Q = m \cdot c \cdot \Delta T$.
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Soal Remedial: Berapa kalor (dalam Joule) yang dibutuhkan untuk menaikkan suhu $1\text{ kg}$ zat berkalor jenis $2000\text{ J/kg}^\circ\text{C}$ sebesar $5^\circ\text{C}$?</p>
+                        <input type="text" id="remedial-ans-inp" placeholder="Ketik jawaban remedialmu..." class="w-full px-3.5 py-2 rounded-xl border border-rose-300 text-xs sm:text-sm">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="submitRemedialWork()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow cursor-pointer">
+                                Periksa & Kirim Tugas Remedial ke Guru
+                            </button>
+                        </div>
+                        <p id="remedial-fb" class="text-xs font-bold hidden"></p>
+                    </div>
+                </div>
+
+                <div id="pengayaan-box" class="hidden rounded-3xl bg-emerald-50/90 border-2 border-emerald-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">🚀 FITUR PENGAYAAN OTOMATIS (Skor &ge; KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-emerald-800">Tantangan analisis STEM tingkat lanjut</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-emerald-950">Tantangan Pengayaan STEM Kalor & Termodinamika (Skor ≥ KKM)</h3>
+                    <p class="text-xs sm:text-sm text-gray-800"><strong>Topik Pengayaan:</strong> Analisis efisiensi mesin kalor Carnot.</p>
+                    <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Sebuah mesin Carnot bekerja di antara reservoir suhu tinggi $T_1 = 600\text{ K}$ dan reservoir suhu rendah $T_2 = 300\text{ K}$. Berapakah efisiensi maksimum mesin Carnot tersebut (dalam persen, tulis angkanya saja)?</p>
+                        <input type="text" id="pengayaan-ans-inp" placeholder="Ketik jawaban tantangan pengayaanmu..." class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 text-xs sm:text-sm">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="submitPengayaanWork()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">
+                                Periksa & Kirim Jawaban Pengayaan ke Guru
+                            </button>
+                        </div>
+                        <p id="pengayaan-fb" class="text-xs font-bold hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer class="bg-white border-t border-pastel-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <div>
+                <p class="font-semibold text-gray-700">E-Modul Fisika Kelas XI SMA — Bab 7: Suhu, Kalor & Hukum Termodinamika (Kurikulum Merdeka Fase F)</p>
+                <p class="text-[11px] text-gray-400">Referensi Resmi: Buku Fisika SMA/MA Kelas XI Kemendikbudristek (Marianna Magdalena Radjawane dkk., 2022) & Halliday-Resnick</p>
+            </div>
+            <p class="font-semibold text-pastel-700">Program Studi Pendidikan Fisika • Universitas Lampung</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const CURRENT_BAB_LABEL = "Bab 7: Suhu, Kalor & Hukum Termodinamika";
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-pastel-700 text-white' };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        
+    const STORAGE_KEY_STUDENT = 'emodul_fisika_xi_active_student';
+    const STORAGE_KEY_SUBMISSIONS = 'emodul_fisika_xi_submissions';
+    const STORAGE_KEY_WEBHOOK = 'emodul_fisika_xi_webhook_url';
+
+    function getActiveStudent() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT)) || { nama: '', kelas: '', kelompok: '', absen: '' }; }
+        catch (e) { return { nama: '', kelas: '', kelompok: '', absen: '' }; }
+    }
+    function saveActiveStudent(studentObj) {
+        localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify(studentObj));
+        syncStudentBadges();
+    }
+    function syncStudentBadges() {
+        const st = getActiveStudent();
+        const badgeEl = document.getElementById('active-student-badge');
+        if (badgeEl) {
+            if (st.nama) {
+                badgeEl.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-300"></i> <span>${st.nama} (${st.kelas || 'XI'})</span>`;
+            } else {
+                badgeEl.innerHTML = `<i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>`;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        const inpNama = document.getElementById('lkpd-nama');
+        const inpKelas = document.getElementById('lkpd-kelas');
+        const inpAbsen = document.getElementById('lkpd-absen');
+        const inpKelompok = document.getElementById('lkpd-kelompok');
+        if (inpNama && !inpNama.value && st.nama) inpNama.value = st.nama;
+        if (inpKelas && !inpKelas.value && st.kelas) inpKelas.value = st.kelas;
+        if (inpAbsen && !inpAbsen.value && st.absen) inpAbsen.value = st.absen;
+        if (inpKelompok && !inpKelompok.value && st.kelompok) inpKelompok.value = st.kelompok;
+    }
+    function openStudentModal() {
+        const st = getActiveStudent();
+        document.getElementById('modal-st-nama').value = st.nama || '';
+        document.getElementById('modal-st-kelas').value = st.kelas || 'XI IPA 1';
+        document.getElementById('modal-st-absen').value = st.absen || '';
+        document.getElementById('modal-st-kelompok').value = st.kelompok || '';
+        document.getElementById('student-modal').classList.remove('hidden');
+    }
+    function closeStudentModal() { document.getElementById('student-modal').classList.add('hidden'); }
+    function submitStudentModal(e) {
+        e.preventDefault();
+        const nama = document.getElementById('modal-st-nama').value.trim();
+        const kelas = document.getElementById('modal-st-kelas').value.trim();
+        const absen = document.getElementById('modal-st-absen').value.trim();
+        const kelompok = document.getElementById('modal-st-kelompok').value.trim();
+        if (!nama) { showToast('Nama lengkap siswa wajib diisi!', 'error'); return; }
+        saveActiveStudent({ nama, kelas, absen, kelompok });
+        closeStudentModal();
+        showToast(`Identitas tersimpan: ${nama} (${kelas})`, 'success');
+    }
+    function ensureStudentIdentity() {
+        const st = getActiveStudent();
+        const lkpdNama = document.getElementById('lkpd-nama')?.value.trim();
+        const lkpdKelas = document.getElementById('lkpd-kelas')?.value.trim();
+        const lkpdAbsen = document.getElementById('lkpd-absen')?.value.trim();
+        const lkpdKelompok = document.getElementById('lkpd-kelompok')?.value.trim();
+        const merged = {
+            nama: lkpdNama || st.nama,
+            kelas: lkpdKelas || st.kelas || 'XI Fase F',
+            absen: lkpdAbsen || st.absen,
+            kelompok: lkpdKelompok || st.kelompok
+        };
+        if (!merged.nama) {
+            openStudentModal();
+            showToast('Silakan isi Nama & Kelas terlebih dahulu sebelum mengirim rekapan!', 'error');
+            return null;
+        }
+        saveActiveStudent(merged);
+        return merged;
+    }
+    function getAllSubmissions() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS)) || []; }
+        catch (e) { return []; }
+    }
+    async function saveSubmissionRecord(record) {
+        const list = getAllSubmissions();
+        record.id = 'SUB-' + Date.now();
+        record.timestamp = new Date().toLocaleString('id-ID');
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(list));
+
+        const webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
+        if (webhookUrl) {
+            try {
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                });
+            } catch (err) {}
+        }
+        return record;
+    }
+    function exportSubmissionJSON(record) {
+        const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (record.nama || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const safeBab = (record.bab || 'FisikaXI').replace(/[^a-zA-Z0-9_-]/g, '_');
+        a.href = url;
+        a.download = `Rekap_${safeBab}_${safeName}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+
+        const STORAGE_KEY_KKM = 'emodul_fisika_xi_kkm';
+        function getKKM() {
+            const v = parseInt(localStorage.getItem(STORAGE_KEY_KKM), 10);
+            return (!isNaN(v) && v >= 0 && v <= 100) ? v : 75;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('tab-active'); btn.classList.add('tab-inactive'); });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove('tab-inactive'); activeBtn.classList.add('tab-active');
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            if (tabName === 'virtuallab') initSim();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function togglePemantik(id) { document.getElementById(`pemantik-ans-${id}`).classList.toggle('hidden'); }
+
+let labDataStore = { kalor: [], termodinamika: [] }, currentLab = 'kalor', thT = 0;
+        let bubbles = Array.from({length: 16}, (_, i) => ({ x: (i*17)%140, y: (i*21)%110, r: 2.5+(i%3) }));
+        function switchSubLab(lid) {
+            currentLab = lid;
+            ['kalor', 'termodinamika'].forEach(k => {
+                document.getElementById('sublab-panel-' + k).classList.toggle('hidden', k !== lid);
+                const b = document.getElementById('sublab-btn-' + k);
+                if (b) b.className = (k === lid) ? 'px-3 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+            });
+            if (lid === 'kalor') {
+                document.getElementById('hud-lbl-1').textContent = 'Kenaikan ΔT';
+                document.getElementById('hud-lbl-2').textContent = 'Suhu Akhir Tt';
+                document.getElementById('hud-lbl-3').textContent = 'Kondisi Zat';
+            } else {
+                document.getElementById('hud-lbl-1').textContent = 'Reservoir T1';
+                document.getElementById('hud-lbl-2').textContent = 'Reservoir T2';
+                document.getElementById('hud-lbl-3').textContent = 'Efisiensi η';
+            }
+            updateSubLabUI();
+        }
+        function openLabForSheet(lid) { switchTab('virtuallab'); switchSubLab(lid); }
+        function switchLKPDSheet(sid) {
+            ['kalor', 'termodinamika'].forEach(k => {
+                document.getElementById('lkpd-sheet-' + k).classList.toggle('hidden', k !== sid);
+                const b = document.getElementById('lkpd-tab-' + k);
+                if (b) b.className = (k === sid) ? 'px-3.5 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition' : 'px-3.5 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+            });
+        }
+        function getKalorVals() {
+            const m = parseFloat(document.getElementById('k-m').value), qKj = parseFloat(document.getElementById('k-q').value);
+            document.getElementById('k-m-lbl').textContent = m.toFixed(1); document.getElementById('k-q-lbl').textContent = qKj;
+            const dT = (qKj*1000)/(m*4200), Tt = Math.min(100, 25 + dT);
+            return { m, qKj, dT, Tt, cond: Tt >= 100 ? 'Mendidih (100°C)' : 'Cair (Memanas)' };
+        }
+        function getTermoVals() {
+            const t1 = parseFloat(document.getElementById('td-t1').value), t2 = parseFloat(document.getElementById('td-t2').value);
+            document.getElementById('td-t1-lbl').textContent = t1; document.getElementById('td-t2-lbl').textContent = t2;
+            return { t1, t2, eta: Math.max(0, (1 - t2/t1)*100) };
+        }
+        function updateSubLabUI() {
+            if (currentLab === 'kalor') {
+                const v = getKalorVals();
+                document.getElementById('hud-1').textContent = `+${v.dT.toFixed(1)} °C`;
+                document.getElementById('hud-2').textContent = `${v.Tt.toFixed(1)} °C`;
+                document.getElementById('hud-3').textContent = v.cond;
+            } else {
+                const v = getTermoVals();
+                document.getElementById('hud-1').textContent = `${v.t1} K`;
+                document.getElementById('hud-2').textContent = `${v.t2} K`;
+                document.getElementById('hud-3').textContent = `${v.eta.toFixed(1)}%`;
+            }
+        }
+        function animateThermoLoop() {
+            const canvas = document.getElementById('sim-canvas');
+            if (canvas && !document.getElementById('tab-virtuallab').classList.contains('hidden')) {
+                thT += 0.06;
+                canvas.width = canvas.parentElement.clientWidth; canvas.height = 380;
+                const ctx = canvas.getContext('2d'), cx = canvas.width / 2;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fff8fa'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                if (currentLab === 'kalor') {
+                    const v = getKalorVals(), ratio = (v.Tt - 25)/75;
+                    const bx = cx - 85, by = 88, bw = 170, bh = 175;
+                    const waterH = Math.max(60, Math.min(150, 65 + v.m*40)), waterY = by + bh - waterH;
+                    ctx.fillStyle = `rgb(${Math.round(56 + ratio*185)}, ${Math.round(189 - ratio*125)}, ${Math.round(248 - ratio*150)})`;
+                    ctx.fillRect(bx, waterY, bw, waterH);
+                    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                    bubbles.forEach(b => { b.y -= (0.7 + ratio*3.2); if (b.y < 6) b.y = waterH - 8; ctx.beginPath(); ctx.arc(bx + 12 + b.x, waterY + b.y, b.r, 0, Math.PI*2); ctx.fill(); });
+                    ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.strokeRect(bx, by, bw, bh);
+                    if (true) { const heatScale = Math.max(0.35, v.qKj / 70);
+                        const fl = Math.sin(thT*4.2)*6*heatScale; ctx.fillStyle = '#f97316';
+                        for (let fx = bx + 26; fx < bx + bw - 15; fx += 34) { ctx.beginPath(); ctx.moveTo(fx-10, by+bh+28); ctx.lineTo(fx+10, by+bh+28); ctx.lineTo(fx, by+bh+6+fl); ctx.closePath(); ctx.fill(); }
+                    }
+                    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(bx + bw + 32, by, 20, bh);
+                    ctx.fillStyle = '#e11d54'; ctx.fillRect(bx + bw + 36, by + bh - Math.max(15, (v.Tt/100)*bh), 12, Math.max(15, (v.Tt/100)*bh));
+                    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.fillText(`${v.Tt.toFixed(1)}°C`, bx + bw + 24, by - 8);
+                } else {
+                    const v = getTermoVals();
+                    // Hot reservoir -> Engine -> Cold reservoir + Work
+                    ctx.fillStyle = '#fee2e2'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.fillRect(cx - 110, 58, 220, 44); ctx.strokeRect(cx - 110, 58, 220, 44);
+                    ctx.fillStyle = '#991b1b'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText(`Reservoir Panas T1 = ${v.t1} K`, cx, 85);
+
+                    ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.fillRect(cx - 75, 148, 150, 56); ctx.strokeRect(cx - 75, 148, 150, 56);
+                    ctx.fillStyle = '#92400e'; ctx.fillText(`Mesin Carnot (η=${v.eta.toFixed(1)}%)`, cx, 180);
+
+                    ctx.fillStyle = '#dbeafe'; ctx.strokeStyle = '#2563eb'; ctx.fillRect(cx - 110, 250, 220, 44); ctx.strokeRect(cx - 110, 250, 220, 44);
+                    ctx.fillStyle = '#1e40af'; ctx.fillText(`Reservoir Dingin T2 = ${v.t2} K`, cx, 277);
+
+                    // Work arrow to right
+                    const wLen = Math.max(25, (v.eta/100)*110);
+                    ctx.strokeStyle = '#059669'; ctx.fillStyle = '#059669'; ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.moveTo(cx + 75, 176); ctx.lineTo(cx + 75 + wLen, 176); ctx.stroke();
+                    ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left'; ctx.fillText(`Usaha W (${v.eta.toFixed(1)}%)`, cx + 82, 168);
+                }
+            }
+            requestAnimationFrame(animateThermoLoop);
+        }
+        function recordSubLabData(lid) {
+            if (lid === 'kalor') {
+                const v = getKalorVals();
+                labDataStore.kalor.push({ m: v.m.toFixed(1), qKj: v.qKj, dT: v.dT.toFixed(1), Tt: v.Tt.toFixed(1) });
+                showToast('Data kalor dicatat ke LKPD 7A!', 'success');
+            } else {
+                const v = getTermoVals();
+                labDataStore.termodinamika.push({ t1: v.t1, t2: v.t2, eta: `${v.eta.toFixed(1)}%`, note: `η=${v.eta.toFixed(1)}%` });
+                showToast('Data termodinamika dicatat ke LKPD 7B!', 'success');
+            }
+            renderLKPDTable();
+        }
+        function getSheetLabSummary(sid) {
+            const arr = labDataStore[sid] || [];
+            if (!arr.length) return 'Belum ada data dicatat';
+            return sid === 'kalor'
+                ? arr.map((r, i) => `#${i+1}: m=${r.m}kg, Q=${r.qKj}kJ → ΔT=+${r.dT}°C, Tt=${r.Tt}°C`).join('; ')
+                : arr.map((r, i) => `#${i+1}: T1=${r.t1}K, T2=${r.t2}K → η=${r.eta}`).join('; ');
+        }
+        function getSimSummaryText() { return `7A: ${getSheetLabSummary('kalor')} || 7B: ${getSheetLabSummary('termodinamika')}`; }
+        function renderLKPDTable() {
+            const tK = document.getElementById('lkpd-tbody-kalor');
+            if (tK) tK.innerHTML = labDataStore.kalor.length ? labDataStore.kalor.map((r,i)=>`<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.m}</td><td class="p-2 border border-pastel-200">${r.qKj} kJ</td><td class="p-2 border border-pastel-200">+${r.dT}°C</td><td class="p-2 border border-pastel-200 font-bold text-pastel-700">${r.Tt}°C</td></tr>`).join('') : '<tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr>';
+            const tT = document.getElementById('lkpd-tbody-termodinamika');
+            if (tT) tT.innerHTML = labDataStore.termodinamika.length ? labDataStore.termodinamika.map((r,i)=>`<tr><td class="p-2 border border-pastel-200">${i+1}</td><td class="p-2 border border-pastel-200">${r.t1} K</td><td class="p-2 border border-pastel-200">${r.t2} K</td><td class="p-2 border border-pastel-200 font-bold text-emerald-700">${r.eta}</td><td class="p-2 border border-pastel-200">${r.note}</td></tr>`).join('') : '<tr><td colspan="5" class="p-3 text-center text-gray-400">Belum ada data.</td></tr>';
+        }
+        function initSim() { switchSubLab(currentLab); requestAnimationFrame(animateThermoLoop); }
+
+        async function submitSingleLKPDSheet(sheetId, downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+            const inputs = Array.from(document.querySelectorAll(`.lkpd-syntax-input[data-sheet="${sheetId}"]`));
+            const syntaxResponses = inputs.map((ta) => `${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const labSummary = getSheetLabSummary(sheetId);
+            const ringkasan = `[LKPD Subbab - ${sheetId.toUpperCase()}]\n[Data Virtual Lab Terkait]: ${labSummary}\n\n[Isian Sintaks LKPD]:\n${syntaxResponses}`;
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: `E-LKPD (${sheetId.toUpperCase()})`, skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`LKPD Subbab (${sheetId.toUpperCase()}) milik ${st.nama} terkirim ke Rekap Guru!`, 'success');
+        }
+
+        async function submitLKPDToTeacher(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            const syntaxResponses = Array.from(document.querySelectorAll('.lkpd-syntax-input')).map((ta) => `[${(ta.dataset.sheet||'').toUpperCase()}] ${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const simText = getSimSummaryText();
+            const ringkasan = `[Data Virtual Lab Semua Subbab]: ${simText}\n\n[Lembar Kerja Per Subbab]:\n${syntaxResponses}`;
+
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'E-LKPD Sintaks', skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
+        }
+
+        let uploadedLKPDAttachment = null;
+        function handleLKPDFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const box = document.getElementById('lkpd-upload-preview-box');
+            const isImg = file.type.startsWith('image/');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedLKPDAttachment = {
+                    name: file.name,
+                    type: file.type || 'document',
+                    sizeKB: Math.round(file.size / 1024),
+                    dataUrl: isImg ? e.target.result : ''
+                };
+                if (isImg) {
+                    box.innerHTML = `
+                        <img src="${e.target.result}" alt="Pratinjau Unggahan" class="max-h-40 rounded-xl border border-sky-200 shadow-sm object-contain mb-2">
+                        <p class="text-xs font-bold text-emerald-700">✅ ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs">📄 ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</div>
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-1.5">✅ File siap dikirim bersama E-LKPD!</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                }
+                showToast(`Lampiran "${file.name}" berhasil dimuat!`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+        function clearLKPDAttachment() {
+            uploadedLKPDAttachment = null;
+            const inp = document.getElementById('lkpd-file-upload');
+            if (inp) inp.value = '';
+            document.getElementById('lkpd-upload-preview-box').innerHTML = '<p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>';
+        }
+
+        async function submitSingleLKPDSheet(sheetId, downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+            const inputs = Array.from(document.querySelectorAll(`.lkpd-syntax-input[data-sheet="${sheetId}"]`));
+            const syntaxResponses = inputs.map((ta) => `${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const labSummary = getSheetLabSummary(sheetId);
+            const ringkasan = `[LKPD Subbab - ${sheetId.toUpperCase()}]\n[Data Virtual Lab Terkait]: ${labSummary}\n\n[Isian LKPD]:\n${syntaxResponses}`;
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: `E-LKPD (${sheetId.toUpperCase()})`, skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`LKPD Subbab (${sheetId.toUpperCase()}) milik ${st.nama} terkirim ke Rekap Guru!`, 'success');
+        }
+
+        async function submitLKPDToTeacher(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            const syntaxResponses = Array.from(document.querySelectorAll('.lkpd-syntax-input')).map((ta) => `[${(ta.dataset.sheet||'').toUpperCase()}] ${ta.dataset.step}: ${ta.value.trim() || '(kosong)'}`).join('\n');
+            const simText = getSimSummaryText();
+            const ringkasan = `[Data Virtual Lab Semua Subbab]: ${simText}\n\n[Lembar Kerja Per Subbab]:\n${syntaxResponses}`;
+
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'E-LKPD Sintaks', skor: '',
+                ringkasan: ringkasan + attachNote,
+                lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`E-LKPD Sintaks milik ${st.nama} berhasil direkam ke Dashboard Rekap Guru!`, 'success');
+        }
+
+        const mcqData = [{'q': '1. Satuan kalor dalam Sistem Internasional (SI) adalah ....', 'options': ['Kalori', 'Joule', 'Watt', 'Kelvin', 'Pascal'], 'answer': 1}, {'q': '2. Perpindahan kalor yang disertai dengan perpindahan partikel-partikel zat perantaranya disebut ....', 'options': ['Konduksi', 'Konveksi', 'Radiasi', 'Isolasi', 'Sublimasi'], 'answer': 1}, {'q': '3. Kalor yang diperlukan untuk menaikkan suhu $2\\text{ kg}$ air ($c = 4200\\text{ J/kg}^\\circ\\text{C}$) sebesar $10^\\circ\\text{C}$ adalah ....', 'options': ['$4.200\\text{ J}$', '$8.400\\text{ J}$', '$42.000\\text{ J}$', '$84.000\\text{ J}$', '$420.000\\text{ J}$'], 'answer': 3}, {'q': '4. Proses termodinamika yang berlangsung pada suhu tetap disebut proses ....', 'options': ['Isobarik', 'Isokhorik', 'Isotermik', 'Adiabatik', 'Isoelektronik'], 'answer': 2}, {'q': '5. Pada proses isokhorik (volume tetap), usaha luar yang dilakukan oleh gas ideal bernilai ....', 'options': ['Maksimum', 'Nol', 'Negatif', 'Sama dengan kalor', 'Tak hingga'], 'answer': 1}];
+        const shortAnswerData = [{'q': '1. Energi panas yang berpindah dari benda bersuhu tinggi ke suhu rendah disebut ....', 'keys': ['kalor'], 'hint': 'kalor'}, {'q': '2. Satuan suhu mutlak dalam Sistem Internasional (SI) adalah ....', 'keys': ['kelvin', 'k'], 'hint': 'Kelvin'}, {'q': '3. Perpindahan kalor dari matahari ke bumi terjadi secara ....', 'keys': ['radiasi'], 'hint': 'radiasi'}, {'q': '4. Perubahan wujud dari padat langsung menjadi gas disebut ....', 'keys': ['menyublim', 'sublimasi'], 'hint': 'menyublim'}, {'q': '5. Asas Black menyatakan kalor lepas sama dengan kalor ....', 'keys': ['terima', 'diterima'], 'hint': 'terima'}, {'q': '6. Proses termodinamika pada tekanan tetap disebut ....', 'keys': ['isobarik'], 'hint': 'isobarik'}, {'q': '7. Proses termodinamika tanpa ada kalor masuk maupun keluar sistem disebut ....', 'keys': ['adiabatik'], 'hint': 'adiabatik'}, {'q': '8. Hukum I Termodinamika merupakan bentuk hukum kekekalan ....', 'keys': ['energi'], 'hint': 'energi'}, {'q': '9. Alat untuk mengukur kalor jenis suatu bahan disebut ....', 'keys': ['kalorimeter'], 'hint': 'kalorimeter'}, {'q': '10. Titik didih air pada tekanan $1\\text{ atm}$ adalah .... derajat Celcius.', 'keys': ['100'], 'hint': '100'}];
+        const essayData = [{'title': 'Soal Uraian 1', 'prompt': 'Hitunglah kalor yang dibutuhkan untuk memanaskan $0,5\\text{ kg}$ air dari suhu $30^\\circ\\text{C}$ menjadi $80^\\circ\\text{C}$ jika kalor jenis air $4200\\text{ J/kg}^\\circ\\text{C}$!', 'solution': '$Q = 0,5 \\times 4200 \\times 50 = \\mathbf{105.000\\text{ J}} = \\mathbf{105\\text{ kJ}}$'}, {'title': 'Soal Uraian 2', 'prompt': 'Air bermassa $200\\text{ gram}$ bersuhu $80^\\circ\\text{C}$ dicampur dengan $300\\text{ gram}$ air bersuhu $30^\\circ\\text{C}$. Berapakah suhu akhir campuran tersebut?', 'solution': '$200(80 - T_c) = 300(T_c - 30) \\implies T_c = \\mathbf{50^\\circ\\text{C}}$'}, {'title': 'Soal Uraian 3', 'prompt': 'Suatu gas menyerap kalor sebesar $500\\text{ J}$ dan melakukan usaha luar sebesar $300\\text{ J}$. Hitunglah perubahan energi dalam gas tersebut!', 'solution': '$\\Delta U = 500 - 300 = \\mathbf{200\\text{ J}}$'}];
+
+        function initQuizUI() {
+            const mcqBox = document.getElementById('mcq-container');
+            mcqData.forEach((item, i) => {
+                const optsHtml = item.options.map((opt, optIdx) => `
+                    <label id="mcq-lbl-${i}-${optIdx}" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-pastel-100 bg-white hover:bg-pastel-50 cursor-pointer text-xs sm:text-sm transition">
+                        <input type="radio" name="mcq-${i}" value="${optIdx}" class="w-4 h-4 accent-pastel-600">
+                        <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
+                    </label>
+                `).join('');
+                mcqBox.innerHTML += `<div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+            });
+            const shortBox = document.getElementById('short-container');
+            shortAnswerData.forEach((item, i) => {
+                shortBox.innerHTML += `<div class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+            });
+            const essayBox = document.getElementById('essay-container');
+            essayData.forEach((item, i) => {
+                essayBox.innerHTML += `<div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+            });
+        }
+        async function gradeAndSubmitQuiz(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
+            mcqData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
+                const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
+                item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
+                if (selected && parseInt(selected.value) === item.answer) {
+                    scorePoints++; document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-emerald-700'; fb.textContent = '✅ Jawaban Benar!';
+                } else {
+                    if (selected) document.getElementById(`mcq-lbl-${i}-${selected.value}`).classList.add('border-rose-400', 'bg-rose-50');
+                    document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
+                }
+            });
+            shortAnswerData.forEach((item, i) => {
+                const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
+                const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
+                const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
+                if (isMatch) {
+                    scorePoints++; inp.classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-[11px] font-bold text-emerald-700'; fb.textContent = `✅ Tepat! (${item.hint})`;
+                } else {
+                    inp.classList.add('border-rose-400', 'bg-rose-50');
+                    fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
+                }
+            });
+            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            document.getElementById('total-score-card').classList.remove('hidden');
+            document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
+
+            // Automatically reveal Essay solutions after submission
+            essayData.forEach((_, i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.remove('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    bdg.textContent = '✅ Pembahasan Terbuka';
+                }
+            });
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+            }
+
+            const essays = Array.from(document.querySelectorAll('.essay-input')).map((ta, i) => `Uraian ${i+1}: ${ta.value.trim() || '(kosong)'}`).join(' | ');
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Kuis', skor: finalScore,
+                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+
+            const kkmVal = getKKM();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = kkmVal);
+            document.getElementById('adaptive-kkm-panel').classList.remove('hidden');
+            if (finalScore < kkmVal) {
+                document.getElementById('remedial-box').classList.remove('hidden');
+                document.getElementById('pengayaan-box').classList.add('hidden');
+                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Fitur Remedial dibuka otomatis!`, 'error');
+            } else {
+                document.getElementById('pengayaan-box').classList.remove('hidden');
+                document.getElementById('remedial-box').classList.add('hidden');
+                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Fitur Pengayaan dibuka otomatis!`, 'success');
+            }
+    
+        }
+        function resetObjectiveQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            shortAnswerData.forEach((_, i) => { const inp = document.getElementById(`short-inp-${i}`); inp.value = ''; inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'); document.getElementById(`short-fb-${i}`).classList.add('hidden'); });
+            mcqData.forEach((item, i) => { document.getElementById(`mcq-fb-${i}`).classList.add('hidden'); item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50')); });
+            document.getElementById('total-score-card').classList.add('hidden');
+            essayData.forEach((_, i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.add('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500';
+                    bdg.textContent = '🔒 Pembahasan terbuka setelah kirim nilai';
+                }
+            });
+        }
+        function toggleEssaySolution(idx) {
+            const sol = document.getElementById(`essay-sol-${idx}`); sol.classList.toggle('hidden');
+            if (window.renderMathInElement) renderMathInElement(sol, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        }
+
+        const remKeys = ['10000', '10.000', '10000 j', '10000 joule'], remHint = '10.000 J (1 × 2000 × 5 = 10.000 J)';
+        const enrKeys = ['50', '50%', '50 %'], enrHint = '50% (η = (1 - 300/600) × 100% = 50%)';
+        async function submitRemedialWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const ans = document.getElementById('remedial-ans-inp').value.trim().toLowerCase();
+            const fb = document.getElementById('remedial-fb'); fb.classList.remove('hidden');
+            const ok = remKeys.some(k => ans === k || (ans.length > 0 && ans.includes(k)));
+            fb.className = ok ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-700';
+            fb.textContent = ok ? `✅ Jawaban remedial tepat! (${remHint})` : `❌ Belum tepat. Kunci & pembahasan: ${remHint}`;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Remedial', skor: ok ? getKKM() : 65,
+                ringkasan: `Jawaban Remedial: "${ans || '(kosong)'}" | Status Benar: ${ok ? 'Ya' : 'Perlu Bimbingan'}`
+            });
+            showToast('Tugas remedial terkirim ke Portal Guru!', 'success');
+        }
+        async function submitPengayaanWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const ans = document.getElementById('pengayaan-ans-inp').value.trim().toLowerCase();
+            const fb = document.getElementById('pengayaan-fb'); fb.classList.remove('hidden');
+            const ok = enrKeys.some(k => ans === k || (ans.length > 0 && ans.includes(k)));
+            fb.className = ok ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-amber-800';
+            fb.textContent = ok ? `🌟 Hebat! Tantangan pengayaan terjawab tepat! (${enrHint})` : `💡 Pembahasan pengayaan: ${enrHint}`;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Pengayaan', skor: 100,
+                ringkasan: `Jawaban Pengayaan STEM: "${ans || '(kosong)'}" | Status Benar: ${ok ? 'Ya' : 'Tercatat'}`
+            });
+            showToast('Jawaban pengayaan terkirim ke Portal Guru!', 'success');
+        }
+    
+        window.onload = function() {
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            renderLKPDTable();
+            initQuizUI();
+            initSim();
+            if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        };
+    </script>
+</body>
+</html>
