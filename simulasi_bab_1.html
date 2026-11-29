@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 1 — Vektor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .slider-rose::-webkit-slider-thumb { background: #e11d48 !important; }
+        .slider-emerald::-webkit-slider-thumb { background: #059669 !important; }
+        .slider-amber::-webkit-slider-thumb { background: #d97706 !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Tab Utama -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-blue-500/20 border border-blue-400/30 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">Laboratorium Fisika Virtual</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Bab 1: Analisis Vektor</h1>
+                </div>
+            </div>
+
+            <!-- 3 Tab Navigasi Utama -->
+            <nav class="flex bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/80 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap">
+                    1A. Penguraian Vektor
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    1B. Resultan & Trigonometri
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    1C. Perkalian Titik & Silang
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: SIMULASI 1A — PENGURAIAN VEKTOR (Fx, Fy)                       -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-1" class="tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Canvas Kartesius -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base">Diagram Kartesius (Kuadran I – IV)</h2>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+                            💡 Tip: Klik & geser ujung panah biru di kanvas
+                        </span>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="canvas-container-1">
+                        <canvas id="canvas-1"></canvas>
+                        <!-- Legenda Overlay -->
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-2 rounded-xl border border-slate-700 text-xs space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-1 bg-cyan-400 inline-block rounded"></span>
+                                <span>Vektor Utama (<strong>F</strong>)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-1 bg-emerald-400 inline-block rounded"></span>
+                                <span>Komponen X (<strong>F<sub>x</sub></strong>)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-1 bg-amber-400 inline-block rounded"></span>
+                                <span>Komponen Y (<strong>F<sub>y</sub></strong>)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Perhitungan Real-Time 1A -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                    <!-- Kontrol Input -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <h3 class="font-bold text-slate-800">Parameter Vektor</h3>
+                            <span id="v1-quadrant-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">
+                                Kuadran I (+, +)
+                            </span>
+                        </div>
+
+                        <!-- Slider Besar Vektor F -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label class="font-semibold text-slate-700">Besar Vektor (|F|)</label>
+                                <span id="v1-mag-val" class="font-bold text-blue-600">10.0 N</span>
+                            </div>
+                            <input type="range" id="v1-mag" min="1" max="15" step="0.5" value="10" class="w-full">
+                        </div>
+
+                        <!-- Slider Sudut Theta -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label class="font-semibold text-slate-700">Sudut Arah (θ terhadap +X)</label>
+                                <span id="v1-ang-val" class="font-bold text-indigo-600">37°</span>
+                            </div>
+                            <input type="range" id="v1-ang" min="0" max="360" step="1" value="37" class="w-full">
+                            <!-- Tombol Sudut Istimewa Cepat -->
+                            <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                <button onclick="setAngle1A(0)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">0°</button>
+                                <button onclick="setAngle1A(30)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">30°</button>
+                                <button onclick="setAngle1A(45)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">45°</button>
+                                <button onclick="setAngle1A(60)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">60°</button>
+                                <button onclick="setAngle1A(135)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">135°</button>
+                                <button onclick="setAngle1A(210)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">210°</button>
+                                <button onclick="setAngle1A(315)" class="px-2 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">315°</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Perhitungan Real-time -->
+                    <div class="bg-slate-900 text-white rounded-2xl shadow-sm p-5 space-y-3.5 flex-1 flex flex-col justify-center">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">
+                            Perhitungan Analitis Real-Time
+                        </h3>
+
+                        <!-- Komponen Fx -->
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/70">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-emerald-400">Komponen Horizontal (F<sub>x</sub>)</span>
+                                <span id="v1-fx-res" class="text-base font-extrabold text-emerald-400">+7.99 N</span>
+                            </div>
+                            <div id="v1-fx-step" class="text-xs text-slate-300 mt-1 font-mono">
+                                Fₓ = F · cos(θ) = 10.0 · cos(37°)
+                            </div>
+                        </div>
+
+                        <!-- Komponen Fy -->
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/70">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-amber-400">Komponen Vertikal (F<sub>y</sub>)</span>
+                                <span id="v1-fy-res" class="text-base font-extrabold text-amber-400">+6.02 N</span>
+                            </div>
+                            <div id="v1-fy-step" class="text-xs text-slate-300 mt-1 font-mono">
+                                Fᵧ = F · sin(θ) = 10.0 · sin(37°)
+                            </div>
+                        </div>
+
+                        <!-- Cek Balik Pythagoras -->
+                        <div class="bg-blue-950/60 p-3 rounded-xl border border-blue-800/60">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-cyan-300">Cek Balik Pythagoras (|F|)</span>
+                                <span id="v1-check-res" class="text-sm font-extrabold text-cyan-300">10.00 N</span>
+                            </div>
+                            <div id="v1-check-step" class="text-xs text-blue-200 mt-1 font-mono">
+                                √(Fₓ² + Fᵧ²) = √((7.99)² + (6.02)²) = 10.00 N
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi Ringkas 1A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-2">Konsep Dasar: Penguraian Vektor (Komponen Kartesius)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Sebuah vektor <strong>F</strong> pada bidang dua dimensi (XY) dapat diuraikan menjadi dua komponen yang saling tegak lurus: komponen mendatar <strong>F<sub>x</sub> = F cos θ</strong> dan komponen tegak <strong>F<sub>y</sub> = F sin θ</strong>, di mana <strong>θ</strong> diukur berlawanan arah jarum jam dari sumbu <strong>+X</strong>. Tanda positif (+) atau negatif (−) pada komponen bergantung pada posisi kuadran vektor tersebut.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SIMULASI 1B — PENJUMLAHAN & RESULTAN VEKTOR                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-2" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Canvas Penjumlahan Vektor -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <span class="font-bold text-slate-800 text-sm">Metode Grafis:</span>
+                        <!-- Toggle Jajar Genjang vs Poligon -->
+                        <div class="flex bg-slate-200/90 p-1 rounded-xl">
+                            <button onclick="setMethod1B('parallelogram')" id="v2-btn-para" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition-all">
+                                Jajar Genjang
+                            </button>
+                            <button onclick="setMethod1B('polygon')" id="v2-btn-poly" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                Poligon / Segitiga
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[430px] bg-slate-900" id="canvas-container-2">
+                        <canvas id="canvas-2"></canvas>
+                        <!-- Legenda Warna -->
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-2 rounded-xl border border-slate-700 text-xs space-y-1">
+                            <div class="flex items-center gap-2"><span class="w-4 h-1 bg-cyan-400 rounded"></span> Vektor <strong>F<sub>1</sub></strong></div>
+                            <div class="flex items-center gap-2"><span class="w-4 h-1 bg-rose-400 rounded"></span> Vektor <strong>F<sub>2</sub></strong></div>
+                            <div class="flex items-center gap-2"><span class="w-4 h-1 bg-amber-400 rounded"></span> Resultan <strong>R = F<sub>1</sub> + F<sub>2</sub></strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Analitis 1B -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Kontrol Slider F1 dan F2 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- F1 -->
+                            <div class="bg-cyan-50/70 border border-cyan-200/80 p-3 rounded-xl space-y-2.5">
+                                <div class="text-xs font-extrabold uppercase text-cyan-800 tracking-wide">Vektor Pertama (F₁)</div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-medium text-slate-700">Besar F₁</span>
+                                        <span id="v2-f1-val" class="font-bold text-cyan-700">8.0 N</span>
+                                    </div>
+                                    <input type="range" id="v2-f1" min="2" max="12" step="0.5" value="8" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-medium text-slate-700">Sudut θ₁</span>
+                                        <span id="v2-t1-val" class="font-bold text-cyan-700">20°</span>
+                                    </div>
+                                    <input type="range" id="v2-t1" min="0" max="360" step="5" value="20" class="w-full">
+                                </div>
+                            </div>
+
+                            <!-- F2 -->
+                            <div class="bg-rose-50/70 border border-rose-200/80 p-3 rounded-xl space-y-2.5">
+                                <div class="text-xs font-extrabold uppercase text-rose-800 tracking-wide">Vektor Kedua (F₂)</div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-medium text-slate-700">Besar F₂</span>
+                                        <span id="v2-f2-val" class="font-bold text-rose-700">6.0 N</span>
+                                    </div>
+                                    <input type="range" id="v2-f2" min="2" max="12" step="0.5" value="6" class="w-full slider-rose">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-medium text-slate-700">Sudut θ₂</span>
+                                        <span id="v2-t2-val" class="font-bold text-rose-700">80°</span>
+                                    </div>
+                                    <input type="range" id="v2-t2" min="0" max="360" step="5" value="80" class="w-full slider-rose">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Perhitungan Analitis (Kosinus, Komponen, & Sinus) -->
+                    <div class="bg-slate-900 text-white rounded-2xl shadow-sm p-4 space-y-3 flex-1">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Hasil Analisis Resultan</span>
+                            <span id="v2-alpha-badge" class="text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full">
+                                Sudut Apit α = 60°
+                            </span>
+                        </div>
+
+                        <!-- Hasil Besar R (Rumus Kosinus) -->
+                        <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-amber-400">1. Besar Resultan (Rumus Kosinus)</span>
+                                <span id="v2-r-mag" class="text-base font-extrabold text-amber-400">12.17 N</span>
+                            </div>
+                            <div id="v2-cos-step" class="text-[11px] text-slate-300 mt-1 font-mono leading-relaxed">
+                                R = √(8² + 6² + 2·8·6·cos 60°) = 12.17 N
+                            </div>
+                        </div>
+
+                        <!-- Arah Resultan (Analitis Komponen) -->
+                        <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-emerald-400">2. Arah Resultan (θ<sub>R</sub> terhadap +X)</span>
+                                <span id="v2-r-ang" class="text-sm font-extrabold text-emerald-400">45.3°</span>
+                            </div>
+                            <div id="v2-comp-step" class="text-[11px] text-slate-300 mt-1 font-mono">
+                                ΣFₓ = 8.56 N, ΣFᵧ = 8.65 N → θᵣ = atan2(ΣFᵧ, ΣFₓ)
+                            </div>
+                        </div>
+
+                        <!-- Aturan Sinus -->
+                        <div class="bg-indigo-950/70 p-3 rounded-xl border border-indigo-800/60">
+                            <div class="text-xs font-semibold text-indigo-300 mb-1">3. Perbandingan Aturan Sinus</div>
+                            <div id="v2-sin-step" class="text-[11px] text-indigo-200 font-mono leading-relaxed">
+                                R / sin(120°) = F₁ / sin(34.7°) = F₂ / sin(25.3°) ≈ 14.05
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi Ringkas 1B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-base font-bold text-slate-800 mb-1.5">Metode Grafis (Jajar Genjang & Poligon)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Metode Jajar Genjang</strong> menyatukan kedua pangkal vektor pada satu titik, lalu menarik garis sejajar masing-masing vektor; diagonalnya adalah vektor resultan <strong>R</strong>. <strong>Metode Poligon (Segitiga)</strong> menyambungkan pangkal <strong>F<sub>2</sub></strong> ke ujung kepala <strong>F<sub>1</sub></strong>; resultannya ditarik dari pangkal <strong>F<sub>1</sub></strong> menuju ujung <strong>F<sub>2</sub></strong>.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-800 mb-1.5">Metode Analitis (Rumus Kosinus & Sinus)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Besar resultan dihitung dengan <strong>R = √(F₁² + F₂² + 2F₁F₂ cos α)</strong> dengan <strong>α = |θ₂ − θ₁|</strong> adalah sudut apit kedua vektor. Arah resultan dapat dicari menggunakan penguraian komponen (<strong>tan θ<sub>R</sub> = ΣF<sub>y</sub> / ΣF<sub>x</sub></strong>) maupun <strong>Aturan Sinus</strong> pada segitiga vektor.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: SIMULASI 1C — PERKALIAN VEKTOR (DOT & CROSS PRODUCT)           -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-3" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Canvas Perkalian Vektor -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <span class="font-bold text-slate-800 text-sm">Jenis Perkalian:</span>
+                        <!-- Toggle Dot vs Cross -->
+                        <div class="flex bg-slate-200/90 p-1 rounded-xl">
+                            <button onclick="setMode1C('dot')" id="v3-btn-dot" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition-all">
+                                Perkalian Titik (A · B)
+                            </button>
+                            <button onclick="setMode1C('cross')" id="v3-btn-cross" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                Perkalian Silang (A × B)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="canvas-container-3">
+                        <canvas id="canvas-3"></canvas>
+                        <!-- Legenda Dinamis -->
+                        <div id="v3-canvas-legend" class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-2 rounded-xl border border-slate-700 text-xs space-y-1">
+                            <div class="flex items-center gap-2"><span class="w-4 h-1 bg-cyan-400 rounded"></span> Vektor <strong>A</strong></div>
+                            <div class="flex items-center gap-2"><span class="w-4 h-1 bg-amber-400 rounded"></span> Vektor <strong>B</strong></div>
+                            <div id="v3-legend-extra" class="flex items-center gap-2"><span class="w-4 h-1 bg-emerald-400 rounded"></span> Proyeksi <strong>A cos θ</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Perhitungan 1C -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2">Parameter Vektor A & B</h3>
+
+                        <!-- Besar A -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-semibold text-cyan-700">Besar Vektor |A|</label>
+                                <span id="v3-a-val" class="font-bold text-cyan-700">8.0 satuan</span>
+                            </div>
+                            <input type="range" id="v3-a" min="1" max="12" step="0.5" value="8" class="w-full">
+                        </div>
+
+                        <!-- Besar B -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-semibold text-amber-700">Besar Vektor |B|</label>
+                                <span id="v3-b-val" class="font-bold text-amber-700">6.0 satuan</span>
+                            </div>
+                            <input type="range" id="v3-b" min="1" max="12" step="0.5" value="6" class="w-full slider-amber">
+                        </div>
+
+                        <!-- Sudut Apit Theta -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-semibold text-slate-700">Sudut Apit (θ)</label>
+                                <span id="v3-theta-val" class="font-bold text-indigo-600">60°</span>
+                            </div>
+                            <input type="range" id="v3-theta" min="0" max="180" step="5" value="60" class="w-full">
+                            <div class="flex justify-between gap-1.5 mt-2">
+                                <button onclick="setTheta1C(0)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">0° (Sejajar)</button>
+                                <button onclick="setTheta1C(90)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">90° (Tegak Lurus)</button>
+                                <button onclick="setTheta1C(180)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">180° (Berlawanan)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Hasil Perhitungan 1C -->
+                    <div class="bg-slate-900 text-white rounded-2xl shadow-sm p-5 space-y-3.5 flex-1 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                <span id="v3-res-title" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Hasil Perkalian Titik (Skalar)</span>
+                                <span id="v3-res-type-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Besaran Skalar</span>
+                            </div>
+
+                            <!-- Nilai Utama -->
+                            <div class="bg-slate-800 p-3.5 rounded-xl border border-slate-700">
+                                <div class="flex justify-between items-baseline">
+                                    <span id="v3-formula-label" class="text-sm font-bold text-slate-200">A · B = |A| |B| cos(θ)</span>
+                                    <span id="v3-res-value" class="text-2xl font-extrabold text-emerald-400">+24.00</span>
+                                </div>
+                                <div id="v3-res-step" class="text-xs text-slate-300 mt-1.5 font-mono">
+                                    8.0 × 6.0 × cos(60°) = 48.0 × 0.500 = +24.00
+                                </div>
+                            </div>
+
+                            <!-- Bar Indikator Skalar (Khusus Dot Product) -->
+                            <div id="v3-dot-bar-box" class="space-y-1.5">
+                                <div class="flex justify-between text-[11px] text-slate-400">
+                                    <span>Negatif (-144)</span>
+                                    <span>0 (Tegak Lurus)</span>
+                                    <span>Positif (+144)</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden relative border border-slate-700">
+                                    <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white/40 z-10"></div>
+                                    <div id="v3-dot-bar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 16.6%; margin-left: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Indikator Arah Kaidah Tangan Kanan (Khusus Cross Product) -->
+                            <div id="v3-cross-dir-box" class="hidden bg-rose-950/60 border border-rose-800/60 p-3 rounded-xl flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs font-bold text-rose-300">Arah Vektor Hasil (C = A × B)</div>
+                                    <div id="v3-cross-dir-text" class="text-xs text-slate-300 mt-0.5">Keluar bidang gambar (+Z) menuju pembaca</div>
+                                </div>
+                                <div id="v3-cross-symbol" class="w-10 h-10 rounded-full border-2 border-rose-400 flex items-center justify-center text-rose-300 font-extrabold text-lg shrink-0">
+                                    ⊙
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contoh Aplikasi Fisika -->
+                        <div id="v3-physics-app" class="text-xs text-slate-300 bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 leading-relaxed">
+                            <strong class="text-cyan-300">Aplikasi Fisika:</strong> Usaha mekanik dirumuskan sebagai <strong>W = F · s = F s cos θ</strong>. Jika gaya tegak lurus perpindahan (θ = 90°), usaha bernilai <strong>nol</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi Ringkas 1C -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-base font-bold text-slate-800 mb-1.5">Perkalian Titik (Dot Product: A · B)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menghasilkan <strong>besaran skalar</strong> (hanya memiliki nilai, tanpa arah) sebesar <strong>A · B = |A||B| cos θ</strong>. Secara geometris, ini adalah hasil kali panjang vektor <strong>B</strong> dengan proyeksi vektor <strong>A</strong> pada arah <strong>B</strong> (<strong>A cos θ</strong>). Bernilai maksimum saat sejajar (0°), nol saat tegak lurus (90°), dan negatif saat berlawanan (>90°).
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-800 mb-1.5">Perkalian Silang (Cross Product: A × B)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menghasilkan <strong>besaran vektor baru C</strong> yang tegak lurus terhadap bidang yang dibentuk oleh <strong>A</strong> dan <strong>B</strong>. Besar nilainya <strong>|A × B| = |A||B| sin θ</strong> setara dengan <em>luas jajar genjang</em> yang diapit keduanya. Arahnya ditentukan dengan <strong>Kaidah Tangan Kanan</strong> (putar jari dari A ke B, ibu jari menunjuk arah C).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 1: Analisis Vektor (1A, 1B, 1C)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // UTILITAS CANVAS, RESPONSIVITAS & MENGGAMBAR VEKTOR
+        // =========================================================================
+        let activeTab = 1;
+        const canvasDims = {
+            1: { width: 600, height: 400 },
+            2: { width: 600, height: 400 },
+            3: { width: 600, height: 400 }
+        };
+
+        function switchTab(tabIdx) {
+            activeTab = tabIdx;
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                if (i + 1 === tabIdx) {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap";
+                } else {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach((sec, i) => {
+                if (i + 1 === tabIdx) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            resizeAllCanvases();
+            renderActiveCanvas();
+        }
+
+        function resizeAllCanvases() {
+            [1, 2, 3].forEach(idx => {
+                const canvas = document.getElementById(`canvas-${idx}`);
+                const container = document.getElementById(`canvas-container-${idx}`);
+                if (!canvas || !container) return;
+                const rect = container.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                canvasDims[idx] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            resizeAllCanvases();
+            renderActiveCanvas();
+        });
+
+        function renderActiveCanvas() {
+            if (activeTab === 1) draw1A();
+            else if (activeTab === 2) draw1B();
+            else if (activeTab === 3) draw1C();
+        }
+
+        // Fungsi menggambar grid Kartesius pada latar gelap
+        function drawCartesianGrid(ctx, w, h, originX, originY, stepPx) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+
+            // Garis vertikal
+            for (let x = originX % stepPx; x < w; x += stepPx) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            // Garis horizontal
+            for (let y = originY % stepPx; y < h; y += stepPx) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Sumbu Utama X dan Y
+            ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+            ctx.lineWidth = 1.8;
+            // Sumbu X
+            ctx.beginPath();
+            ctx.moveTo(0, originY);
+            ctx.lineTo(w, originY);
+            ctx.stroke();
+            // Sumbu Y
+            ctx.beginPath();
+            ctx.moveTo(originX, 0);
+            ctx.lineTo(originX, h);
+            ctx.stroke();
+
+            // Label Sumbu
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "bold 12px Inter, sans-serif";
+            ctx.fillText("+X", w - 24, originY - 8);
+            ctx.fillText("-X", 10, originY - 8);
+            ctx.fillText("+Y", originX + 8, 18);
+            ctx.fillText("-Y", originX + 8, h - 10);
+        }
+
+        // Fungsi menggambar panah vektor dengan kepala tajam & label kontras
+        function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 3.5, label = "", labelOffset = { x: 0, y: -12 }) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 3) return;
+
+            const angle = Math.atan2(dy, dx);
+            const headLen = Math.min(13, len * 0.35);
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = "round";
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2 - headLen * 0.75 * Math.cos(angle), y2 - headLen * 0.75 * Math.sin(angle));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+
+            if (label) {
+                ctx.font = "bold 12px Inter, sans-serif";
+                const tw = ctx.measureText(label).width;
+                const lx = (x1 + x2) / 2 + labelOffset.x - tw / 2;
+                const ly = (y1 + y2) / 2 + labelOffset.y;
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+                ctx.beginPath();
+                ctx.roundRect(lx - 5, ly - 12, tw + 10, 17, 5);
+                ctx.fill();
+
+                ctx.fillStyle = color;
+                ctx.fillText(label, lx, ly);
+            }
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // SIMULASI 1A: PENGURAIAN VEKTOR (Fx, Fy)
+        // =========================================================================
+        const state1A = {
+            mag: 10.0,
+            angleDeg: 37,
+            isDragging: false,
+            scalePx: 14 // 1 satuan = 14px (adaptif saat draw)
+        };
+
+        const v1MagSlider = document.getElementById('v1-mag');
+        const v1AngSlider = document.getElementById('v1-ang');
+
+        v1MagSlider.addEventListener('input', (e) => {
+            state1A.mag = parseFloat(e.target.value);
+            update1A();
+        });
+
+        v1AngSlider.addEventListener('input', (e) => {
+            state1A.angleDeg = parseFloat(e.target.value);
+            update1A();
+        });
+
+        function setAngle1A(deg) {
+            state1A.angleDeg = deg;
+            v1AngSlider.value = deg;
+            update1A();
+        }
+
+        function update1A() {
+            v1MagSlider.value = state1A.mag;
+            v1AngSlider.value = state1A.angleDeg;
+
+            document.getElementById('v1-mag-val').textContent = state1A.mag.toFixed(1) + " N";
+            document.getElementById('v1-ang-val').textContent = Math.round(state1A.angleDeg) + "°";
+
+            const rad = (state1A.angleDeg * Math.PI) / 180;
+            const fx = state1A.mag * Math.cos(rad);
+            const fy = state1A.mag * Math.sin(rad);
+            const checkMag = Math.hypot(fx, fy);
+
+            // Tentukan Kuadran
+            const deg = ((state1A.angleDeg % 360) + 360) % 360;
+            let quadText = "Kuadran I (+, +)";
+            if (deg === 0 || deg === 360) quadText = "Sumbu +X (+, 0)";
+            else if (deg === 90) quadText = "Sumbu +Y (0, +)";
+            else if (deg === 180) quadText = "Sumbu -X (-, 0)";
+            else if (deg === 270) quadText = "Sumbu -Y (0, -)";
+            else if (deg > 0 && deg < 90) quadText = "Kuadran I (+, +)";
+            else if (deg > 90 && deg < 180) quadText = "Kuadran II (-, +)";
+            else if (deg > 180 && deg < 270) quadText = "Kuadran III (-, -)";
+            else quadText = "Kuadran IV (+, -)";
+
+            document.getElementById('v1-quadrant-badge').textContent = quadText;
+
+            const signFx = fx >= 0 ? "+" : "";
+            const signFy = fy >= 0 ? "+" : "";
+
+            document.getElementById('v1-fx-res').textContent = `${signFx}${fx.toFixed(2)} N`;
+            document.getElementById('v1-fx-step').textContent = `Fₓ = ${state1A.mag.toFixed(1)} · cos(${Math.round(deg)}°) = ${fx.toFixed(2)} N`;
+
+            document.getElementById('v1-fy-res').textContent = `${signFy}${fy.toFixed(2)} N`;
+            document.getElementById('v1-fy-step').textContent = `Fᵧ = ${state1A.mag.toFixed(1)} · sin(${Math.round(deg)}°) = ${fy.toFixed(2)} N`;
+
+            document.getElementById('v1-check-res').textContent = `${checkMag.toFixed(2)} N`;
+            document.getElementById('v1-check-step').textContent = `√((${fx.toFixed(2)})² + (${fy.toFixed(2)})²) = ${checkMag.toFixed(2)} N`;
+
+            draw1A();
+        }
+
+        function draw1A() {
+            const ctx = document.getElementById('canvas-1').getContext('2d');
+            const { width: w, height: h } = canvasDims[1];
+            const ox = w / 2;
+            const oy = h / 2;
+            const maxRadiusPx = Math.min(w, h) * 0.38;
+            state1A.scalePx = maxRadiusPx / 15; // Skala agar 15N muat nyaman di layar
+
+            drawCartesianGrid(ctx, w, h, ox, oy, state1A.scalePx * 2);
+
+            const rad = (state1A.angleDeg * Math.PI) / 180;
+            const fx = state1A.mag * Math.cos(rad);
+            const fy = state1A.mag * Math.sin(rad);
+
+            const tipX = ox + fx * state1A.scalePx;
+            const tipY = oy - fy * state1A.scalePx; // Canvas Y terbalik
+
+            // Busur Sudut Theta
+            if (state1A.angleDeg > 0) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.arc(ox, oy, 34, 0, -rad, true);
+                ctx.closePath();
+                ctx.fillStyle = "rgba(99, 102, 241, 0.25)";
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(ox, oy, 34, 0, -rad, true);
+                ctx.strokeStyle = "#818cf8";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Label sudut theta
+                const midRad = rad / 2;
+                ctx.fillStyle = "#c7d2fe";
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`θ=${Math.round(state1A.angleDeg)}°`, ox + 42 * Math.cos(midRad) - 12, oy - 42 * Math.sin(midRad) + 4);
+                ctx.restore();
+            }
+
+            // Garis Proyeksi Putus-putus
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 1.5;
+            // Proyeksi vertikal ke sumbu X
+            ctx.strokeStyle = "rgba(52, 211, 153, 0.65)";
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(tipX, oy);
+            ctx.stroke();
+
+            // Proyeksi horizontal ke sumbu Y
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(ox, tipY);
+            ctx.stroke();
+            ctx.restore();
+
+            // Vektor Komponen Fx (Hijau)
+            drawArrow(ctx, ox, oy, tipX, oy, "#34d399", 3.5, `Fₓ=${fx.toFixed(1)}`, { x: 0, y: fy >= 0 ? 18 : -10 });
+
+            // Vektor Komponen Fy (Kuning)
+            drawArrow(ctx, ox, oy, ox, tipY, "#fbbf24", 3.5, `Fᵧ=${fy.toFixed(1)}`, { x: fx >= 0 ? -36 : 36, y: 4 });
+
+            // Vektor Utama F (Cyan)
+            drawArrow(ctx, ox, oy, tipX, tipY, "#22d3ee", 4, `F=${state1A.mag.toFixed(1)}N`, { x: 0, y: -14 });
+
+            // Titik Handle Interaktif di Ujung Kepala Vektor
+            ctx.save();
+            ctx.fillStyle = state1A.isDragging ? "#ffffff" : "#22d3ee";
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Interaksi Drag Mouse & Touch pada Canvas 1A
+        const canvas1 = document.getElementById('canvas-1');
+        function handlePointer1A(clientX, clientY, isStart = false) {
+            const rect = canvas1.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const py = clientY - rect.top;
+            const ox = canvasDims[1].width / 2;
+            const oy = canvasDims[1].height / 2;
+
+            const dx = px - ox;
+            const dy = oy - py; // Dibalik ke koordinat Kartesius
+
+            if (isStart) {
+                const rad = (state1A.angleDeg * Math.PI) / 180;
+                const tipX = ox + state1A.mag * Math.cos(rad) * state1A.scalePx;
+                const tipY = oy - state1A.mag * Math.sin(rad) * state1A.scalePx;
+                if (Math.hypot(px - tipX, py - tipY) <= 35) {
+                    state1A.isDragging = true;
+                }
+            }
+
+            if (state1A.isDragging) {
+                let newMag = Math.hypot(dx, dy) / state1A.scalePx;
+                newMag = Math.max(1, Math.min(15, Math.round(newMag * 2) / 2));
+                let newDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+                if (newDeg < 0) newDeg += 360;
+
+                state1A.mag = newMag;
+                state1A.angleDeg = Math.round(newDeg);
+                update1A();
+            }
+        }
+
+        canvas1.addEventListener('mousedown', (e) => handlePointer1A(e.clientX, e.clientY, true));
+        window.addEventListener('mousemove', (e) => { if (state1A.isDragging) handlePointer1A(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => { state1A.isDragging = false; draw1A(); });
+
+        canvas1.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) handlePointer1A(e.touches[0].clientX, e.touches[0].clientY, true);
+        }, { passive: true });
+        canvas1.addEventListener('touchmove', (e) => {
+            if (state1A.isDragging && e.touches.length > 0) handlePointer1A(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchend', () => { state1A.isDragging = false; draw1A(); });
+
+        // =========================================================================
+        // SIMULASI 1B: PENJUMLAHAN & RESULTAN VEKTOR
+        // =========================================================================
+        const state1B = {
+            method: 'parallelogram', // 'parallelogram' | 'polygon'
+            f1: 8.0,
+            t1: 20,
+            f2: 6.0,
+            t2: 80
+        };
+
+        ['v2-f1', 'v2-t1', 'v2-f2', 'v2-t2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                state1B.f1 = parseFloat(document.getElementById('v2-f1').value);
+                state1B.t1 = parseFloat(document.getElementById('v2-t1').value);
+                state1B.f2 = parseFloat(document.getElementById('v2-f2').value);
+                state1B.t2 = parseFloat(document.getElementById('v2-t2').value);
+                update1B();
+            });
+        });
+
+        function setMethod1B(method) {
+            state1B.method = method;
+            const btnPara = document.getElementById('v2-btn-para');
+            const btnPoly = document.getElementById('v2-btn-poly');
+            if (method === 'parallelogram') {
+                btnPara.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition-all";
+                btnPoly.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+            } else {
+                btnPoly.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition-all";
+                btnPara.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+            }
+            draw1B();
+        }
+
+        function update1B() {
+            document.getElementById('v2-f1-val').textContent = state1B.f1.toFixed(1) + " N";
+            document.getElementById('v2-t1-val').textContent = state1B.t1 + "°";
+            document.getElementById('v2-f2-val').textContent = state1B.f2.toFixed(1) + " N";
+            document.getElementById('v2-t2-val').textContent = state1B.t2 + "°";
+
+            // Sudut apit terkecil antara F1 dan F2 (0 - 180 derajat)
+            let diff = Math.abs(state1B.t2 - state1B.t1) % 360;
+            if (diff > 180) diff = 360 - diff;
+            const alphaDeg = diff;
+            const alphaRad = (alphaDeg * Math.PI) / 180;
+
+            // Rumus Kosinus: R = sqrt(F1^2 + F2^2 + 2*F1*F2*cos(alpha))
+            const rMag = Math.sqrt(
+                state1B.f1 ** 2 + state1B.f2 ** 2 + 2 * state1B.f1 * state1B.f2 * Math.cos(alphaRad)
+            );
+
+            // Analitis Komponen untuk Arah Resultan
+            const rad1 = (state1B.t1 * Math.PI) / 180;
+            const rad2 = (state1B.t2 * Math.PI) / 180;
+            const rx = state1B.f1 * Math.cos(rad1) + state1B.f2 * Math.cos(rad2);
+            const ry = state1B.f1 * Math.sin(rad1) + state1B.f2 * Math.sin(rad2);
+
+            let thetaRDeg = (Math.atan2(ry, rx) * 180) / Math.PI;
+            if (thetaRDeg < 0) thetaRDeg += 360;
+
+            document.getElementById('v2-alpha-badge').textContent = `Sudut Apit α = ${alphaDeg}°`;
+            document.getElementById('v2-r-mag').textContent = `${rMag.toFixed(2)} N`;
+            document.getElementById('v2-cos-step').textContent =
+                `R = √(${state1B.f1}² + ${state1B.f2}² + 2·${state1B.f1}·${state1B.f2}·cos ${alphaDeg}°) = ${rMag.toFixed(2)} N`;
+
+            document.getElementById('v2-r-ang').textContent = rMag < 0.05 ? "Tak Terdefinisi (R=0)" : `${thetaRDeg.toFixed(1)}°`;
+            document.getElementById('v2-comp-step').textContent =
+                `ΣFₓ = ${rx.toFixed(2)} N, ΣFᵧ = ${ry.toFixed(2)} N → θᵣ = ${thetaRDeg.toFixed(1)}°`;
+
+            // Perhitungan Aturan Sinus pada segitiga vektor
+            // Sudut di depan R adalah (180 - alpha)
+            const oppR = 180 - alphaDeg;
+            let betaDeg = Math.abs(thetaRDeg - state1B.t2) % 360;
+            if (betaDeg > 180) betaDeg = 360 - betaDeg;
+            let gammaDeg = Math.abs(thetaRDeg - state1B.t1) % 360;
+            if (gammaDeg > 180) gammaDeg = 360 - gammaDeg;
+
+            const sinRatio = Math.sin((oppR * Math.PI) / 180);
+            if (sinRatio > 0.01 && rMag > 0.1) {
+                const ratioVal = rMag / sinRatio;
+                document.getElementById('v2-sin-step').textContent =
+                    `R/sin(${oppR}°) = F₁/sin(${betaDeg.toFixed(1)}°) = F₂/sin(${gammaDeg.toFixed(1)}°) ≈ ${ratioVal.toFixed(2)}`;
+            } else {
+                document.getElementById('v2-sin-step').textContent =
+                    `Vektor segaris (α = ${alphaDeg}°), segitiga vektor berimpit.`;
+            }
+
+            draw1B();
+        }
+
+        function draw1B() {
+            const ctx = document.getElementById('canvas-2').getContext('2d');
+            const { width: w, height: h } = canvasDims[2];
+            const ox = w * 0.45;
+            const oy = h * 0.58;
+            const scalePx = Math.min(w, h) * 0.022;
+
+            drawCartesianGrid(ctx, w, h, ox, oy, scalePx * 2);
+
+            const rad1 = (state1B.t1 * Math.PI) / 180;
+            const rad2 = (state1B.t2 * Math.PI) / 180;
+
+            const v1x = state1B.f1 * Math.cos(rad1) * scalePx;
+            const v1y = -state1B.f1 * Math.sin(rad1) * scalePx;
+
+            const v2x = state1B.f2 * Math.cos(rad2) * scalePx;
+            const v2y = -state1B.f2 * Math.sin(rad2) * scalePx;
+
+            const rx = v1x + v2x;
+            const ry = v1y + v2y;
+
+            if (state1B.method === 'parallelogram') {
+                // Gambar F1 dan F2 dari titik pangkal yang sama (ox, oy)
+                // Garis proyeksi putus-putus membentuk jajar genjang
+                ctx.save();
+                ctx.setLineDash([5, 5]);
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = "rgba(251, 113, 133, 0.6)";
+                ctx.beginPath();
+                ctx.moveTo(ox + v1x, oy + v1y);
+                ctx.lineTo(ox + rx, oy + ry);
+                ctx.stroke();
+
+                ctx.strokeStyle = "rgba(34, 211, 238, 0.6)";
+                ctx.beginPath();
+                ctx.moveTo(ox + v2x, oy + v2y);
+                ctx.lineTo(ox + rx, oy + ry);
+                ctx.stroke();
+                ctx.restore();
+
+                // Vektor F1 (Cyan)
+                drawArrow(ctx, ox, oy, ox + v1x, oy + v1y, "#22d3ee", 3.5, `F₁ (${state1B.f1}N)`);
+                // Vektor F2 (Rose)
+                drawArrow(ctx, ox, oy, ox + v2x, oy + v2y, "#fb7185", 3.5, `F₂ (${state1B.f2}N)`);
+                // Vektor Resultan R (Amber)
+                drawArrow(ctx, ox, oy, ox + rx, oy + ry, "#fbbf24", 4.5, "R");
+            } else {
+                // Metode Poligon / Segitiga: F2 dimulai dari ujung kepala F1
+                drawArrow(ctx, ox, oy, ox + v1x, oy + v1y, "#22d3ee", 3.5, `F₁ (${state1B.f1}N)`);
+                drawArrow(ctx, ox + v1x, oy + v1y, ox + rx, oy + ry, "#fb7185", 3.5, `F₂ (${state1B.f2}N)`);
+                drawArrow(ctx, ox, oy, ox + rx, oy + ry, "#fbbf24", 4.5, "R (Resultan)");
+            }
+        }
+
+        // =========================================================================
+        // SIMULASI 1C: PERKALIAN VEKTOR (DOT & CROSS PRODUCT)
+        // =========================================================================
+        const state1C = {
+            mode: 'dot', // 'dot' | 'cross'
+            magA: 8.0,
+            magB: 6.0,
+            theta: 60
+        };
+
+        ['v3-a', 'v3-b', 'v3-theta'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                state1C.magA = parseFloat(document.getElementById('v3-a').value);
+                state1C.magB = parseFloat(document.getElementById('v3-b').value);
+                state1C.theta = parseFloat(document.getElementById('v3-theta').value);
+                update1C();
+            });
+        });
+
+        function setTheta1C(deg) {
+            state1C.theta = deg;
+            document.getElementById('v3-theta').value = deg;
+            update1C();
+        }
+
+        function setMode1C(mode) {
+            state1C.mode = mode;
+            const btnDot = document.getElementById('v3-btn-dot');
+            const btnCross = document.getElementById('v3-btn-cross');
+
+            if (mode === 'dot') {
+                btnDot.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition-all";
+                btnCross.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+                document.getElementById('v3-dot-bar-box').classList.remove('hidden');
+                document.getElementById('v3-cross-dir-box').classList.add('hidden');
+                document.getElementById('v3-legend-extra').innerHTML = `<span class="w-4 h-1 bg-emerald-400 rounded"></span> Proyeksi <strong>A cos θ</strong>`;
+                document.getElementById('v3-physics-app').innerHTML = `<strong class="text-cyan-300">Aplikasi Fisika:</strong> Usaha mekanik dirumuskan sebagai <strong>W = F · s = F s cos θ</strong>. Jika gaya tegak lurus perpindahan (θ = 90°), usaha bernilai <strong>nol</strong>.`;
+            } else {
+                btnCross.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-rose-700 shadow-sm transition-all";
+                btnDot.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+                document.getElementById('v3-dot-bar-box').classList.add('hidden');
+                document.getElementById('v3-cross-dir-box').classList.remove('hidden');
+                document.getElementById('v3-legend-extra').innerHTML = `<span class="w-4 h-3 bg-rose-500/40 border border-rose-400 inline-block rounded-sm"></span> Luas Bidang = <strong>|A × B|</strong>`;
+                document.getElementById('v3-physics-app').innerHTML = `<strong class="text-rose-300">Aplikasi Fisika:</strong> Momen gaya (Torsi) dirumuskan sebagai <strong>τ = r × F = r F sin θ</strong>. Torsi bernilai maksimum saat gaya didorong tegak lurus lengan (θ = 90°).`;
+            }
+            update1C();
+        }
+
+        function update1C() {
+            document.getElementById('v3-a-val').textContent = state1C.magA.toFixed(1) + " satuan";
+            document.getElementById('v3-b-val').textContent = state1C.magB.toFixed(1) + " satuan";
+            document.getElementById('v3-theta-val').textContent = state1C.theta + "°";
+
+            const rad = (state1C.theta * Math.PI) / 180;
+
+            if (state1C.mode === 'dot') {
+                const dotVal = state1C.magA * state1C.magB * Math.cos(rad);
+                const sign = dotVal > 0.001 ? "+" : "";
+
+                document.getElementById('v3-res-title').textContent = "Hasil Perkalian Titik (Skalar)";
+                document.getElementById('v3-res-title').className = "text-xs font-bold uppercase tracking-wider text-emerald-400";
+                document.getElementById('v3-res-type-badge').textContent = "Besaran Skalar";
+                document.getElementById('v3-res-type-badge').className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+
+                document.getElementById('v3-formula-label').textContent = "A · B = |A| |B| cos(θ)";
+                document.getElementById('v3-res-value').textContent = `${sign}${dotVal.toFixed(2)}`;
+                document.getElementById('v3-res-value').className = dotVal >= 0 ? "text-2xl font-extrabold text-emerald-400" : "text-2xl font-extrabold text-rose-400";
+                document.getElementById('v3-res-step').textContent =
+                    `${state1C.magA.toFixed(1)} × ${state1C.magB.toFixed(1)} × cos(${state1C.theta}°) = ${sign}${dotVal.toFixed(2)}`;
+
+                // Update posisi bar skalar (-144 s/d +144)
+                const maxDot = 144;
+                const pct = Math.min(50, (Math.abs(dotVal) / maxDot) * 50);
+                const bar = document.getElementById('v3-dot-bar');
+                if (dotVal >= 0) {
+                    bar.style.marginLeft = "50%";
+                    bar.style.width = `${pct}%`;
+                    bar.className = "h-full bg-emerald-500 transition-all duration-150";
+                } else {
+                    bar.style.marginLeft = `${50 - pct}%`;
+                    bar.style.width = `${pct}%`;
+                    bar.className = "h-full bg-rose-500 transition-all duration-150";
+                }
+            } else {
+                const crossVal = state1C.magA * state1C.magB * Math.sin(rad);
+
+                document.getElementById('v3-res-title').textContent = "Hasil Perkalian Silang (Vektor)";
+                document.getElementById('v3-res-title').className = "text-xs font-bold uppercase tracking-wider text-rose-400";
+                document.getElementById('v3-res-type-badge').textContent = "Besaran Vektor";
+                document.getElementById('v3-res-type-badge').className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300";
+
+                document.getElementById('v3-formula-label').textContent = "|A × B| = |A| |B| sin(θ)";
+                document.getElementById('v3-res-value').textContent = `${crossVal.toFixed(2)}`;
+                document.getElementById('v3-res-value').className = "text-2xl font-extrabold text-rose-400";
+                document.getElementById('v3-res-step').textContent =
+                    `${state1C.magA.toFixed(1)} × ${state1C.magB.toFixed(1)} × sin(${state1C.theta}°) = ${crossVal.toFixed(2)} (Luas Bidang)`;
+
+                const dirText = document.getElementById('v3-cross-dir-text');
+                const sym = document.getElementById('v3-cross-symbol');
+                if (crossVal < 0.05) {
+                    dirText.textContent = "Vektor hasil nol (sejajar/berlawanan), tidak memiliki arah";
+                    sym.textContent = "0";
+                } else {
+                    dirText.textContent = "Putar A ke B (berlawanan jarum jam) → Keluar bidang (+Z)";
+                    sym.textContent = "⊙";
+                }
+            }
+
+            draw1C();
+        }
+
+        function draw1C() {
+            const ctx = document.getElementById('canvas-3').getContext('2d');
+            const { width: w, height: h } = canvasDims[3];
+            const ox = w * 0.36;
+            const oy = h * 0.65;
+            const scalePx = Math.min(w, h) * 0.032;
+
+            drawCartesianGrid(ctx, w, h, ox, oy, scalePx * 2);
+
+            // Vektor B diletakkan horizontal ke kanan sebagai acuan agar visualisasi proyeksi & luas jajar genjang sangat jelas
+            const rad = (state1C.theta * Math.PI) / 180;
+            const bx = state1C.magB * scalePx;
+            const by = 0;
+
+            const ax = state1C.magA * Math.cos(rad) * scalePx;
+            const ay = -state1C.magA * Math.sin(rad) * scalePx;
+
+            if (state1C.mode === 'cross') {
+                // Visualisasi Bidang Jajar Genjang (Luas = |A x B|)
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.lineTo(ox + bx, oy + by);
+                ctx.lineTo(ox + bx + ax, oy + by + ay);
+                ctx.lineTo(ox + ax, oy + ay);
+                ctx.closePath();
+                ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(251, 113, 133, 0.7)";
+                ctx.setLineDash([4, 4]);
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+
+                // Label Luas di tengah jajar genjang
+                const crossVal = state1C.magA * state1C.magB * Math.sin(rad);
+                if (crossVal > 0.5) {
+                    ctx.fillStyle = "#fecdd3";
+                    ctx.font = "bold 12px Inter, sans-serif";
+                    ctx.fillText(`Luas = ${crossVal.toFixed(1)}`, ox + (bx + ax) / 2 - 28, oy + (by + ay) / 2);
+                }
+
+                // Simbol Kaidah Tangan Kanan di Titik Pangkal (Keluar Bidang ⊙)
+                if (crossVal > 0.05) {
+                    ctx.save();
+                    ctx.fillStyle = "#0f172a";
+                    ctx.strokeStyle = "#fb7185";
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#fb7185";
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            } else {
+                // Mode Dot Product: Visualisasi Proyeksi Tegak Lurus A pada garis B (A cos θ)
+                const projX = ox + ax;
+                ctx.save();
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = "rgba(52, 211, 153, 0.8)";
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(ox + ax, oy + ay);
+                ctx.lineTo(projX, oy);
+                ctx.stroke();
+                ctx.restore();
+
+                // Gambar segmen proyeksi A cos(theta) di sumbu horizontal
+                const projVal = state1C.magA * Math.cos(rad);
+                if (Math.abs(projVal) > 0.1) {
+                    drawArrow(ctx, ox, oy + 12, projX, oy + 12, "#34d399", 3, `A cos θ = ${projVal.toFixed(2)}`, { x: 0, y: 20 });
+                }
+            }
+
+            // Busur Sudut Apit Theta
+            if (state1C.theta > 0) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(ox, oy, 30, 0, -rad, true);
+                ctx.strokeStyle = "#818cf8";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = "#c7d2fe";
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`θ=${state1C.theta}°`, ox + 36 * Math.cos(rad / 2), oy - 36 * Math.sin(rad / 2));
+                ctx.restore();
+            }
+
+            // Vektor B (Amber)
+            drawArrow(ctx, ox, oy, ox + bx, oy + by, "#fbbf24", 4, `B (${state1C.magB})`, { x: 0, y: -12 });
+
+            // Vektor A (Cyan)
+            drawArrow(ctx, ox, oy, ox + ax, oy + ay, "#22d3ee", 4, `A (${state1C.magA})`, { x: -12, y: -14 });
+        }
+
+        // =========================================================================
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.onload = function () {
+            resizeAllCanvases();
+            update1A();
+            update1B();
+            update1C();
+        };
+    </script>
+</body>
+</html>

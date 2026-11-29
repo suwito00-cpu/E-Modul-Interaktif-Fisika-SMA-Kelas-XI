@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 2 — Kinematika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk Rumus Matematika Rapi -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .slider-rose::-webkit-slider-thumb { background: #e11d48 !important; }
+        .slider-emerald::-webkit-slider-thumb { background: #059669 !important; }
+        .slider-amber::-webkit-slider-thumb { background: #d97706 !important; }
+        .slider-purple::-webkit-slider-thumb { background: #7c3aed !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-blue-500/20 border border-blue-400/30 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">Laboratorium Fisika SMA</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Bab 2: Kinematika Gerak</h1>
+                </div>
+            </div>
+
+            <!-- 3 Tab Navigasi -->
+            <nav class="flex bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/80 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap">
+                    2A. Gerak Lurus
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    2B. Gerak Parabola
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    2C. Gerak Melingkar
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: SIMULASI 2A — GERAK LURUS (GLB, GLBB, VERTIKAL & JARAK HENTI)  -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-1" class="tab-content space-y-6">
+            <!-- Sub-Mode Selector -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSubMode2A('horizontal')" id="m2a-btn-horizontal" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all">
+                    a) GLB & GLBB Horizontal
+                </button>
+                <button onclick="setSubMode2A('vertical')" id="m2a-btn-vertical" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    b) Gerak Vertikal & Jatuh Bebas
+                </button>
+                <button onclick="setSubMode2A('braking')" id="m2a-btn-braking" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    c) Jarak Henti & Waktu Reaksi
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Kanvas Simulasi 2A -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <div class="flex items-center gap-2">
+                            <span id="m2a-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <h2 id="m2a-canvas-title" class="font-bold text-slate-800 text-sm sm:text-base">Lintasan Gerak Lurus Horizontal (GLB & GLBB)</h2>
+                        </div>
+                        <span id="m2a-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">Siap Dijalankan</span>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="canvas-container-1">
+                        <canvas id="canvas-1"></canvas>
+                    </div>
+
+                    <!-- Data Readout Real-Time -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-700 bg-slate-900 text-white p-3 text-center border-t border-slate-800">
+                        <div class="p-1.5">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Waktu ($t$)</div>
+                            <div id="m2a-read-t" class="text-base sm:text-lg font-extrabold text-cyan-400">0.00 s</div>
+                        </div>
+                        <div class="p-1.5">
+                            <div id="m2a-label-pos" class="text-[11px] text-slate-400 uppercase tracking-wider">Posisi ($x$)</div>
+                            <div id="m2a-read-pos" class="text-base sm:text-lg font-extrabold text-emerald-400">0.00 m</div>
+                        </div>
+                        <div class="p-1.5">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Kecepatan ($v$)</div>
+                            <div id="m2a-read-v" class="text-base sm:text-lg font-extrabold text-amber-400">0.00 m/s</div>
+                        </div>
+                        <div class="p-1.5">
+                            <div id="m2a-label-extra" class="text-[11px] text-slate-400 uppercase tracking-wider">Perpindahan ($\Delta x$)</div>
+                            <div id="m2a-read-extra" class="text-base sm:text-lg font-extrabold text-purple-300">0.00 m</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol 2A -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-5">
+                    <!-- Kontrol Sub-mode A: Horizontal -->
+                    <div id="ctrl-2a-horizontal" class="space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2">Parameter GLB & GLBB</h3>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Posisi Awal ($x_0$)</label>
+                                <span id="h2a-x0-val" class="font-bold text-slate-700">0 m</span>
+                            </div>
+                            <input type="range" id="h2a-x0" min="0" max="40" step="2" value="0" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Kecepatan Awal ($v_0$)</label>
+                                <span id="h2a-v0-val" class="font-bold text-blue-600">5.0 m/s</span>
+                            </div>
+                            <input type="range" id="h2a-v0" min="-15" max="25" step="1" value="5" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Percepatan ($a$)</label>
+                                <span id="h2a-a-val" class="font-bold text-emerald-600">2.0 m/s²</span>
+                            </div>
+                            <input type="range" id="h2a-a" min="-6" max="8" step="0.5" value="2" class="w-full slider-emerald">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>Perlambatan (-)</span>
+                                <span>$a=0$ (GLB)</span>
+                                <span>Percepatan (+)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Sub-mode B: Vertikal -->
+                    <div id="ctrl-2a-vertical" class="hidden space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2">Parameter Gerak Vertikal</h3>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Ketinggian Awal ($y_0$)</label>
+                                <span id="v2a-y0-val" class="font-bold text-slate-700">0 m</span>
+                            </div>
+                            <input type="range" id="v2a-y0" min="0" max="60" step="5" value="0" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Kecepatan Awal ($v_0$)</label>
+                                <span id="v2a-v0-val" class="font-bold text-blue-600">+25 m/s</span>
+                            </div>
+                            <input type="range" id="v2a-v0" min="-20" max="35" step="1" value="25" class="w-full">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="presetVertical(50, 0)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">Jatuh Bebas ($v_0=0$)</button>
+                                <button onclick="presetVertical(0, 25)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded text-slate-700">Lempar Atas</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Percepatan Gravitasi ($g$)</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="setGrav2A(9.8)" id="g2a-98" class="py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white">9.8 m/s²</button>
+                                <button onclick="setGrav2A(10)" id="g2a-10" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">10 m/s²</button>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200/80 p-3 rounded-xl text-xs space-y-1 text-blue-900">
+                            <div class="flex justify-between"><span>Tinggi Maksimum ($y_{\max}$):</span> <strong id="v2a-ymax">31.89 m</strong></div>
+                            <div class="flex justify-between"><span>Waktu Mencapai Puncak:</span> <strong id="v2a-tp">2.55 s</strong></div>
+                            <div class="flex justify-between"><span>Waktu Total di Udara:</span> <strong id="v2a-ttot">5.10 s</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Sub-mode C: Jarak Henti & Waktu Reaksi -->
+                    <div id="ctrl-2a-braking" class="hidden space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2">Parameter Jarak Henti</h3>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-slate-700">Kelajuan Awal ($v_0$)</label>
+                                <span id="b2a-v0-val" class="font-bold text-blue-600">20 m/s (72 km/j)</span>
+                            </div>
+                            <input type="range" id="b2a-v0" min="10" max="35" step="1" value="20" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-amber-700">Waktu Reaksi ($t_{\text{reaksi}}$)</label>
+                                <span id="b2a-tr-val" class="font-bold text-amber-600">0.8 s</span>
+                            </div>
+                            <input type="range" id="b2a-tr" min="0.2" max="2.0" step="0.1" value="0.8" class="w-full slider-amber">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label class="font-medium text-rose-700">Perlambatan Rem ($|a_{\text{rem}}|$)</label>
+                                <span id="b2a-arem-val" class="font-bold text-rose-600">5.0 m/s²</span>
+                            </div>
+                            <input type="range" id="b2a-arem" min="2" max="10" step="0.5" value="5" class="w-full slider-rose">
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1.5">
+                            <div class="flex justify-between text-amber-400"><span>1. Jarak Reaksi (GLB):</span> <strong id="b2a-dreaksi">16.0 m</strong></div>
+                            <div class="flex justify-between text-rose-400"><span>2. Jarak Pengereman (GLBB):</span> <strong id="b2a-drem">40.0 m</strong></div>
+                            <div class="flex justify-between text-emerald-400 border-t border-slate-700 pt-1.5 text-sm"><span>Jarak Henti Total ($d_{\text{total}}$):</span> <strong id="b2a-dtot">56.0 m</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Kontrol Universal 2A (Play/Pause, Reset, Slow Motion) -->
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="m2a-play-btn" onclick="togglePlay2A()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm">
+                                ▶ Mulai
+                            </button>
+                            <button onclick="reset2A()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-all text-sm">
+                                ↺ Reset
+                            </button>
+                        </div>
+                        <button id="m2a-slow-btn" onclick="toggleSlow2A()" class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                            <span>🐢</span> Slow Motion (0.5x): <span id="m2a-slow-status" class="text-slate-500">OFF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi & Rumus Ringkas 2A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-blue-50/70 border border-blue-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-blue-900 text-sm mb-1.5">1. GLB & GLBB Horizontal</h3>
+                    <p class="text-xs text-slate-600 mb-2 leading-relaxed">GLB memiliki kecepatan tetap ($a = 0$), sedangkan GLBB mengalami percepatan konstan.</p>
+                    <div class="text-xs bg-white p-2.5 rounded-lg border border-blue-100 text-slate-800 space-y-1">
+                        <div>$x(t) = x_0 + v_0 t + \frac{1}{2}at^2$</div>
+                        <div>$v(t) = v_0 + at$</div>
+                        <div>$v^2 = v_0^2 + 2a\Delta x$</div>
+                    </div>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-emerald-900 text-sm mb-1.5">2. Gerak Vertikal & Jatuh Bebas</h3>
+                    <p class="text-xs text-slate-600 mb-2 leading-relaxed">Dipengaruhi percepatan gravitasi $g$ ke bawah ($a = -g$). Di titik puncak, kecepatan sesaat $v_y = 0$.</p>
+                    <div class="text-xs bg-white p-2.5 rounded-lg border border-emerald-100 text-slate-800 space-y-1">
+                        <div>$y(t) = y_0 + v_0 t - \frac{1}{2}gt^2$</div>
+                        <div>$h_{\max} = y_0 + \frac{v_0^2}{2g}$ (untuk $v_0 > 0$)</div>
+                    </div>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-amber-900 text-sm mb-1.5">3. Jarak Henti (Braking Distance)</h3>
+                    <p class="text-xs text-slate-600 mb-2 leading-relaxed">Gabungan jarak saat pengemudi bereaksi (GLB) dan jarak saat rem bekerja hingga berhenti (GLBB).</p>
+                    <div class="text-xs bg-white p-2.5 rounded-lg border border-amber-100 text-slate-800 space-y-1">
+                        <div>$d_{\text{reaksi}} = v_0 \cdot t_{\text{reaksi}}$</div>
+                        <div>$d_{\text{rem}} = \frac{v_0^2}{2|a_{\text{rem}}|}$</div>
+                        <div>$d_{\text{total}} = d_{\text{reaksi}} + d_{\text{rem}}$</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SIMULASI 2B — GERAK PARABOLA (h_max, x_max, KOMPONEN VEKTOR)   -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-2" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Kanvas Parabola -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <h2 class="font-bold text-slate-800 text-sm sm:text-base">Lintasan Proyektil Bidang X-Y</h2>
+                        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                            <span class="flex items-center gap-1 text-cyan-700"><span class="w-3 h-1 bg-cyan-500 rounded"></span> $v$ Total</span>
+                            <span class="flex items-center gap-1 text-emerald-700"><span class="w-3 h-1 bg-emerald-500 rounded"></span> $v_x$ (Konstan)</span>
+                            <span class="flex items-center gap-1 text-amber-700"><span class="w-3 h-1 bg-amber-500 rounded"></span> $v_y$ (Berubah)</span>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[430px] bg-slate-900" id="canvas-container-2">
+                        <canvas id="canvas-2"></canvas>
+                    </div>
+
+                    <!-- Readout Real-time Posisi & Kecepatan -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-700 bg-slate-900 text-white p-3 text-center border-t border-slate-800">
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Waktu ($t$)</div>
+                            <div id="p2b-read-t" class="text-sm sm:text-base font-bold text-white">0.00 s</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Posisi $(x, y)$</div>
+                            <div id="p2b-read-xy" class="text-sm sm:text-base font-bold text-cyan-300">(0.0, 0.0) m</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Komponen $v_x$</div>
+                            <div id="p2b-read-vx" class="text-sm sm:text-base font-bold text-emerald-400">0.0 m/s</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Komponen $v_y$</div>
+                            <div id="p2b-read-vy" class="text-sm sm:text-base font-bold text-amber-400">0.0 m/s</div>
+                        </div>
+                        <div class="p-1 col-span-2 sm:col-span-1">
+                            <div class="text-[11px] text-slate-400">Laju $|v|$</div>
+                            <div id="p2b-read-v" class="text-sm sm:text-base font-bold text-rose-400">0.0 m/s</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Output Analitis 2B -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Parameter Peluncuran</h3>
+
+                        <!-- Kecepatan Awal v0 -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <label class="font-medium text-slate-700">Kecepatan Awal ($v_0$)</label>
+                                <span id="p2b-v0-val" class="font-bold text-blue-600">30 m/s</span>
+                            </div>
+                            <input type="range" id="p2b-v0" min="5" max="50" step="1" value="30" class="w-full">
+                        </div>
+
+                        <!-- Sudut Elevasi theta -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <label class="font-medium text-slate-700">Sudut Elevasi ($\theta$)</label>
+                                <span id="p2b-theta-val" class="font-bold text-indigo-600">45°</span>
+                            </div>
+                            <input type="range" id="p2b-theta" min="0" max="90" step="1" value="45" class="w-full slider-purple">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="setAngle2B(30)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded">30°</button>
+                                <button onclick="setAngle2B(45)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded">45° (Maks)</button>
+                                <button onclick="setAngle2B(60)" class="flex-1 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded">60°</button>
+                            </div>
+                        </div>
+
+                        <!-- Gravitasi -->
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-xs sm:text-sm font-medium text-slate-700">Gravitasi ($g$):</span>
+                            <div class="flex gap-1.5">
+                                <button onclick="setGrav2B(9.8)" id="g2b-98" class="px-3 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white">9.8 m/s²</button>
+                                <button onclick="setGrav2B(10)" id="g2b-10" class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">10 m/s²</button>
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes Visualisasi -->
+                        <div class="space-y-2 pt-2 border-t border-slate-100 text-xs">
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="p2b-chk-vec" checked class="w-4 h-4 rounded text-blue-600">
+                                <span class="font-medium text-slate-700">Tampilkan Vektor Komponen ($v_x, v_y, v$)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="p2b-chk-comp" class="w-4 h-4 rounded text-indigo-600">
+                                <span class="font-medium text-slate-700">Bandingkan Sudut Berkomplemen ($90^\circ - \theta$)</span>
+                            </label>
+                        </div>
+
+                        <!-- Tombol Play/Pause & Reset -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button id="p2b-play-btn" onclick="togglePlay2B()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm text-sm transition-all">
+                                ▶ Tembak!
+                            </button>
+                            <button onclick="reset2B()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition-all">
+                                ↺ Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Perhitungan Analitis 2B -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2 text-xs flex-1 flex flex-col justify-center">
+                        <div class="font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-1.5 mb-1">Perhitungan Analitis Lintasan</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Komponen $v_{0x}$</div>
+                                <div id="p2b-an-v0x" class="font-bold text-emerald-400 text-sm">21.21 m/s</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Komponen $v_{0y}$</div>
+                                <div id="p2b-an-v0y" class="font-bold text-amber-400 text-sm">21.21 m/s</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Tinggi Maks ($h_{\max}$)</div>
+                                <div id="p2b-an-hmax" class="font-bold text-cyan-400 text-sm">22.96 m</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Jarak Terjauh ($x_{\max}$)</div>
+                                <div id="p2b-an-xmax" class="font-bold text-rose-400 text-sm">91.84 m</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Waktu Puncak ($t_{\text{puncak}}$)</div>
+                                <div id="p2b-an-tp" class="font-bold text-slate-200 text-sm">2.16 s</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Waktu Udara ($t_{\text{udara}}$)</div>
+                                <div id="p2b-an-ttot" class="font-bold text-slate-200 text-sm">4.33 s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi Ringkas 2B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base mb-1.5">Superposisi Gerak Lurus (GLB + GLBB)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Gerak parabola merupakan perpaduan dua gerak yang saling tegak lurus:
+                        <strong>Sumbu X (GLB)</strong> memiliki kecepatan konstan $v_x = v_0 \cos\theta$, sehingga posisi horizontal $x(t) = (v_0 \cos\theta)t$.
+                        <strong>Sumbu Y (GLBB)</strong> dipengaruhi gravitasi $g$ ke bawah dengan $v_y(t) = v_0 \sin\theta - gt$ dan ketinggian $y(t) = (v_0 \sin\theta)t - \frac{1}{2}gt^2$.
+                    </p>
+                </div>
+                <div class="bg-indigo-50/70 border border-indigo-100 p-4 rounded-xl text-xs sm:text-sm space-y-1.5 text-slate-800">
+                    <div class="font-bold text-indigo-900">Rumus Titik Istimewa:</div>
+                    <div>• Titik Tertinggi ($v_y = 0$): $t_{\text{puncak}} = \frac{v_0 \sin\theta}{g}$ &nbsp;|&nbsp; $h_{\max} = \frac{v_0^2 \sin^2\theta}{2g}$</div>
+                    <div>• Jangkauan Terjauh ($y = 0$): $t_{\text{udara}} = \frac{2 v_0 \sin\theta}{g}$ &nbsp;|&nbsp; $x_{\max} = \frac{v_0^2 \sin(2\theta)}{g}$</div>
+                    <div class="text-xs text-indigo-700 pt-1">💡 Dua sudut berkomplemen ($\theta_1 + \theta_2 = 90^\circ$, seperti $30^\circ$ dan $60^\circ$) menghasilkan jangkauan terjauh $x_{\max}$ yang sama!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: SIMULASI 2C — GERAK MELINGKAR BERATURAN (omega, v, a_s)        -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-3" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Kanvas Gerak Melingkar -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <h2 class="font-bold text-slate-800 text-sm sm:text-base">Lintasan Melingkar Beraturan (GMB)</h2>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <span class="flex items-center gap-1 text-emerald-700"><span class="w-3 h-1 bg-emerald-500 rounded"></span> $v$ Tangensial</span>
+                            <span class="flex items-center gap-1 text-rose-700"><span class="w-3 h-1 bg-rose-500 rounded"></span> $a_s$ Sentripetal</span>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[430px] bg-slate-900" id="canvas-container-3">
+                        <canvas id="canvas-3"></canvas>
+                        <!-- Legenda Sudut & Busur -->
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-2 rounded-xl border border-slate-700 text-xs space-y-1">
+                            <div>Pusat Lingkaran: <strong>$O(0,0)$</strong></div>
+                            <div class="text-amber-400">Busur Lintasan ($s = \theta \cdot R$)</div>
+                            <div class="text-indigo-300">Sudut Tempuh ($\theta = \omega \cdot t$)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Output 2C -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Kontrol Gerak Melingkar</h3>
+
+                        <!-- Jari-jari R -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <label class="font-medium text-slate-700">Jari-jari Lintasan ($R$)</label>
+                                <span id="c2c-r-val" class="font-bold text-blue-600">2.5 m</span>
+                            </div>
+                            <input type="range" id="c2c-r" min="0.5" max="5.0" step="0.1" value="2.5" class="w-full">
+                        </div>
+
+                        <!-- Kecepatan Sudut omega (Tersinkronisasi dengan f dan T) -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <label class="font-medium text-slate-700">Kecepatan Sudut ($\omega$)</label>
+                                <span id="c2c-w-val" class="font-bold text-indigo-600">2.00 rad/s</span>
+                            </div>
+                            <input type="range" id="c2c-w" min="0.5" max="6.0" step="0.1" value="2.0" class="w-full slider-purple">
+                        </div>
+
+                        <!-- Frekuensi f (Tersinkronisasi dengan omega dan T) -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <label class="font-medium text-slate-700">Frekuensi ($f = \omega / 2\pi$)</label>
+                                <span id="c2c-f-val" class="font-bold text-emerald-600">0.32 Hz</span>
+                            </div>
+                            <input type="range" id="c2c-f" min="0.08" max="0.95" step="0.01" value="0.32" class="w-full slider-emerald">
+                        </div>
+
+                        <!-- Arah Putaran -->
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-xs sm:text-sm font-medium text-slate-700">Arah Putaran:</span>
+                            <div class="flex bg-slate-100 p-1 rounded-lg">
+                                <button onclick="setDir2C(1)" id="c2c-dir-ccw" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white text-blue-700 shadow-sm">↺ Berlawanan Jarum Jam</button>
+                                <button onclick="setDir2C(-1)" id="c2c-dir-cw" class="px-2.5 py-1 text-xs font-bold rounded-md text-slate-600">↻ Searah</button>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Play/Pause & Reset -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button id="c2c-play-btn" onclick="togglePlay2C()" class="py-2.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-sm text-sm transition-all">
+                                ⏸ Jeda
+                            </button>
+                            <button onclick="reset2C()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition-all">
+                                ↺ Reset Sudut
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Analitis & Real-time 2C -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-center">
+                        <div class="font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-1.5">Besaran Kinematika Rotasi & Linear</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Periode ($T = 1/f$)</div>
+                                <div id="c2c-out-t" class="font-bold text-cyan-300 text-sm">3.14 s</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Frekuensi ($f$)</div>
+                                <div id="c2c-out-f" class="font-bold text-indigo-300 text-sm">0.32 Hz</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Laju Linear ($v = \omega R$)</div>
+                                <div id="c2c-out-v" class="font-bold text-emerald-400 text-sm">5.00 m/s</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Percepatan Sentripetal ($a_s$)</div>
+                                <div id="c2c-out-as" class="font-bold text-rose-400 text-sm">10.00 m/s²</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Sudut Tempuh ($\theta$)</div>
+                                <div id="c2c-out-theta" class="font-bold text-amber-300 text-sm">0.00 rad (0°)</div>
+                            </div>
+                            <div class="bg-slate-800 p-2 rounded-lg">
+                                <div class="text-slate-400">Panjang Busur ($s = \theta R$)</div>
+                                <div id="c2c-out-s" class="font-bold text-white text-sm">0.00 m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi & Perbandingan Hubungan Roda-Roda 2C -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base mb-1.5">Konsep Gerak Melingkar Beraturan (GMB)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Pada GMB, benda bergerak pada lintasan lingkaran dengan <strong>laju linear ($v$) konstan</strong> dan <strong>kecepatan sudut ($\omega$) konstan</strong>. Namun, <em>vektor kecepatan $v$</em> terus berubah arah menyinggung lingkaran, sehingga timbul <strong>percepatan sentripetal ($a_s$)</strong> yang selalu mengarah ke pusat lingkaran: $a_s = \frac{v^2}{R} = \omega^2 R$.
+                    </p>
+                </div>
+
+                <!-- Tabel / Kartu Perbandingan Hubungan Roda-Roda -->
+                <div class="border-t border-slate-100 pt-4">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3">Aplikasi GMB: Perbandingan Hubungan Roda-Roda</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <!-- 1. Sepusat -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3.5">
+                            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64">
+                                <circle cx="32" cy="32" r="26" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                                <circle cx="32" cy="32" r="14" fill="none" stroke="#e11d48" stroke-width="3"/>
+                                <circle cx="32" cy="32" r="3" fill="#0f172a"/>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-slate-800 text-sm">1. Roda Sepusat (Se-poros)</div>
+                                <p class="text-slate-600 mt-0.5">Arah putar sama, kecepatan sudut sama:</p>
+                                <div class="font-bold text-blue-700 mt-1">$\omega_A = \omega_B \implies \frac{v_A}{R_A} = \frac{v_B}{R_B}$</div>
+                            </div>
+                        </div>
+                        <!-- 2. Bersinggungan -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3.5">
+                            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64">
+                                <circle cx="22" cy="32" r="16" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                                <circle cx="48" cy="32" r="10" fill="none" stroke="#e11d48" stroke-width="3"/>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-slate-800 text-sm">2. Roda Bersinggungan</div>
+                                <p class="text-slate-600 mt-0.5">Arah putar berlawanan, laju linear sama:</p>
+                                <div class="font-bold text-emerald-700 mt-1">$v_A = v_B \implies \omega_A R_A = \omega_B R_B$</div>
+                            </div>
+                        </div>
+                        <!-- 3. Dihubungkan Sabuk/Rantai -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center gap-3.5">
+                            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64">
+                                <circle cx="16" cy="32" r="12" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                                <circle cx="49" cy="32" r="8" fill="none" stroke="#e11d48" stroke-width="3"/>
+                                <line x1="16" y1="20" x2="49" y2="24" stroke="#64748b" stroke-width="2"/>
+                                <line x1="16" y1="44" x2="49" y2="40" stroke="#64748b" stroke-width="2"/>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-slate-800 text-sm">3. Dihubungkan Sabuk/Rantai</div>
+                                <p class="text-slate-600 mt-0.5">Arah putar searah, laju linear sama:</p>
+                                <div class="font-bold text-indigo-700 mt-1">$v_A = v_B \implies \omega_A R_A = \omega_B R_B$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 2: Kinematika (2A Gerak Lurus, 2B Gerak Parabola, 2C Gerak Melingkar)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // MANAJEMEN TAB & UTILITAS CANVAS RESPONSIF
+        // =========================================================================
+        let activeTab = 1;
+        const dims = {
+            1: { width: 640, height: 400 },
+            2: { width: 640, height: 400 },
+            3: { width: 600, height: 400 }
+        };
+
+        function switchTab(idx) {
+            activeTab = idx;
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                if (i + 1 === idx) {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap";
+                } else {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach((sec, i) => {
+                if (i + 1 === idx) sec.classList.remove('hidden');
+                else sec.classList.add('hidden');
+            });
+
+            resizeAllCanvases();
+        }
+
+        function resizeAllCanvases() {
+            [1, 2, 3].forEach(idx => {
+                const canvas = document.getElementById(`canvas-${idx}`);
+                const container = document.getElementById(`canvas-container-${idx}`);
+                if (!canvas || !container) return;
+                const rect = container.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                dims[idx] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        // Utilitas menggambar vektor panah tajam dengan label pill anti-tumpuk
+        function drawVector(ctx, x1, y1, x2, y2, color, width = 3, label = "", offset = { x: 0, y: -12 }) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 3) return;
+
+            const angle = Math.atan2(dy, dx);
+            const head = Math.min(11, len * 0.38);
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = "round";
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2 - head * 0.75 * Math.cos(angle), y2 - head * 0.75 * Math.sin(angle));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+
+            if (label) {
+                ctx.font = "bold 11px Inter, sans-serif";
+                const tw = ctx.measureText(label).width;
+                const lx = (x1 + x2) / 2 + offset.x - tw / 2;
+                const ly = (y1 + y2) / 2 + offset.y;
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+                ctx.beginPath();
+                ctx.roundRect(lx - 4, ly - 11, tw + 8, 15, 4);
+                ctx.fill();
+
+                ctx.fillStyle = color;
+                ctx.fillText(label, lx, ly);
+            }
+            ctx.restore();
+        }
+
+        // Utilitas menggambar mobil minimalis yang rapi
+        function drawCar(ctx, cx, groundY, color = "#3b82f6", brakeLight = false) {
+            ctx.save();
+            // Badan bawah
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.roundRect(cx - 28, groundY - 22, 56, 14, 4);
+            ctx.fill();
+            // Kabin atas
+            ctx.beginPath();
+            ctx.roundRect(cx - 16, groundY - 33, 32, 13, [6, 6, 0, 0]);
+            ctx.fill();
+            // Kaca
+            ctx.fillStyle = "#bae6fd";
+            ctx.beginPath();
+            ctx.roundRect(cx - 12, groundY - 30, 24, 8, 3);
+            ctx.fill();
+            // Lampu rem belakang
+            if (brakeLight) {
+                ctx.fillStyle = "#ef4444";
+                ctx.shadowColor = "#ef4444";
+                ctx.shadowBlur = 10;
+                ctx.fillRect(cx - 30, groundY - 20, 4, 7);
+                ctx.shadowBlur = 0;
+            }
+            // Roda
+            [-16, 16].forEach(wx => {
+                ctx.fillStyle = "#0f172a";
+                ctx.beginPath();
+                ctx.arc(cx + wx, groundY - 7, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#cbd5e1";
+                ctx.beginPath();
+                ctx.arc(cx + wx, groundY - 7, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // SIMULASI 2A: GERAK LURUS (HORIZONTAL, VERTIKAL, JARAK HENTI)
+        // =========================================================================
+        const s2A = {
+            subMode: 'horizontal', // 'horizontal' | 'vertical' | 'braking'
+            playing: false,
+            slowMo: false,
+            t: 0,
+            // Horizontal
+            hx0: 0, hv0: 5, ha: 2, hx: 0, hv: 5,
+            history: [], // {t, x, v}
+            // Vertikal
+            vy0: 0, vv0: 25, vg: 9.8, vy: 0, vv: 25, vTrail: [],
+            // Jarak Henti
+            bv0: 20, btr: 0.8, barem: 5.0, bx: 0, bv: 20, bPhase: 'ready' // 'ready' | 'reaction' | 'braking' | 'stopped'
+        };
+
+        function setSubMode2A(mode) {
+            s2A.subMode = mode;
+            ['horizontal', 'vertical', 'braking'].forEach(m => {
+                const btn = document.getElementById(`m2a-btn-${m}`);
+                const ctrl = document.getElementById(`ctrl-2a-${m}`);
+                if (m === mode) {
+                    btn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+
+            const titles = {
+                horizontal: "Lintasan Gerak Lurus Horizontal (GLB & GLBB) + Grafik Real-Time",
+                vertical: "Lintasan Gerak Vertikal & Jatuh Bebas",
+                braking: "Simulasi Jarak Henti & Waktu Reaksi Pengemudi"
+            };
+            document.getElementById('m2a-canvas-title').textContent = titles[mode];
+            document.getElementById('m2a-label-pos').textContent = mode === 'vertical' ? "Ketinggian (y)" : "Posisi (x)";
+            document.getElementById('m2a-label-extra').textContent = mode === 'braking' ? "Status Fase" : "Perpindahan (Δs)";
+
+            reset2A();
+        }
+
+        // Listener Kontrol Horizontal
+        ['h2a-x0', 'h2a-v0', 'h2a-a'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s2A.hx0 = parseFloat(document.getElementById('h2a-x0').value);
+                s2A.hv0 = parseFloat(document.getElementById('h2a-v0').value);
+                s2A.ha = parseFloat(document.getElementById('h2a-a').value);
+                document.getElementById('h2a-x0-val').textContent = `${s2A.hx0} m`;
+                document.getElementById('h2a-v0-val').textContent = `${s2A.hv0.toFixed(1)} m/s`;
+                document.getElementById('h2a-a-val').textContent = `${s2A.ha.toFixed(1)} m/s²`;
+                if (!s2A.playing && s2A.t === 0) reset2A();
+            });
+        });
+
+        // Listener Kontrol Vertikal
+        ['v2a-y0', 'v2a-v0'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s2A.vy0 = parseFloat(document.getElementById('v2a-y0').value);
+                s2A.vv0 = parseFloat(document.getElementById('v2a-v0').value);
+                updateVerticalAnalytics();
+                if (!s2A.playing && s2A.t === 0) reset2A();
+            });
+        });
+
+        function presetVertical(y0, v0) {
+            s2A.vy0 = y0;
+            s2A.vv0 = v0;
+            document.getElementById('v2a-y0').value = y0;
+            document.getElementById('v2a-v0').value = v0;
+            updateVerticalAnalytics();
+            reset2A();
+        }
+
+        function setGrav2A(g) {
+            s2A.vg = g;
+            document.getElementById('g2a-98').className = g === 9.8 ? "py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white" : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            document.getElementById('g2a-10').className = g === 10 ? "py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white" : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            updateVerticalAnalytics();
+            reset2A();
+        }
+
+        function updateVerticalAnalytics() {
+            document.getElementById('v2a-y0-val').textContent = `${s2A.vy0} m`;
+            document.getElementById('v2a-v0-val').textContent = `${s2A.vv0 >= 0 ? '+' : ''}${s2A.vv0} m/s`;
+
+            const tp = s2A.vv0 > 0 ? s2A.vv0 / s2A.vg : 0;
+            const ymax = s2A.vv0 > 0 ? s2A.vy0 + (s2A.vv0 ** 2) / (2 * s2A.vg) : s2A.vy0;
+            // Selesaikan y0 + v0*t - 0.5*g*t^2 = 0 -> 0.5*g*t^2 - v0*t - y0 = 0
+            const disc = s2A.vv0 ** 2 + 2 * s2A.vg * s2A.vy0;
+            const ttot = disc >= 0 ? (s2A.vv0 + Math.sqrt(disc)) / s2A.vg : 0;
+
+            document.getElementById('v2a-ymax').textContent = `${ymax.toFixed(2)} m`;
+            document.getElementById('v2a-tp').textContent = `${tp.toFixed(2)} s`;
+            document.getElementById('v2a-ttot').textContent = `${ttot.toFixed(2)} s`;
+        }
+
+        // Listener Kontrol Jarak Henti
+        ['b2a-v0', 'b2a-tr', 'b2a-arem'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s2A.bv0 = parseFloat(document.getElementById('b2a-v0').value);
+                s2A.btr = parseFloat(document.getElementById('b2a-tr').value);
+                s2A.barem = parseFloat(document.getElementById('b2a-arem').value);
+                updateBrakingAnalytics();
+                if (!s2A.playing && s2A.t === 0) reset2A();
+            });
+        });
+
+        function updateBrakingAnalytics() {
+            const kmh = Math.round(s2A.bv0 * 3.6);
+            document.getElementById('b2a-v0-val').textContent = `${s2A.bv0} m/s (${kmh} km/j)`;
+            document.getElementById('b2a-tr-val').textContent = `${s2A.btr.toFixed(1)} s`;
+            document.getElementById('b2a-arem-val').textContent = `${s2A.barem.toFixed(1)} m/s²`;
+
+            const dReaksi = s2A.bv0 * s2A.btr;
+            const dRem = (s2A.bv0 ** 2) / (2 * s2A.barem);
+            const dTot = dReaksi + dRem;
+
+            document.getElementById('b2a-dreaksi').textContent = `${dReaksi.toFixed(1)} m`;
+            document.getElementById('b2a-drem').textContent = `${dRem.toFixed(1)} m`;
+            document.getElementById('b2a-dtot').textContent = `${dTot.toFixed(1)} m`;
+        }
+
+        function togglePlay2A() {
+            s2A.playing = !s2A.playing;
+            const btn = document.getElementById('m2a-play-btn');
+            btn.textContent = s2A.playing ? "⏸ Jeda" : "▶ Lanjut";
+            btn.className = s2A.playing
+                ? "py-2.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm"
+                : "py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm";
+        }
+
+        function toggleSlow2A() {
+            s2A.slowMo = !s2A.slowMo;
+            const st = document.getElementById('m2a-slow-status');
+            st.textContent = s2A.slowMo ? "ON (0.5x)" : "OFF";
+            st.className = s2A.slowMo ? "text-amber-600 font-extrabold" : "text-slate-500";
+        }
+
+        function reset2A() {
+            s2A.playing = false;
+            s2A.t = 0;
+            const btn = document.getElementById('m2a-play-btn');
+            btn.textContent = "▶ Mulai";
+            btn.className = "py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm";
+
+            // Reset Horizontal
+            s2A.hx = s2A.hx0;
+            s2A.hv = s2A.hv0;
+            s2A.history = [{ t: 0, x: s2A.hx0, v: s2A.hv0 }];
+
+            // Reset Vertikal
+            s2A.vy = s2A.vy0;
+            s2A.vv = s2A.vv0;
+            s2A.vTrail = [{ y: s2A.vy0, t: 0 }];
+
+            // Reset Jarak Henti
+            s2A.bx = 0;
+            s2A.bv = s2A.bv0;
+            s2A.bPhase = 'ready';
+
+            update2AReadouts();
+        }
+
+        function update2AReadouts() {
+            document.getElementById('m2a-read-t').textContent = `${s2A.t.toFixed(2)} s`;
+            const badge = document.getElementById('m2a-badge');
+
+            if (s2A.subMode === 'horizontal') {
+                document.getElementById('m2a-read-pos').textContent = `${s2A.hx.toFixed(2)} m`;
+                document.getElementById('m2a-read-v').textContent = `${s2A.hv.toFixed(2)} m/s`;
+                document.getElementById('m2a-read-extra').textContent = `${(s2A.hx - s2A.hx0).toFixed(2)} m`;
+                badge.textContent = s2A.ha === 0 ? "GLB (v Konstan)" : "GLBB (a Konstan)";
+            } else if (s2A.subMode === 'vertical') {
+                document.getElementById('m2a-read-pos').textContent = `${s2A.vy.toFixed(2)} m`;
+                document.getElementById('m2a-read-v').textContent = `${s2A.vv.toFixed(2)} m/s`;
+                document.getElementById('m2a-read-extra').textContent = `${(s2A.vy - s2A.vy0).toFixed(2)} m`;
+                badge.textContent = s2A.vv > 0.2 ? "Bergerak Naik" : (s2A.vv < -0.2 ? "Bergerak Turun" : "Titik Puncak / Diam");
+            } else {
+                document.getElementById('m2a-read-pos').textContent = `${s2A.bx.toFixed(2)} m`;
+                document.getElementById('m2a-read-v').textContent = `${s2A.bv.toFixed(2)} m/s`;
+                const phaseNames = { ready: "Siap Melaju", reaction: "Fase Reaksi (GLB)", braking: "Fase Pengereman (GLBB)", stopped: "Berhenti Total" };
+                document.getElementById('m2a-read-extra').textContent = phaseNames[s2A.bPhase];
+                badge.textContent = phaseNames[s2A.bPhase];
+            }
+        }
+
+        function update2A(rawDt) {
+            if (!s2A.playing) return;
+            const dt = rawDt * (s2A.slowMo ? 0.5 : 1.0);
+            s2A.t += dt;
+
+            if (s2A.subMode === 'horizontal') {
+                s2A.hv = s2A.hv0 + s2A.ha * s2A.t;
+                s2A.hx = s2A.hx0 + s2A.hv0 * s2A.t + 0.5 * s2A.ha * (s2A.t ** 2);
+
+                if (s2A.history.length === 0 || s2A.t - s2A.history[s2A.history.length - 1].t >= 0.08) {
+                    s2A.history.push({ t: s2A.t, x: s2A.hx, v: s2A.hv });
+                }
+
+                // Hentikan otomatis jika keluar rentang 120m atau -30m
+                if (s2A.hx > 120 || s2A.hx < -30 || s2A.t > 20) {
+                    s2A.playing = false;
+                    document.getElementById('m2a-play-btn').textContent = "▶ Selesai";
+                }
+            } else if (s2A.subMode === 'vertical') {
+                s2A.vv = s2A.vv0 - s2A.vg * s2A.t;
+                s2A.vy = s2A.vy0 + s2A.vv0 * s2A.t - 0.5 * s2A.vg * (s2A.t ** 2);
+
+                if (s2A.vTrail.length === 0 || s2A.t - s2A.vTrail[s2A.vTrail.length - 1].t >= 0.12) {
+                    s2A.vTrail.push({ y: Math.max(0, s2A.vy), t: s2A.t });
+                }
+
+                if (s2A.vy <= 0 && s2A.t > 0.05) {
+                    s2A.vy = 0;
+                    s2A.vv = 0;
+                    s2A.playing = false;
+                    document.getElementById('m2a-play-btn').textContent = "▶ Mendarat";
+                }
+            } else if (s2A.subMode === 'braking') {
+                const dReaksi = s2A.bv0 * s2A.btr;
+                if (s2A.t <= s2A.btr) {
+                    // Fase 1: Waktu reaksi (GLB)
+                    s2A.bPhase = 'reaction';
+                    s2A.bv = s2A.bv0;
+                    s2A.bx = s2A.bv0 * s2A.t;
+                } else {
+                    // Fase 2: Pengereman (GLBB diperlambat)
+                    s2A.bPhase = 'braking';
+                    const tBrake = s2A.t - s2A.btr;
+                    s2A.bv = Math.max(0, s2A.bv0 - s2A.barem * tBrake);
+                    s2A.bx = dReaksi + s2A.bv0 * tBrake - 0.5 * s2A.barem * (tBrake ** 2);
+
+                    if (s2A.bv <= 0.01) {
+                        s2A.bv = 0;
+                        s2A.bx = dReaksi + (s2A.bv0 ** 2) / (2 * s2A.barem);
+                        s2A.bPhase = 'stopped';
+                        s2A.playing = false;
+                        document.getElementById('m2a-play-btn').textContent = "▶ Berhenti";
+                    }
+                }
+            }
+
+            update2AReadouts();
+        }
+
+        function draw2A() {
+            const ctx = document.getElementById('canvas-1').getContext('2d');
+            const { width: w, height: h } = dims[1];
+            ctx.clearRect(0, 0, w, h);
+
+            if (s2A.subMode === 'horizontal') {
+                // Bagian Atas: Jalan Raya (0 - 52% tinggi)
+                const roadY = h * 0.44;
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(0, 0, w, roadY);
+
+                // Aspal
+                ctx.fillStyle = "#334155";
+                ctx.fillRect(0, roadY, w, 34);
+                ctx.strokeStyle = "#94a3b8";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, roadY);
+                ctx.lineTo(w, roadY);
+                ctx.stroke();
+
+                // Skala Meter (0m - 100m)
+                const marginL = 45;
+                const usableW = w - marginL - 30;
+                const pxPerM = usableW / 100;
+
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "10px Inter, sans-serif";
+                for (let m = 0; m <= 100; m += 10) {
+                    const mx = marginL + m * pxPerM;
+                    ctx.fillRect(mx, roadY, 1.5, 8);
+                    ctx.fillText(`${m}m`, mx - 10, roadY + 22);
+                }
+
+                // Posisi mobil
+                const carX = marginL + Math.max(-5, Math.min(105, s2A.hx)) * pxPerM;
+                drawCar(ctx, carX, roadY, "#3b82f6", s2A.ha < 0 && s2A.hv > 0);
+
+                // Vektor v & a pada mobil
+                if (Math.abs(s2A.hv) > 0.2) {
+                    drawVector(ctx, carX, roadY - 42, carX + s2A.hv * 3, roadY - 42, "#38bdf8", 3, `v=${s2A.hv.toFixed(1)}m/s`, { x: 0, y: -10 });
+                }
+                if (Math.abs(s2A.ha) > 0.1) {
+                    drawVector(ctx, carX, roadY - 62, carX + s2A.ha * 6, roadY - 62, "#34d399", 2.5, `a=${s2A.ha.toFixed(1)}m/s²`, { x: 0, y: -10 });
+                }
+
+                // Bagian Bawah: Dua Grafik Mini x(t) dan v(t)
+                const graphTop = roadY + 42;
+                const graphH = h - graphTop - 12;
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(0, roadY + 34, w, h - (roadY + 34));
+
+                const pad = 16;
+                const gw = (w - pad * 3) / 2;
+                drawMiniGraph(ctx, pad, graphTop, gw, graphH, s2A.history, 'x', 100, "#34d399", "Grafik Posisi x(t) [m]");
+                drawMiniGraph(ctx, pad * 2 + gw, graphTop, gw, graphH, s2A.history, 'v', 40, "#fbbf24", "Grafik Kecepatan v(t) [m/s]");
+
+            } else if (s2A.subMode === 'vertical') {
+                // Latar langit malam / studio fisika
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(0, 0, w, h);
+
+                const groundY = h - 38;
+                const topMargin = 35;
+                const maxMeters = 80;
+                const pxPerM = (groundY - topMargin) / maxMeters;
+
+                // Tanah
+                ctx.fillStyle = "#334155";
+                ctx.fillRect(0, groundY, w, h - groundY);
+
+                // Gedung & Penggaris Ketinggian di Kiri
+                const buildX = w * 0.28;
+                ctx.fillStyle = "#1e293b";
+                ctx.strokeStyle = "#475569";
+                ctx.lineWidth = 1.5;
+                ctx.fillRect(buildX - 70, topMargin, 70, groundY - topMargin);
+                ctx.strokeRect(buildX - 70, topMargin, 70, groundY - topMargin);
+
+                // Garis Skala Ketinggian setiap 10m
+                ctx.font = "11px Inter, sans-serif";
+                for (let m = 0; m <= maxMeters; m += 10) {
+                    const yPos = groundY - m * pxPerM;
+                    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+                    ctx.beginPath();
+                    ctx.moveTo(buildX - 10, yPos);
+                    ctx.lineTo(w - 40, yPos);
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#94a3b8";
+                    ctx.fillText(`${m} m`, buildX - 52, yPos + 4);
+                }
+
+                // Garis penanda h_max analitis
+                const ymax = s2A.vv0 > 0 ? s2A.vy0 + (s2A.vv0 ** 2) / (2 * s2A.vg) : s2A.vy0;
+                if (ymax <= maxMeters && ymax > 0) {
+                    const ymaxPx = groundY - ymax * pxPerM;
+                    ctx.save();
+                    ctx.setLineDash([5, 5]);
+                    ctx.strokeStyle = "#f43f5e";
+                    ctx.beginPath();
+                    ctx.moveTo(buildX, ymaxPx);
+                    ctx.lineTo(w * 0.72, ymaxPx);
+                    ctx.stroke();
+                    ctx.fillStyle = "#fda4af";
+                    ctx.font = "bold 11px Inter, sans-serif";
+                    ctx.fillText(`y_maks = ${ymax.toFixed(1)} m`, w * 0.56, ymaxPx - 6);
+                    ctx.restore();
+                }
+
+                // Jejak Stroboskopik Bola
+                const ballX = w * 0.48;
+                s2A.vTrail.forEach(pt => {
+                    const py = groundY - pt.y * pxPerM;
+                    ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+                    ctx.beginPath();
+                    ctx.arc(ballX, py, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Bola Utama
+                const ballY = groundY - Math.min(maxMeters, s2A.vy) * pxPerM - 10;
+                ctx.fillStyle = "#f59e0b";
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Vektor Kecepatan Vertikal vy & Gravitasi g
+                if (Math.abs(s2A.vv) > 0.3) {
+                    drawVector(ctx, ballX + 20, ballY, ballX + 20, ballY - s2A.vv * 2.2, "#38bdf8", 3, `v=${s2A.vv.toFixed(1)}m/s`, { x: 42, y: 4 });
+                }
+                drawVector(ctx, ballX - 22, ballY, ballX - 22, ballY + 28, "#f43f5e", 2.5, `g=${s2A.vg}`, { x: -28, y: 4 });
+
+            } else if (s2A.subMode === 'braking') {
+                // Simulasi Jarak Henti & Waktu Reaksi
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(0, 0, w, h);
+
+                const roadY = h * 0.62;
+                const dReaksi = s2A.bv0 * s2A.btr;
+                const dRem = (s2A.bv0 ** 2) / (2 * s2A.barem);
+                const dTot = dReaksi + dRem;
+                const maxScaleM = Math.max(100, Math.ceil(dTot / 20) * 20 + 20);
+
+                const marginL = 45;
+                const usableW = w - marginL - 45;
+                const pxPerM = usableW / maxScaleM;
+
+                // Zona 1: Jarak Reaksi (Kuning/Amber)
+                const xStart = marginL;
+                const xReaksiEnd = xStart + dReaksi * pxPerM;
+                const xRemEnd = xReaksiEnd + dRem * pxPerM;
+
+                ctx.fillStyle = "rgba(245, 158, 11, 0.25)";
+                ctx.fillRect(xStart, roadY - 70, dReaksi * pxPerM, 70);
+                ctx.strokeStyle = "#f59e0b";
+                ctx.strokeRect(xStart, roadY - 70, dReaksi * pxPerM, 70);
+
+                // Zona 2: Jarak Pengereman (Merah/Rose)
+                ctx.fillStyle = "rgba(244, 63, 94, 0.25)";
+                ctx.fillRect(xReaksiEnd, roadY - 70, dRem * pxPerM, 70);
+                ctx.strokeStyle = "#f43f5e";
+                ctx.strokeRect(xReaksiEnd, roadY - 70, dRem * pxPerM, 70);
+
+                // Label Zona di atas lintasan
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillText(`Reaksi: ${dReaksi.toFixed(1)}m`, xStart + 4, roadY - 78);
+                ctx.fillStyle = "#fda4af";
+                ctx.fillText(`Rem: ${dRem.toFixed(1)}m`, xReaksiEnd + 4, roadY - 78);
+
+                // Garis Total Jarak Henti di bawah jalan
+                ctx.strokeStyle = "#34d399";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(xStart, roadY + 42);
+                ctx.lineTo(xRemEnd, roadY + 42);
+                ctx.stroke();
+                ctx.fillStyle = "#34d399";
+                ctx.fillText(`Total Jarak Henti = ${dTot.toFixed(1)} m`, (xStart + xRemEnd) / 2 - 60, roadY + 58);
+
+                // Aspal & Skala Meter
+                ctx.fillStyle = "#334155";
+                ctx.fillRect(0, roadY, w, 28);
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "10px Inter, sans-serif";
+                for (let m = 0; m <= maxScaleM; m += 20) {
+                    const mx = marginL + m * pxPerM;
+                    ctx.fillRect(mx, roadY, 1.5, 7);
+                    ctx.fillText(`${m}m`, mx - 10, roadY + 20);
+                }
+
+                // Rintangan / Lampu Merah di depan jarak henti
+                const obsX = xRemEnd + 18;
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(obsX - 3, roadY - 55, 6, 55);
+                ctx.fillStyle = "#ef4444";
+                ctx.beginPath();
+                ctx.arc(obsX, roadY - 55, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#fca5a5";
+                ctx.font = "bold 10px Inter, sans-serif";
+                ctx.fillText("STOP", obsX - 13, roadY - 68);
+
+                // Gambar Mobil
+                const carX = marginL + s2A.bx * pxPerM;
+                drawCar(ctx, carX, roadY, "#38bdf8", s2A.bPhase === 'braking' || s2A.bPhase === 'stopped');
+
+                if (s2A.bv > 0.2) {
+                    drawVector(ctx, carX, roadY - 40, carX + s2A.bv * 2, roadY - 40, "#38bdf8", 3, `v=${s2A.bv.toFixed(1)}m/s`, { x: 0, y: -10 });
+                }
+            }
+        }
+
+        function drawMiniGraph(ctx, gx, gy, gw, gh, data, key, maxVal, color, title) {
+            ctx.save();
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(gx, gy, gw, gh, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(title, gx + 10, gy + 16);
+
+            const padL = 28, padR = 12, padT = 24, padB = 18;
+            const plotW = gw - padL - padR;
+            const plotH = gh - padT - padB;
+            const zeroY = key === 'v' ? gy + padT + plotH * 0.65 : gy + padT + plotH * 0.85;
+
+            // Sumbu t=0 dan nilai=0
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+            ctx.beginPath();
+            ctx.moveTo(gx + padL, gy + padT);
+            ctx.lineTo(gx + padL, gy + padT + plotH);
+            ctx.moveTo(gx + padL, zeroY);
+            ctx.lineTo(gx + padL + plotW, zeroY);
+            ctx.stroke();
+
+            if (data.length > 1) {
+                const maxT = Math.max(5, data[data.length - 1].t);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                data.forEach((pt, idx) => {
+                    const px = gx + padL + (pt.t / maxT) * plotW;
+                    const py = zeroY - (pt[key] / maxVal) * (plotH * 0.7);
+                    const clampedY = Math.max(gy + padT, Math.min(gy + padT + plotH, py));
+                    if (idx === 0) ctx.moveTo(px, clampedY);
+                    else ctx.lineTo(px, clampedY);
+                });
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // SIMULASI 2B: GERAK PARABOLA
+        // =========================================================================
+        const s2B = {
+            v0: 30,
+            theta: 45,
+            g: 9.8,
+            t: 0,
+            playing: false,
+            showVec: true,
+            showComp: false,
+            trail: [],
+            compTrail: []
+        };
+
+        document.getElementById('p2b-v0').addEventListener('input', (e) => {
+            s2B.v0 = parseFloat(e.target.value);
+            document.getElementById('p2b-v0-val').textContent = `${s2B.v0} m/s`;
+            update2BAnalytics();
+            if (!s2B.playing && s2B.t === 0) reset2B();
+        });
+
+        document.getElementById('p2b-theta').addEventListener('input', (e) => {
+            s2B.theta = parseFloat(e.target.value);
+            document.getElementById('p2b-theta-val').textContent = `${s2B.theta}°`;
+            update2BAnalytics();
+            if (!s2B.playing && s2B.t === 0) reset2B();
+        });
+
+        document.getElementById('p2b-chk-vec').addEventListener('change', (e) => { s2B.showVec = e.target.checked; });
+        document.getElementById('p2b-chk-comp').addEventListener('change', (e) => { s2B.showComp = e.target.checked; });
+
+        function setAngle2B(deg) {
+            s2B.theta = deg;
+            document.getElementById('p2b-theta').value = deg;
+            document.getElementById('p2b-theta-val').textContent = `${deg}°`;
+            update2BAnalytics();
+            reset2B();
+        }
+
+        function setGrav2B(g) {
+            s2B.g = g;
+            document.getElementById('g2b-98').className = g === 9.8 ? "px-3 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white" : "px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            document.getElementById('g2b-10').className = g === 10 ? "px-3 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white" : "px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            update2BAnalytics();
+            reset2B();
+        }
+
+        function update2BAnalytics() {
+            const rad = (s2B.theta * Math.PI) / 180;
+            const v0x = s2B.v0 * Math.cos(rad);
+            const v0y = s2B.v0 * Math.sin(rad);
+            const tp = v0y / s2B.g;
+            const ttot = 2 * tp;
+            const hmax = (v0y ** 2) / (2 * s2B.g);
+            const xmax = (s2B.v0 ** 2 * Math.sin(2 * rad)) / s2B.g;
+
+            document.getElementById('p2b-an-v0x').textContent = `${v0x.toFixed(2)} m/s`;
+            document.getElementById('p2b-an-v0y').textContent = `${v0y.toFixed(2)} m/s`;
+            document.getElementById('p2b-an-hmax').textContent = `${hmax.toFixed(2)} m`;
+            document.getElementById('p2b-an-xmax').textContent = `${xmax.toFixed(2)} m`;
+            document.getElementById('p2b-an-tp').textContent = `${tp.toFixed(2)} s`;
+            document.getElementById('p2b-an-ttot').textContent = `${ttot.toFixed(2)} s`;
+        }
+
+        function togglePlay2B() {
+            const rad = (s2B.theta * Math.PI) / 180;
+            const ttot = (2 * s2B.v0 * Math.sin(rad)) / s2B.g;
+            if (s2B.t >= ttot && ttot > 0) reset2B();
+
+            s2B.playing = !s2B.playing;
+            const btn = document.getElementById('p2b-play-btn');
+            btn.textContent = s2B.playing ? "⏸ Jeda" : "▶ Tembak!";
+        }
+
+        function reset2B() {
+            s2B.playing = false;
+            s2B.t = 0;
+            s2B.trail = [{ x: 0, y: 0 }];
+            s2B.compTrail = [{ x: 0, y: 0 }];
+            document.getElementById('p2b-play-btn').textContent = "▶ Tembak!";
+            update2BReadouts();
+        }
+
+        function update2BReadouts() {
+            const rad = (s2B.theta * Math.PI) / 180;
+            const vx = s2B.v0 * Math.cos(rad);
+            const vy = s2B.v0 * Math.sin(rad) - s2B.g * s2B.t;
+            const x = vx * s2B.t;
+            const y = Math.max(0, s2B.v0 * Math.sin(rad) * s2B.t - 0.5 * s2B.g * (s2B.t ** 2));
+            const vMag = Math.hypot(vx, vy);
+
+            document.getElementById('p2b-read-t').textContent = `${s2B.t.toFixed(2)} s`;
+            document.getElementById('p2b-read-xy').textContent = `(${x.toFixed(1)}, ${y.toFixed(1)}) m`;
+            document.getElementById('p2b-read-vx').textContent = `${vx.toFixed(1)} m/s`;
+            document.getElementById('p2b-read-vy').textContent = `${vy.toFixed(1)} m/s`;
+            document.getElementById('p2b-read-v').textContent = `${vMag.toFixed(1)} m/s`;
+        }
+
+        function update2B(dt) {
+            if (!s2B.playing) return;
+            const rad = (s2B.theta * Math.PI) / 180;
+            const ttot = (2 * s2B.v0 * Math.sin(rad)) / s2B.g;
+
+            s2B.t += dt;
+            if (s2B.t >= ttot) {
+                s2B.t = ttot;
+                s2B.playing = false;
+                document.getElementById('p2b-play-btn').textContent = "▶ Ulangi";
+            }
+
+            const x = s2B.v0 * Math.cos(rad) * s2B.t;
+            const y = Math.max(0, s2B.v0 * Math.sin(rad) * s2B.t - 0.5 * s2B.g * (s2B.t ** 2));
+
+            if (s2B.trail.length === 0 || Math.hypot(x - s2B.trail[s2B.trail.length - 1].x, y - s2B.trail[s2B.trail.length - 1].y) >= 1.8) {
+                s2B.trail.push({ x, y });
+            }
+
+            update2BReadouts();
+        }
+
+        function draw2B() {
+            const ctx = document.getElementById('canvas-2').getContext('2d');
+            const { width: w, height: h } = dims[2];
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const ox = 48;
+            const oy = h - 42;
+
+            // Skala dinamis agar lintasan 50m/s @45° (xmax ~ 255m, hmax ~ 64m) tetap proporsional & terlihat jelas
+            const rad = (s2B.theta * Math.PI) / 180;
+            const curXmax = (s2B.v0 ** 2 * Math.sin(2 * rad)) / s2B.g;
+            const curHmax = ((s2B.v0 * Math.sin(rad)) ** 2) / (2 * s2B.g);
+
+            const maxMeterX = Math.max(60, Math.ceil(curXmax / 20) * 20 + 20);
+            const maxMeterY = Math.max(30, Math.ceil(curHmax / 10) * 10 + 15);
+
+            const scaleX = (w - ox - 35) / maxMeterX;
+            const scaleY = (oy - 35) / maxMeterY;
+
+            // Grid X dan Y
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.15)";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "10px Inter, sans-serif";
+
+            const stepX = maxMeterX > 150 ? 40 : 20;
+            for (let m = 0; m <= maxMeterX; m += stepX) {
+                const px = ox + m * scaleX;
+                ctx.beginPath(); ctx.moveTo(px, 20); ctx.lineTo(px, oy); ctx.stroke();
+                ctx.fillText(`${m}m`, px - 10, oy + 16);
+            }
+
+            const stepY = maxMeterY > 60 ? 20 : 10;
+            for (let m = 0; m <= maxMeterY; m += stepY) {
+                const py = oy - m * scaleY;
+                ctx.beginPath(); ctx.moveTo(ox, py); ctx.lineTo(w - 20, py); ctx.stroke();
+                if (m > 0) ctx.fillText(`${m}m`, 10, py + 4);
+            }
+
+            // Sumbu Utama
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ox, 15); ctx.lineTo(ox, oy); ctx.lineTo(w - 15, oy);
+            ctx.stroke();
+
+            // Kurva Prediksi Putus-putus (Sudut Utama)
+            drawParabolaCurve(ctx, ox, oy, scaleX, scaleY, s2B.v0, s2B.theta, s2B.g, "rgba(56, 189, 248, 0.35)");
+
+            // Kurva Sudut Berkomplemen (90 - theta) jika dicentang
+            if (s2B.showComp && s2B.theta > 0 && s2B.theta < 90) {
+                const compTheta = 90 - s2B.theta;
+                drawParabolaCurve(ctx, ox, oy, scaleX, scaleY, s2B.v0, compTheta, s2B.g, "rgba(192, 132, 252, 0.55)");
+                ctx.fillStyle = "#d8b4fe";
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`Sudut Komplemen: ${compTheta}°`, w - 165, 28);
+            }
+
+            // Penanda Otomatis Titik Tertinggi (h_max) & Titik Terjauh (x_max)
+            if (curHmax > 0.5) {
+                const peakPxX = ox + (curXmax / 2) * scaleX;
+                const peakPxY = oy - curHmax * scaleY;
+                ctx.fillStyle = "#f43f5e";
+                ctx.beginPath(); ctx.arc(peakPxX, peakPxY, 4.5, 0, Math.PI * 2); ctx.fill();
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`h_maks = ${curHmax.toFixed(1)}m`, peakPxX - 35, peakPxY - 10);
+            }
+            if (curXmax > 0.5) {
+                const endPxX = ox + curXmax * scaleX;
+                ctx.fillStyle = "#34d399";
+                ctx.beginPath(); ctx.arc(endPxX, oy, 4.5, 0, Math.PI * 2); ctx.fill();
+                ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`x_maks = ${curXmax.toFixed(1)}m`, endPxX - 35, oy + 30);
+            }
+
+            // Jejak Stroboskopik Bola
+            s2B.trail.forEach(pt => {
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.arc(ox + pt.x * scaleX, oy - pt.y * scaleY, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Laras Meriam di titik asal (ox, oy)
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(-rad);
+            ctx.fillStyle = "#94a3b8";
+            ctx.beginPath();
+            ctx.roundRect(0, -6, 26, 12, 4);
+            ctx.fill();
+            ctx.restore();
+
+            // Posisi Proyektil Saat Ini
+            const vx = s2B.v0 * Math.cos(rad);
+            const vy = s2B.v0 * Math.sin(rad) - s2B.g * s2B.t;
+            const curX = vx * s2B.t;
+            const curY = Math.max(0, s2B.v0 * Math.sin(rad) * s2B.t - 0.5 * s2B.g * (s2B.t ** 2));
+
+            const ballPxX = ox + curX * scaleX;
+            const ballPxY = oy - curY * scaleY;
+
+            // Vektor Komponen vx, vy, v jika diaktifkan
+            if (s2B.showVec) {
+                const vScale = 1.6;
+                drawVector(ctx, ballPxX, ballPxY, ballPxX + vx * vScale, ballPxY, "#34d399", 2.8, `vx=${vx.toFixed(1)}`, { x: 0, y: 15 });
+                if (Math.abs(vy) > 0.3) {
+                    drawVector(ctx, ballPxX, ballPxY, ballPxX, ballPxY - vy * vScale, "#fbbf24", 2.8, `vy=${vy.toFixed(1)}`, { x: -34, y: 4 });
+                }
+                drawVector(ctx, ballPxX, ballPxY, ballPxX + vx * vScale, ballPxY - vy * vScale, "#22d3ee", 3.2, "v", { x: 12, y: -10 });
+            }
+
+            // Bola Proyektil
+            ctx.fillStyle = "#f97316";
+            ctx.beginPath();
+            ctx.arc(ballPxX, ballPxY, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        function drawParabolaCurve(ctx, ox, oy, scaleX, scaleY, v0, deg, g, color) {
+            const rad = (deg * Math.PI) / 180;
+            const ttot = (2 * v0 * Math.sin(rad)) / g;
+            if (ttot <= 0) return;
+
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i <= 50; i++) {
+                const ti = (i / 50) * ttot;
+                const xi = v0 * Math.cos(rad) * ti;
+                const yi = v0 * Math.sin(rad) * ti - 0.5 * g * (ti ** 2);
+                const px = ox + xi * scaleX;
+                const py = oy - yi * scaleY;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // SIMULASI 2C: GERAK MELINGKAR BERATURAN (GMB)
+        // =========================================================================
+        const s2C = {
+            R: 2.5,
+            omega: 2.0,
+            dir: 1, // 1 = CCW, -1 = CW
+            theta: 0, // radian akumulasi
+            playing: true
+        };
+
+        const c2cRSlider = document.getElementById('c2c-r');
+        const c2cWSlider = document.getElementById('c2c-w');
+        const c2cFSlider = document.getElementById('c2c-f');
+
+        c2cRSlider.addEventListener('input', (e) => {
+            s2C.R = parseFloat(e.target.value);
+            update2COutputs();
+        });
+
+        c2cWSlider.addEventListener('input', (e) => {
+            s2C.omega = parseFloat(e.target.value);
+            const f = s2C.omega / (2 * Math.PI);
+            c2cFSlider.value = f.toFixed(2);
+            update2COutputs();
+        });
+
+        c2cFSlider.addEventListener('input', (e) => {
+            const f = parseFloat(e.target.value);
+            s2C.omega = 2 * Math.PI * f;
+            c2cWSlider.value = Math.min(6, Math.max(0.5, s2C.omega)).toFixed(1);
+            update2COutputs();
+        });
+
+        function setDir2C(d) {
+            s2C.dir = d;
+            document.getElementById('c2c-dir-ccw').className = d === 1 ? "px-2.5 py-1 text-xs font-bold rounded-md bg-white text-blue-700 shadow-sm" : "px-2.5 py-1 text-xs font-bold rounded-md text-slate-600";
+            document.getElementById('c2c-dir-cw').className = d === -1 ? "px-2.5 py-1 text-xs font-bold rounded-md bg-white text-blue-700 shadow-sm" : "px-2.5 py-1 text-xs font-bold rounded-md text-slate-600";
+        }
+
+        function togglePlay2C() {
+            s2C.playing = !s2C.playing;
+            const btn = document.getElementById('c2c-play-btn');
+            btn.textContent = s2C.playing ? "⏸ Jeda" : "▶ Lanjut";
+            btn.className = s2C.playing
+                ? "py-2.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-sm text-sm transition-all"
+                : "py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm text-sm transition-all";
+        }
+
+        function reset2C() {
+            s2C.theta = 0;
+            update2COutputs();
+        }
+
+        function update2COutputs() {
+            const f = s2C.omega / (2 * Math.PI);
+            const T = 1 / f;
+            const v = s2C.omega * s2C.R;
+            const as = (s2C.omega ** 2) * s2C.R;
+            const absTheta = Math.abs(s2C.theta);
+            const deg = ((absTheta * 180) / Math.PI) % 360;
+            const sArc = absTheta * s2C.R;
+
+            document.getElementById('c2c-r-val').textContent = `${s2C.R.toFixed(1)} m`;
+            document.getElementById('c2c-w-val').textContent = `${s2C.omega.toFixed(2)} rad/s`;
+            document.getElementById('c2c-f-val').textContent = `${f.toFixed(2)} Hz`;
+
+            document.getElementById('c2c-out-t').textContent = `${T.toFixed(2)} s`;
+            document.getElementById('c2c-out-f').textContent = `${f.toFixed(2)} Hz`;
+            document.getElementById('c2c-out-v').textContent = `${v.toFixed(2)} m/s`;
+            document.getElementById('c2c-out-as').textContent = `${as.toFixed(2)} m/s²`;
+            document.getElementById('c2c-out-theta').textContent = `${absTheta.toFixed(2)} rad (${Math.round(deg)}°)`;
+            document.getElementById('c2c-out-s').textContent = `${sArc.toFixed(2)} m`;
+        }
+
+        function update2C(dt) {
+            if (!s2C.playing) return;
+            s2C.theta += s2C.dir * s2C.omega * dt;
+            update2COutputs();
+        }
+
+        function draw2C() {
+            const ctx = document.getElementById('canvas-3').getContext('2d');
+            const { width: w, height: h } = dims[3];
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h / 2 + 10;
+            const maxRadiusPx = Math.min(w, h) * 0.34;
+            const rPx = (s2C.R / 5.0) * maxRadiusPx;
+
+            // Sumbu koordinat bantu lewat pusat O
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx - maxRadiusPx - 30, cy); ctx.lineTo(cx + maxRadiusPx + 30, cy);
+            ctx.moveTo(cx, cy - maxRadiusPx - 30); ctx.lineTo(cx, cy + maxRadiusPx + 30);
+            ctx.stroke();
+
+            // Lintasan Lingkaran Utama
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Busur Sudut Tempuh & Busur Lintasan s (maks 1 putaran penuh agar visual bersih)
+            const modTheta = s2C.theta % (2 * Math.PI);
+            if (Math.abs(modTheta) > 0.02) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, rPx, 0, -modTheta, s2C.dir === 1);
+                ctx.closePath();
+                ctx.fillStyle = "rgba(99, 102, 241, 0.18)";
+                ctx.fill();
+
+                // Busur lintasan s berwarna amber tebal di tepi lingkaran
+                ctx.beginPath();
+                ctx.arc(cx, cy, rPx, 0, -modTheta, s2C.dir === 1);
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 4.5;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Posisi Benda pada Lingkaran (Canvas Y terbalik dari Kartesius)
+            const bx = cx + rPx * Math.cos(s2C.theta);
+            const by = cy - rPx * Math.sin(s2C.theta);
+
+            // Garis Jari-jari R dari O ke Benda
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(bx, by);
+            ctx.stroke();
+
+            // Label R
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(`R=${s2C.R.toFixed(1)}m`, (cx + bx) / 2 + 6, (cy + by) / 2);
+
+            // Titik Pusat O
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.fillText("O", cx - 14, cy + 14);
+
+            // Vektor Kecepatan Linear Tangensial (v) - Hijau
+            const vMag = s2C.omega * s2C.R;
+            const vLen = Math.min(85, 22 + vMag * 2.5);
+            // Arah tangensial: (-sin(theta), -cos(theta)) untuk CCW
+            const tx = -s2C.dir * Math.sin(s2C.theta);
+            const ty = -s2C.dir * Math.cos(s2C.theta);
+            drawVector(ctx, bx, by, bx + tx * vLen, by + ty * vLen, "#34d399", 3.2, `v=${vMag.toFixed(1)}m/s`, { x: tx * 22, y: ty * 18 });
+
+            // Vektor Percepatan Sentripetal (a_s) mengarah ke pusat O - Merah
+            const asMag = (s2C.omega ** 2) * s2C.R;
+            const asLen = Math.min(rPx * 0.85, 20 + asMag * 0.45);
+            const rxUnit = (cx - bx) / rPx;
+            const ryUnit = (cy - by) / rPx;
+            drawVector(ctx, bx, by, bx + rxUnit * asLen, by + ryUnit * asLen, "#f43f5e", 3.2, `aₛ=${asMag.toFixed(1)}`, { x: rxUnit * 15, y: ryUnit * 15 });
+
+            // Indikator Arah Kecepatan Sudut (omega) melengkung di dekat pusat
+            ctx.save();
+            ctx.strokeStyle = "#818cf8";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 24, -0.4, 0.8, s2C.dir === 1);
+            ctx.stroke();
+            ctx.fillStyle = "#a5b4fc";
+            ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(`ω = ${s2C.omega.toFixed(1)} rad/s`, cx + 28, cy - 18);
+            ctx.restore();
+
+            // Bola Benda Berputar
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(bx, by, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // =========================================================================
+        // MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastTimestamp = 0;
+
+        function mainLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+            lastTimestamp = timestamp;
+
+            if (activeTab === 1) {
+                update2A(dt);
+                draw2A();
+            } else if (activeTab === 2) {
+                update2B(dt);
+                draw2B();
+            } else if (activeTab === 3) {
+                update2C(dt);
+                draw2C();
+            }
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.onload = function () {
+            resizeAllCanvases();
+            updateVerticalAnalytics();
+            updateBrakingAnalytics();
+            reset2A();
+            update2BAnalytics();
+            reset2B();
+            update2COutputs();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>

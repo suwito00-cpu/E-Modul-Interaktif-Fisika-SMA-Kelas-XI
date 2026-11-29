@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 6 — Kalor & Perpindahan Panas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk Render Rumus Matematika -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            background: #ea580c;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .slider-blue::-webkit-slider-thumb { background: #2563eb !important; }
+        .slider-emerald::-webkit-slider-thumb { background: #059669 !important; }
+        .slider-rose::-webkit-slider-thumb { background: #e11d48 !important; }
+        .slider-purple::-webkit-slider-thumb { background: #7c3aed !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Dua Tab Utama -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-orange-950 to-rose-950 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-orange-500/20 border border-orange-400/30 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-orange-300 block">Laboratorium Fisika Virtual</span>
+                    <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight">Bab 6: Kalor & Perpindahan Panas</h1>
+                </div>
+            </div>
+
+            <!-- 2 Tab Utama -->
+            <nav class="flex bg-slate-900/80 p-1.5 rounded-xl border border-white/10 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchMainTab('6A')" id="tab-btn-6A" class="main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-sm whitespace-nowrap">
+                    Simulasi 6A — Suhu, Kalor Jenis, Kalor Laten & Pemuaian
+                </button>
+                <button onclick="switchMainTab('6B')" id="tab-btn-6B" class="main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    Simulasi 6B — Perpindahan Kalor (Konduksi, Konveksi & Radiasi)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 6A: SUHU, KALOR JENIS, KALOR LATEN & PEMUAIAN                     -->
+        <!-- ===================================================================== -->
+        <section id="sec-6A" class="tab-sec space-y-5">
+            <!-- 4 Sub-Mode Selector 6A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <button onclick="setSub6A('6A1')" id="btn-6A1" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition-all">
+                    6A-1. Konversi Termometer
+                </button>
+                <button onclick="setSub6A('6A2')" id="btn-6A2" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    6A-2. Kalor Jenis & Kalor Laten
+                </button>
+                <button onclick="setSub6A('6A3')" id="btn-6A3" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    6A-3. Asas Black (Kalorimeter)
+                </button>
+                <button onclick="setSub6A('6A4')" id="btn-6A4" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    6A-4. Pemuaian Panjang & Bimetal
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Area Canvas + Telemetri (7 Kolom) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+                                <h2 id="title-6A" class="font-bold text-slate-800 text-xs sm:text-sm">Perbandingan 4 Skala Termometer (Celcius, Reamur, Fahrenheit, Kelvin)</h2>
+                            </div>
+                            <span id="badge-6A" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+                                Suhu Ruang ($25^\circ\text{C}$)
+                            </span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-6A">
+                            <canvas id="canvas-6A"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Telemetri 6A -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6A-l1" class="text-[11px] font-semibold text-slate-500">Celcius ($^\circ\text{C}$)</div>
+                            <div id="tele-6A-v1" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">25.0 °C</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6A-l2" class="text-[11px] font-semibold text-slate-500">Reamur ($^\circ\text{R}$)</div>
+                            <div id="tele-6A-v2" class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">20.0 °R</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6A-l3" class="text-[11px] font-semibold text-slate-500">Fahrenheit ($^\circ\text{F}$)</div>
+                            <div id="tele-6A-v3" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">77.0 °F</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6A-l4" class="text-[11px] font-semibold text-slate-500">Kelvin ($\text{K}$)</div>
+                            <div id="tele-6A-v4" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">298.15 K</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Ringkasan Rumus (5 Kolom) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- KONTROL 6A-1: TERMOMETER -->
+                    <div id="ctrl-6A1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Atur Suhu Termometer Celcius</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Suhu dalam Celcius ($T_C$)</label>
+                                <strong id="t6a-c-val" class="text-orange-600">25 °C</strong>
+                            </div>
+                            <input type="range" id="t6a-c" min="-40" max="120" step="1" value="25" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>-40°C (Titik Temu C=F)</span>
+                                <span>0°C (Beku)</span>
+                                <span>100°C (Didih)</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            <button onclick="setTemp6A1(-40)" class="py-1.5 text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg hover:bg-indigo-100">-40°C (C=F)</button>
+                            <button onclick="setTemp6A1(0)" class="py-1.5 text-[11px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-lg hover:bg-cyan-100">0°C (Es)</button>
+                            <button onclick="setTemp6A1(37)" class="py-1.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-100">37°C (Tubuh)</button>
+                            <button onclick="setTemp6A1(100)" class="py-1.5 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded-lg hover:bg-rose-100">100°C (Didih)</button>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 6A-2: KALOR JENIS & LATEN -->
+                    <div id="ctrl-6A2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Pemanasan Es (-20°C $\rightarrow$ Air $\rightarrow$ Uap 120°C)</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Massa Es ($m$)</span>
+                                    <strong id="lat-m-val" class="text-cyan-600">0.5 kg</strong>
+                                </div>
+                                <input type="range" id="lat-m" min="0.2" max="1.5" step="0.1" value="0.5" class="w-full slider-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Daya Pemanas ($P$)</span>
+                                    <strong id="lat-p-val" class="text-orange-600">1000 W</strong>
+                                </div>
+                                <input type="range" id="lat-p" min="500" max="2500" step="250" value="1000" class="w-full">
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-[11px] text-slate-600 space-y-1">
+                            <div>• $c_{\text{es}} = 2100\text{ J/kg}^\circ\text{C}$, &nbsp; $L_{\text{lebur}} = 334.000\text{ J/kg}$</div>
+                            <div>• $c_{\text{air}} = 4200\text{ J/kg}^\circ\text{C}$, &nbsp; $L_{\text{uap}} = 2.260.000\text{ J/kg}$</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="lat-play-btn" onclick="togglePlayLatent()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm">▶ Panaskan</button>
+                            <button onclick="resetLatent()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">↺ Reset (-20°C)</button>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 6A-3: ASAS BLACK -->
+                    <div id="ctrl-6A3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-1.5">Kalorimeter Pencampuran Logam & Air</h3>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Pilih Jenis Logam Panas ($c_{\text{logam}}$)</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="setMetalBlack('iron', 450, 'Besi')" id="met-iron" class="py-1.5 text-xs font-bold rounded-lg bg-orange-600 text-white">Besi (450)</button>
+                                <button onclick="setMetalBlack('copper', 390, 'Tembaga')" id="met-copper" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Tembaga (390)</button>
+                                <button onclick="setMetalBlack('alum', 900, 'Aluminium')" id="met-alum" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Alum. (900)</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span>Massa Logam $m_1$:</span><strong id="bl-m1-val" class="text-rose-600">0.5 kg</strong></div>
+                                <input type="range" id="bl-m1" min="0.1" max="2.0" step="0.1" value="0.5" class="w-full slider-rose">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span>Suhu Logam $T_1$:</span><strong id="bl-t1-val" class="text-rose-600">100 °C</strong></div>
+                                <input type="range" id="bl-t1" min="50" max="200" step="5" value="100" class="w-full slider-rose">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span>Massa Air $m_2$:</span><strong id="bl-m2-val" class="text-blue-600">0.4 kg</strong></div>
+                                <input type="range" id="bl-m2" min="0.2" max="2.0" step="0.1" value="0.4" class="w-full slider-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span>Suhu Air $T_2$:</span><strong id="bl-t2-val" class="text-blue-600">20 °C</strong></div>
+                                <input type="range" id="bl-t2" min="5" max="40" step="1" value="20" class="w-full slider-blue">
+                            </div>
+                        </div>
+                        <button onclick="triggerDropMetal()" class="w-full py-2 px-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs shadow-sm">
+                            🔥 Celupkan Logam ke Air!
+                        </button>
+                    </div>
+
+                    <!-- KONTROL 6A-4: PEMUAIAN & BIMETAL -->
+                    <div id="ctrl-6A4" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Pemuaian Panjang ($\Delta L$) & Keping Bimetal</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Perubahan Suhu ($\Delta T$)</label>
+                                <strong id="exp-dt-val" class="text-orange-600">+100 °C (Dipanaskan)</strong>
+                            </div>
+                            <input type="range" id="exp-dt" min="-50" max="250" step="10" value="100" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>-50°C (Didinginkan)</span>
+                                <span>0°C (Awal)</span>
+                                <span>+250°C (Dipanaskan)</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Panjang Awal Batang ($L_0$)</label>
+                                <strong id="exp-l0-val" class="text-blue-600">2.0 m</strong>
+                            </div>
+                            <input type="range" id="exp-l0" min="1.0" max="5.0" step="0.5" value="2.0" class="w-full slider-blue">
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200/80 p-2.5 rounded-xl text-[11px] text-amber-900 leading-relaxed">
+                            <strong>Prinsip Keping Bimetal:</strong> Kuningan ($\alpha = 19\times 10^{-6}/^\circ\text{C}$) memuai lebih besar dari Besi ($\alpha = 12\times 10^{-6}/^\circ\text{C}$), sehingga saat dipanaskan bimetal melengkung ke arah <strong>Besi</strong>!
+                        </div>
+                    </div>
+
+                    <!-- Panel Ringkasan Rumus KaTeX 6A -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-1.5">Ringkasan Rumus Suhu, Kalor & Pemuaian</h3>
+                        <div class="text-xs text-slate-600 space-y-2">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200/70 text-slate-800">
+                                <strong>Konversi Suhu:</strong> $\frac{T_C}{5} = \frac{T_R}{4} = \frac{T_F - 32}{9} = \frac{T_K - 273.15}{5}$
+                            </div>
+                            <div class="bg-orange-50/70 p-2 rounded-xl border border-orange-100 text-slate-800 space-y-1">
+                                <div><strong>Kalor Sensibel & Laten:</strong> $Q = m c \Delta T$ &nbsp;|&nbsp; $Q = m L$</div>
+                                <div><strong>Asas Black:</strong> $Q_{\text{lepas}} = Q_{\text{terima}} \implies m_1 c_1 (T_1 - T_c) = m_2 c_2 (T_c - T_2)$</div>
+                                <div><strong>Pemuaian Panjang:</strong> $\Delta L = L_0 \cdot \alpha \cdot \Delta T$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 6B: PERPINDAHAN KALOR (KONDUKSI, KONVEKSI & RADIASI)              -->
+        <!-- ===================================================================== -->
+        <section id="sec-6B" class="tab-sec hidden space-y-5">
+            <!-- 3 Sub-Mode Selector 6B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSub6B('6B1')" id="btn-6B1" class="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow-sm transition-all">
+                    6B-1. Konduksi Termal ($H = \frac{k A \Delta T}{L}$)
+                </button>
+                <button onclick="setSub6B('6B2')" id="btn-6B2" class="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    6B-2. Konveksi & Pendinginan Newton
+                </button>
+                <button onclick="setSub6B('6B3')" id="btn-6B3" class="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    6B-3. Radiasi Stefan-Boltzmann & Wien
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Area Canvas + Telemetri (7 Kolom) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                <h2 id="title-6B" class="font-bold text-slate-800 text-xs sm:text-sm">Konduksi Termal pada Batang Penghantar antara Tandon Panas & Dingin</h2>
+                            </div>
+                            <span id="badge-6B" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
+                                Tembaga ($k = 400\text{ W/m}\cdot\text{K}$)
+                            </span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-6B">
+                            <canvas id="canvas-6B"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Telemetri 6B -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6B-l1" class="text-[11px] font-semibold text-slate-500">Laju Kalor Konduksi ($H$)</div>
+                            <div id="tele-6B-v1" class="text-base sm:text-lg font-extrabold text-orange-600 mt-0.5">80.0 W</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6B-l2" class="text-[11px] font-semibold text-slate-500">Konduktivitas ($k$)</div>
+                            <div id="tele-6B-v2" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">400 W/m·K</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6B-l3" class="text-[11px] font-semibold text-slate-500">Gradien Suhu ($\Delta T / L$)</div>
+                            <div id="tele-6B-v3" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">100.0 K/m</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-6B-l4" class="text-[11px] font-semibold text-slate-500">Kalor 10 Detik ($Q = H \cdot t$)</div>
+                            <div id="tele-6B-v4" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">800 J</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Rumus (5 Kolom) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- KONTROL 6B-1: KONDUKSI -->
+                    <div id="ctrl-6B1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Parameter Konduksi Termal</h3>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Pilih Bahan Batang ($k$)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                <button onclick="setCondMaterial('copper', 400, 'Tembaga')" id="cm-copper" class="py-1.5 text-[11px] font-bold rounded-lg bg-orange-600 text-white">Tembaga (400)</button>
+                                <button onclick="setCondMaterial('iron', 80, 'Besi')" id="cm-iron" class="py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700">Besi (80)</button>
+                                <button onclick="setCondMaterial('glass', 1.0, 'Kaca')" id="cm-glass" class="py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700">Kaca (1.0)</button>
+                                <button onclick="setCondMaterial('wood', 0.15, 'Kayu')" id="cm-wood" class="py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700">Kayu (0.15)</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span>Luas Penampang ($A$)</span>
+                                    <strong id="cd-a-val" class="text-blue-600">20 cm²</strong>
+                                </div>
+                                <input type="range" id="cd-a" min="5" max="50" step="5" value="20" class="w-full slider-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span>Panjang Batang ($L$)</span>
+                                    <strong id="cd-l-val" class="text-emerald-600">0.8 m</strong>
+                                </div>
+                                <input type="range" id="cd-l" min="0.2" max="1.6" step="0.1" value="0.8" class="w-full slider-emerald">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>Beda Suhu Tandon ($\Delta T = T_1 - T_2$)</span>
+                                <strong id="cd-dt-val" class="text-rose-600">80 °C (100°C vs 20°C)</strong>
+                            </div>
+                            <input type="range" id="cd-dt" min="10" max="150" step="10" value="80" class="w-full slider-rose">
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 6B-2: KONVEKSI & PENDINGINAN NEWTON -->
+                    <div id="ctrl-6B2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Arus Konveksi Fluida & Pendinginan Newton</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>Daya Pemanas Dasar Bejana</span>
+                                <strong id="cv-heat-val" class="text-orange-600">Sedang (60%)</strong>
+                            </div>
+                            <input type="range" id="cv-heat" min="10" max="100" step="10" value="60" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>Suhu Awal Objek Panas ($T_0$ Newton)</span>
+                                <strong id="cv-t0-val" class="text-rose-600">95 °C (Lingkungan 25°C)</strong>
+                            </div>
+                            <input type="range" id="cv-t0" min="50" max="120" step="5" value="95" class="w-full slider-rose">
+                        </div>
+                        <p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed">
+                            Fluida di bagian bawah memanas, massa jenisnya mengecil sehingga bergerak naik di tengah, lalu mendingin di permukaan dan turun kembali di sisi dinding bejana.
+                        </p>
+                    </div>
+
+                    <!-- KONTROL 6B-3: RADIASI STEFAN-BOLTZMANN & WIEN -->
+                    <div id="ctrl-6B3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Radiasi Benda Hitam (Stefan-Boltzmann & Wien)</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>Suhu Mutlak Benda ($T$)</span>
+                                <strong id="rad-t-val" class="text-orange-600">3000 K (Pijar Kuning-Jingga)</strong>
+                            </div>
+                            <input type="range" id="rad-t" min="1000" max="6500" step="100" value="3000" class="w-full">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="setRadTemp(1200)" class="flex-1 py-1 text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200 rounded">1200 K (Merah)</button>
+                                <button onclick="setRadTemp(3000)" class="flex-1 py-1 text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded">3000 K (Bohlam)</button>
+                                <button onclick="setRadTemp(5800)" class="flex-1 py-1 text-[10px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-200 rounded">5800 K (Matahari)</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>Emisivitas Permukaan ($e$)</span>
+                                <strong id="rad-e-val" class="text-purple-600">0.90 (Benda Gelap)</strong>
+                            </div>
+                            <input type="range" id="rad-e" min="0.1" max="1.0" step="0.05" value="0.9" class="w-full slider-purple">
+                        </div>
+                    </div>
+
+                    <!-- Panel Ringkasan Rumus KaTeX 6B -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-1.5">Ringkasan Rumus Perpindahan Kalor</h3>
+                        <div class="text-xs text-slate-600 space-y-2">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200/70 text-slate-800 space-y-1">
+                                <div><strong>Konduksi:</strong> $H = \frac{Q}{t} = \frac{k A \Delta T}{L}$</div>
+                                <div><strong>Konveksi:</strong> $H = h A \Delta T$ &nbsp;|&nbsp; <strong>Pendinginan Newton:</strong> $T(t) = T_s + (T_0 - T_s)e^{-kt}$</div>
+                            </div>
+                            <div class="bg-rose-50/70 p-2 rounded-xl border border-rose-100 text-slate-800 space-y-1">
+                                <div><strong>Radiasi Stefan-Boltzmann:</strong> $P = e \sigma A T^4$ ($\sigma = 5.67 \times 10^{-8}\text{ W/m}^2\text{K}^4$)</div>
+                                <div><strong>Pergeseran Wien:</strong> $\lambda_{\max} \cdot T = 2.898 \times 10^{-3}\text{ m}\cdot\text{K}$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 6: Kalor & Perpindahan Panas (6A & 6B)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // RENDER KATEX & MANAJEMEN TAB + HIGH-DPI CANVAS
+        // =========================================================================
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        const app = {
+            tab: '6A',
+            dims: {
+                '6A': { width: 640, height: 420 },
+                '6B': { width: 640, height: 420 }
+            }
+        };
+
+        function switchMainTab(tabId) {
+            app.tab = tabId;
+            ['6A', '6B'].forEach(id => {
+                const btn = document.getElementById(`tab-btn-${id}`);
+                const sec = document.getElementById(`sec-${id}`);
+                if (id === tabId) {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-sm whitespace-nowrap";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
+                    sec.classList.add('hidden');
+                }
+            });
+            resizeAllCanvases();
+            renderMath();
+        }
+
+        function resizeAllCanvases() {
+            ['6A', '6B'].forEach(id => {
+                const canvas = document.getElementById(`canvas-${id}`);
+                const wrap = document.getElementById(`wrap-canvas-${id}`);
+                if (!canvas || !wrap) return;
+                const rect = wrap.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                app.dims[id] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        // =========================================================================
+        // SIMULASI 6A: SUHU, KALOR JENIS, KALOR LATEN & PEMUAIAN
+        // =========================================================================
+        const s6A = {
+            sub: '6A1',
+            // 6A-1
+            tempC: 25,
+            // 6A-2
+            latMass: 0.5, latPower: 1000, latPlaying: false, latQ: 0, latTemp: -20, latPhase: 'Es Padat',
+            particles: [],
+            // 6A-3
+            blMetal: 'iron', blC1: 450, blName: 'Besi', blM1: 0.5, blT1: 100, blM2: 0.4, blT2: 20, blDropped: false, blAnimY: 0,
+            // 6A-4
+            expDT: 100, expL0: 2.0
+        };
+
+        // Inisialisasi partikel molekul untuk 6A-2
+        for (let i = 0; i < 42; i++) {
+            s6A.particles.push({
+                col: i % 7,
+                row: Math.floor(i / 7),
+                x: Math.random(),
+                y: Math.random(),
+                vx: (Math.random() - 0.5) * 2,
+                vy: (Math.random() - 0.5) * 2
+            });
+        }
+
+        function setSub6A(sub) {
+            s6A.sub = sub;
+            ['6A1', '6A2', '6A3', '6A4'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const ctrl = document.getElementById(`ctrl-${id}`);
+                if (id === sub) {
+                    btn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+            update6ATelemetry();
+        }
+
+        // --- 6A-1: Konversi Termometer ---
+        document.getElementById('t6a-c').addEventListener('input', (e) => {
+            s6A.tempC = parseFloat(e.target.value);
+            update6ATelemetry();
+        });
+        function setTemp6A1(val) {
+            s6A.tempC = val;
+            document.getElementById('t6a-c').value = val;
+            update6ATelemetry();
+        }
+
+        // --- 6A-2: Kalor Jenis & Laten ---
+        ['lat-m', 'lat-p'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6A.latMass = parseFloat(document.getElementById('lat-m').value);
+                s6A.latPower = parseFloat(document.getElementById('lat-p').value);
+                resetLatent();
+            });
+        });
+
+        function togglePlayLatent() {
+            s6A.latPlaying = !s6A.latPlaying;
+            document.getElementById('lat-play-btn').textContent = s6A.latPlaying ? "⏸ Jeda" : "▶ Panaskan";
+        }
+
+        function resetLatent() {
+            s6A.latPlaying = false;
+            s6A.latQ = 0;
+            s6A.latTemp = -20;
+            s6A.latPhase = 'Es Padat';
+            document.getElementById('lat-play-btn').textContent = "▶ Panaskan";
+            update6ATelemetry();
+        }
+
+        function computeLatentState(Q, m) {
+            const q1 = m * 2100 * 20;          // Es -20C -> 0C
+            const q2 = q1 + m * 334000;        // Melebur di 0C
+            const q3 = q2 + m * 4200 * 100;    // Air 0C -> 100C
+            const q4 = q3 + m * 2260000;       // Menguap di 100C
+            const q5 = q4 + m * 2000 * 20;     // Uap 100C -> 120C
+
+            if (Q <= q1) return { T: -20 + (Q / q1) * 20, phase: "Es Padat (Kalor Jenis)", qMax: q5, milestones: [q1, q2, q3, q4, q5] };
+            if (Q <= q2) return { T: 0, phase: "Melebur Es → Air (Kalor Laten)", qMax: q5, milestones: [q1, q2, q3, q4, q5] };
+            if (Q <= q3) return { T: ((Q - q2) / (q3 - q2)) * 100, phase: "Air Cair (Kalor Jenis)", qMax: q5, milestones: [q1, q2, q3, q4, q5] };
+            if (Q <= q4) return { T: 100, phase: "Mendidih Air → Uap (Kalor Laten)", qMax: q5, milestones: [q1, q2, q3, q4, q5] };
+            return { T: Math.min(120, 100 + ((Q - q4) / (q5 - q4)) * 20), phase: "Uap Panas (Gas)", qMax: q5, milestones: [q1, q2, q3, q4, q5] };
+        }
+
+        // --- 6A-3: Asas Black ---
+        function setMetalBlack(key, cVal, name) {
+            s6A.blMetal = key; s6A.blC1 = cVal; s6A.blName = name;
+            ['iron', 'copper', 'alum'].forEach(k => {
+                document.getElementById(`met-${k}`).className = k === key
+                    ? "py-1.5 text-xs font-bold rounded-lg bg-orange-600 text-white"
+                    : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            });
+            update6ATelemetry();
+        }
+
+        ['bl-m1', 'bl-t1', 'bl-m2', 'bl-t2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6A.blM1 = parseFloat(document.getElementById('bl-m1').value);
+                s6A.blT1 = parseFloat(document.getElementById('bl-t1').value);
+                s6A.blM2 = parseFloat(document.getElementById('bl-m2').value);
+                s6A.blT2 = parseFloat(document.getElementById('bl-t2').value);
+                s6A.blDropped = false;
+                s6A.blAnimY = 0;
+                update6ATelemetry();
+            });
+        });
+
+        function triggerDropMetal() {
+            s6A.blDropped = true;
+            s6A.blAnimY = 0;
+            update6ATelemetry();
+        }
+
+        // --- 6A-4: Pemuaian & Bimetal ---
+        ['exp-dt', 'exp-l0'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6A.expDT = parseFloat(document.getElementById('exp-dt').value);
+                s6A.expL0 = parseFloat(document.getElementById('exp-l0').value);
+                update6ATelemetry();
+            });
+        });
+
+        function update6ATelemetry() {
+            if (s6A.sub === '6A1') {
+                const c = s6A.tempC;
+                const r = (4 / 5) * c;
+                const f = (9 / 5) * c + 32;
+                const k = c + 273.15;
+
+                document.getElementById('t6a-c-val').textContent = `${c} °C`;
+                document.getElementById('title-6A').textContent = "Perbandingan 4 Skala Termometer (Celcius, Reamur, Fahrenheit, Kelvin)";
+                document.getElementById('badge-6A').textContent = c <= 0 ? "Titik Beku / Dingin" : (c >= 100 ? "Titik Didih / Panas" : `Suhu = ${c}°C`);
+
+                document.getElementById('tele-6A-l1').textContent = "Celcius (°C)";
+                document.getElementById('tele-6A-v1').textContent = `${c.toFixed(1)} °C`;
+                document.getElementById('tele-6A-l2').textContent = "Reamur (°R)";
+                document.getElementById('tele-6A-v2').textContent = `${r.toFixed(1)} °R`;
+                document.getElementById('tele-6A-l3').textContent = "Fahrenheit (°F)";
+                document.getElementById('tele-6A-v3').textContent = `${f.toFixed(1)} °F`;
+                document.getElementById('tele-6A-l4').textContent = "Kelvin (K)";
+                document.getElementById('tele-6A-v4').textContent = `${k.toFixed(2)} K`;
+
+            } else if (s6A.sub === '6A2') {
+                document.getElementById('lat-m-val').textContent = `${s6A.latMass.toFixed(1)} kg`;
+                document.getElementById('lat-p-val').textContent = `${s6A.latPower} W`;
+                const st = computeLatentState(s6A.latQ, s6A.latMass);
+                s6A.latTemp = st.T;
+                s6A.latPhase = st.phase;
+
+                document.getElementById('title-6A').textContent = "Kurva Pemanasan & Perubahan Wujud (Kalor Jenis vs Kalor Laten)";
+                document.getElementById('badge-6A').textContent = st.phase;
+
+                document.getElementById('tele-6A-l1').textContent = "Suhu Zat (T)";
+                document.getElementById('tele-6A-v1').textContent = `${st.T.toFixed(1)} °C`;
+                document.getElementById('tele-6A-l2').textContent = "Kalor Diberikan (Q)";
+                document.getElementById('tele-6A-v2').textContent = `${(s6A.latQ / 1000).toFixed(1)} kJ`;
+                document.getElementById('tele-6A-l3').textContent = "Wujud Fase";
+                document.getElementById('tele-6A-v3').textContent = st.T < 0 ? "Padat (Es)" : (st.T === 0 ? "Es + Air" : (st.T < 100 ? "Cair (Air)" : (st.T === 100 ? "Air + Uap" : "Gas (Uap)")));
+                document.getElementById('tele-6A-l4').textContent = "Massa Zat (m)";
+                document.getElementById('tele-6A-v4').textContent = `${s6A.latMass.toFixed(1)} kg`;
+
+            } else if (s6A.sub === '6A3') {
+                document.getElementById('bl-m1-val').textContent = `${s6A.blM1.toFixed(1)} kg`;
+                document.getElementById('bl-t1-val').textContent = `${s6A.blT1} °C`;
+                document.getElementById('bl-m2-val').textContent = `${s6A.blM2.toFixed(1)} kg`;
+                document.getElementById('bl-t2-val').textContent = `${s6A.blT2} °C`;
+
+                const cAir = 4200;
+                const cap1 = s6A.blM1 * s6A.blC1;
+                const cap2 = s6A.blM2 * cAir;
+                const tc = (cap1 * s6A.blT1 + cap2 * s6A.blT2) / (cap1 + cap2);
+                const qTransfer = cap1 * (s6A.blT1 - tc);
+
+                document.getElementById('title-6A').textContent = `Kalorimeter Asas Black: ${s6A.blName} Panas + Air Dingin`;
+                document.getElementById('badge-6A').textContent = `Suhu Campuran Tc = ${tc.toFixed(2)}°C`;
+
+                document.getElementById('tele-6A-l1').textContent = "Suhu Campuran (Tc)";
+                document.getElementById('tele-6A-v1').textContent = `${tc.toFixed(2)} °C`;
+                document.getElementById('tele-6A-l2').textContent = "Q_lepas (Logam)";
+                document.getElementById('tele-6A-v2').textContent = `${(qTransfer / 1000).toFixed(2)} kJ`;
+                document.getElementById('tele-6A-l3').textContent = "Q_terima (Air)";
+                document.getElementById('tele-6A-v3').textContent = `${(qTransfer / 1000).toFixed(2)} kJ`;
+                document.getElementById('tele-6A-l4').textContent = "Kalor Jenis Logam";
+                document.getElementById('tele-6A-v4').textContent = `${s6A.blC1} J/kg°C`;
+
+            } else {
+                const stateTxt = s6A.expDT > 0 ? "Dipanaskan" : (s6A.expDT < 0 ? "Didinginkan" : "Suhu Awal");
+                document.getElementById('exp-dt-val').textContent = `${s6A.expDT > 0 ? '+' : ''}${s6A.expDT} °C (${stateTxt})`;
+                document.getElementById('exp-l0-val').textContent = `${s6A.expL0.toFixed(1)} m`;
+
+                const dlAl = s6A.expL0 * 24e-6 * s6A.expDT * 1000; // mm
+                const dlBr = s6A.expL0 * 19e-6 * s6A.expDT * 1000; // mm
+                const dlFe = s6A.expL0 * 12e-6 * s6A.expDT * 1000; // mm
+                const dlGl = s6A.expL0 * 9e-6 * s6A.expDT * 1000;  // mm
+
+                document.getElementById('title-6A').textContent = "Perbandingan Pemuaian Panjang (ΔL) & Lengkungan Keping Bimetal";
+                document.getElementById('badge-6A').textContent = `ΔT = ${s6A.expDT > 0 ? '+' : ''}${s6A.expDT}°C`;
+
+                document.getElementById('tele-6A-l1').textContent = "ΔL Aluminium (α=24e-6)";
+                document.getElementById('tele-6A-v1').textContent = `${dlAl >= 0 ? '+' : ''}${dlAl.toFixed(2)} mm`;
+                document.getElementById('tele-6A-l2').textContent = "ΔL Kuningan (α=19e-6)";
+                document.getElementById('tele-6A-v2').textContent = `${dlBr >= 0 ? '+' : ''}${dlBr.toFixed(2)} mm`;
+                document.getElementById('tele-6A-l3').textContent = "ΔL Besi (α=12e-6)";
+                document.getElementById('tele-6A-v3').textContent = `${dlFe >= 0 ? '+' : ''}${dlFe.toFixed(2)} mm`;
+                document.getElementById('tele-6A-l4').textContent = "ΔL Kaca (α=9e-6)";
+                document.getElementById('tele-6A-v4').textContent = `${dlGl >= 0 ? '+' : ''}${dlGl.toFixed(2)} mm`;
+            }
+        }
+
+        function update6A(dt) {
+            if (s6A.sub === '6A2') {
+                if (s6A.latPlaying) {
+                    const st = computeLatentState(s6A.latQ, s6A.latMass);
+                    // Percepat laju pemanasan visual agar seluruh kurva selesai dalam ~12 detik
+                    s6A.latQ += s6A.latPower * 160 * dt;
+                    if (s6A.latQ >= st.qMax) {
+                        s6A.latQ = st.qMax;
+                        s6A.latPlaying = false;
+                        document.getElementById('lat-play-btn').textContent = "▶ Selesai";
+                    }
+                    update6ATelemetry();
+                }
+
+                // Update animasi molekul berdasarkan fase suhu
+                const T = s6A.latTemp;
+                s6A.particles.forEach(p => {
+                    if (T < 0) {
+                        // Padat: bergetar di titik kisi
+                        p.x = (p.col + 0.5) / 7 + (Math.random() - 0.5) * 0.025;
+                        p.y = 0.45 + (p.row / 6) * 0.5 + (Math.random() - 0.5) * 0.025;
+                    } else if (T < 100) {
+                        // Cair: mengalir di bagian bawah wadah
+                        p.x += p.vx * 0.25 * dt;
+                        p.y += p.vy * 0.25 * dt;
+                        if (p.x < 0.08 || p.x > 0.92) p.vx *= -1;
+                        if (p.y < 0.45 || p.y > 0.94) p.vy *= -1;
+                        p.y = Math.max(0.45, Math.min(0.94, p.y));
+                    } else {
+                        // Gas: bergerak cepat memenuhi seluruh wadah
+                        p.x += p.vx * 0.85 * dt;
+                        p.y += p.vy * 0.85 * dt;
+                        if (p.x < 0.08 || p.x > 0.92) p.vx *= -1;
+                        if (p.y < 0.08 || p.y > 0.94) p.vy *= -1;
+                    }
+                });
+            } else if (s6A.sub === '6A3' && s6A.blDropped) {
+                s6A.blAnimY = Math.min(1, s6A.blAnimY + dt * 2.2);
+            }
+        }
+
+        function draw6A() {
+            const ctx = document.getElementById('canvas-6A').getContext('2d');
+            const { width: w, height: h } = app.dims['6A'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            if (s6A.sub === '6A1') {
+                // Gambar 4 Tabung Termometer: C, R, F, K
+                const scales = [
+                    { name: "Celcius", unit: "°C", min: -40, max: 120, boil: 100, freeze: 0, val: s6A.tempC, col: "#f43f5e" },
+                    { name: "Reamur", unit: "°R", min: -32, max: 96, boil: 80, freeze: 0, val: (4 / 5) * s6A.tempC, col: "#f59e0b" },
+                    { name: "Fahrenheit", unit: "°F", min: -40, max: 248, boil: 212, freeze: 32, val: (9 / 5) * s6A.tempC + 32, col: "#10b981" },
+                    { name: "Kelvin", unit: "K", min: 233.15, max: 393.15, boil: 373.15, freeze: 273.15, val: s6A.tempC + 273.15, col: "#38bdf8" }
+                ];
+
+                const tubeTop = 52, tubeBot = h - 62;
+                const tubeH = tubeBot - tubeTop;
+                const normFill = (s6A.tempC - (-40)) / 160; // 0..1 sama tinggi merkuri secara fisik!
+
+                // Garis referensi Titik Didih & Titik Beku air melintasi ke-4 termometer
+                const boilY = tubeBot - ((100 - (-40)) / 160) * tubeH;
+                const freezeY = tubeBot - ((0 - (-40)) / 160) * tubeH;
+
+                ctx.save();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = "rgba(244, 63, 94, 0.4)";
+                ctx.beginPath(); ctx.moveTo(24, boilY); ctx.lineTo(w - 24, boilY); ctx.stroke();
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+                ctx.beginPath(); ctx.moveTo(24, freezeY); ctx.lineTo(w - 24, freezeY); ctx.stroke();
+                ctx.restore();
+
+                scales.forEach((sc, idx) => {
+                    const cx = ((idx + 0.5) / 4) * w;
+
+                    // Nama Skala di atas
+                    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px Inter, sans-serif";
+                    const tw = ctx.measureText(sc.name).width;
+                    ctx.fillText(sc.name, cx - tw / 2, 26);
+
+                    // Tabung Kaca
+                    ctx.fillStyle = "#1e293b";
+                    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.roundRect(cx - 10, tubeTop, 20, tubeH, 10); ctx.fill(); ctx.stroke();
+
+                    // Kolom Merkuri
+                    const fillH = Math.max(8, normFill * tubeH);
+                    ctx.fillStyle = sc.col;
+                    ctx.beginPath(); ctx.roundRect(cx - 6, tubeBot - fillH, 12, fillH + 8, 6); ctx.fill();
+
+                    // Bola Reservoir Bawah
+                    ctx.beginPath(); ctx.arc(cx, tubeBot + 12, 16, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+
+                    // Label Titik Tetap Atas & Bawah
+                    ctx.fillStyle = "#fda4af"; ctx.font = "10px Inter, sans-serif";
+                    ctx.fillText(`${sc.boil}${sc.unit}`, cx + 14, boilY + 3);
+                    ctx.fillStyle = "#7dd3fc";
+                    ctx.fillText(`${sc.freeze}${sc.unit}`, cx + 14, freezeY + 3);
+
+                    // Nilai Aktual di bawah
+                    ctx.fillStyle = sc.col; ctx.font = "bold 12px Inter, sans-serif";
+                    const vTxt = `${sc.val.toFixed(1)} ${sc.unit}`;
+                    const vw = ctx.measureText(vTxt).width;
+                    ctx.fillText(vTxt, cx - vw / 2, h - 14);
+                });
+
+            } else if (s6A.sub === '6A2') {
+                // Sisi Kiri: Wadah Partikel Molekul + Api Pemanas
+                const boxX = 28, boxY = 36, boxW = w * 0.34, boxH = h - 98;
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+                ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+                // Warna latar air jika sudah mencair
+                if (s6A.latTemp >= 0 && s6A.latTemp <= 100) {
+                    ctx.fillStyle = "rgba(14, 165, 233, 0.25)";
+                    ctx.fillRect(boxX + 2, boxY + boxH * 0.42, boxW - 4, boxH * 0.58 - 2);
+                }
+
+                // Gambar Molekul
+                const pCol = s6A.latTemp < 0 ? "#7dd3fc" : (s6A.latTemp < 100 ? "#38bdf8" : "#fda4af");
+                ctx.fillStyle = pCol;
+                s6A.particles.forEach(p => {
+                    const px = boxX + p.x * boxW;
+                    const py = boxY + p.y * boxH;
+                    ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+                });
+
+                // Pembakar Bunsen / Api di bawah wadah
+                ctx.fillStyle = "#475569";
+                ctx.fillRect(boxX + boxW * 0.35, boxY + boxH + 26, boxW * 0.3, 16);
+                if (s6A.latPlaying) {
+                    ctx.fillStyle = "#f97316";
+                    ctx.beginPath();
+                    ctx.moveTo(boxX + boxW * 0.38, boxY + boxH + 26);
+                    ctx.quadraticCurveTo(boxX + boxW * 0.5, boxY + boxH + 2, boxX + boxW * 0.62, boxY + boxH + 26);
+                    ctx.fill();
+                }
+
+                // Sisi Kanan: Grafik Kurva Pemanasan Suhu T vs Kalor Q
+                const gx = w * 0.43, gy = 36, gw = w * 0.53, gh = h - 72;
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill();
+                ctx.strokeStyle = "#334155"; ctx.stroke();
+
+                ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText("Kurva Pemanasan: Suhu T (°C) vs Kalor Q (kJ)", gx + 14, gy + 20);
+
+                const padL = 38, padR = 16, padT = 36, padB = 26;
+                const plotW = gw - padL - padR, plotH = gh - padT - padB;
+                const st = computeLatentState(s6A.latQ, s6A.latMass);
+                const [q1, q2, q3, q4, q5] = st.milestones;
+
+                const mapX = (q) => gx + padL + (q / q5) * plotW;
+                const mapY = (t) => gy + padT + plotH - ((t - (-20)) / 140) * plotH;
+
+                // Garis referensi 0°C dan 100°C
+                ctx.save();
+                ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+                [0, 100].forEach(refT => {
+                    const ry = mapY(refT);
+                    ctx.beginPath(); ctx.moveTo(gx + padL, ry); ctx.lineTo(gx + padL + plotW, ry); ctx.stroke();
+                    ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+                    ctx.fillText(`${refT}°`, gx + 8, ry + 3);
+                });
+                ctx.restore();
+
+                // Kurva latar redup penuh
+                const pts = [
+                    { q: 0, t: -20 }, { q: q1, t: 0 }, { q: q2, t: 0 },
+                    { q: q3, t: 100 }, { q: q4, t: 100 }, { q: q5, t: 120 }
+                ];
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.35)"; ctx.lineWidth = 2;
+                ctx.beginPath();
+                pts.forEach((pt, i) => { if (i === 0) ctx.moveTo(mapX(pt.q), mapY(pt.t)); else ctx.lineTo(mapX(pt.q), mapY(pt.t)); });
+                ctx.stroke();
+
+                // Kurva aktif menyala hingga s6A.latQ
+                ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(mapX(0), mapY(-20));
+                pts.forEach(pt => {
+                    if (pt.q <= s6A.latQ) ctx.lineTo(mapX(pt.q), mapY(pt.t));
+                });
+                ctx.lineTo(mapX(s6A.latQ), mapY(st.T));
+                ctx.stroke();
+
+                // Titik kursor saat ini
+                ctx.fillStyle = "#fbbf24";
+                ctx.beginPath(); ctx.arc(mapX(s6A.latQ), mapY(st.T), 5.5, 0, Math.PI * 2); ctx.fill();
+
+            } else if (s6A.sub === '6A3') {
+                // Kalorimeter Asas Black (Kiri) + Diagram Batang Q_lepas vs Q_terima (Kanan)
+                const calX = w * 0.25, calY = 65, calW = 140, calH = h - 110;
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+                ctx.strokeRect(calX - calW / 2, calY, calW, calH);
+
+                // Air di dalam kalorimeter
+                const waterTop = calY + calH * 0.38;
+                ctx.fillStyle = s6A.blDropped ? "rgba(56, 189, 248, 0.45)" : "rgba(14, 165, 233, 0.35)";
+                ctx.fillRect(calX - calW / 2 + 2, waterTop, calW - 4, calY + calH - waterTop - 2);
+
+                // Balok logam (di atas sebelum dicelup, di dasar setelah dicelup)
+                const startY = calY - 28;
+                const endY = calY + calH - 46;
+                const curBlockY = startY + s6A.blAnimY * (endY - startY);
+
+                ctx.fillStyle = s6A.blDropped ? "#f59e0b" : "#ef4444";
+                ctx.beginPath(); ctx.roundRect(calX - 24, curBlockY, 48, 38, 6); ctx.fill();
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(s6A.blName, calX - 18, curBlockY + 23);
+
+                // Diagram Batang Keseimbangan Energi di kanan
+                const gx = w * 0.48, gy = 55, gw = w * 0.46, gh = h - 100;
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill();
+
+                ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText("Neraca Energi Asas Black: Q_lepas = Q_terima", gx + 14, gy + 22);
+
+                const baseBarY = gy + gh - 34;
+                const barH = gh * 0.58;
+
+                // Batang Q_lepas (Merah)
+                ctx.fillStyle = "#f43f5e";
+                ctx.beginPath(); ctx.roundRect(gx + gw * 0.22, baseBarY - barH, 44, barH, [6, 6, 0, 0]); ctx.fill();
+                ctx.fillStyle = "#fda4af"; ctx.fillText("Q_lepas", gx + gw * 0.22, baseBarY + 16);
+
+                // Batang Q_terima (Biru)
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath(); ctx.roundRect(gx + gw * 0.62, baseBarY - barH, 44, barH, [6, 6, 0, 0]); ctx.fill();
+                ctx.fillStyle = "#7dd3fc"; ctx.fillText("Q_terima", gx + gw * 0.62, baseBarY + 16);
+
+            } else {
+                // 6A-4: Pemuaian 4 Batang (Atas) & Keping Bimetal (Bawah)
+                const bars = [
+                    { name: "Aluminium (α=24e-6)", alpha: 24e-6, col: "#38bdf8" },
+                    { name: "Kuningan (α=19e-6)", alpha: 19e-6, col: "#fbbf24" },
+                    { name: "Besi (α=12e-6)", alpha: 12e-6, col: "#94a3b8" },
+                    { name: "Kaca (α=9e-6)", alpha: 9e-6, col: "#34d399" }
+                ];
+
+                const startX = 145;
+                const baseLenPx = Math.min(w - 240, 260) * (s6A.expL0 / 5.0 + 0.35);
+
+                bars.forEach((b, i) => {
+                    const y = 38 + i * 44;
+                    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px Inter, sans-serif";
+                    ctx.fillText(b.name, 16, y + 14);
+
+                    // Panjang awal L0
+                    ctx.fillStyle = b.col;
+                    ctx.fillRect(startX, y, baseLenPx, 18);
+
+                    // Pertambahan panjang ΔL diperbesar skalanya agar terlihat jelas secara visual
+                    const dlVisual = (b.alpha / 24e-6) * (s6A.expDT / 250) * 65;
+                    if (dlVisual >= 0) {
+                        ctx.fillStyle = "#f43f5e";
+                        ctx.fillRect(startX + baseLenPx, y, dlVisual, 18);
+                    } else {
+                        ctx.strokeStyle = "#38bdf8"; ctx.setLineDash([3, 3]);
+                        ctx.strokeRect(startX + baseLenPx + dlVisual, y, -dlVisual, 18);
+                        ctx.setLineDash([]);
+                    }
+                });
+
+                // Bagian Bawah: Visualisasi Keping Bimetal (Kuningan atas + Besi bawah)
+                const biY = h * 0.68;
+                ctx.strokeStyle = "#334155"; ctx.beginPath(); ctx.moveTo(16, biY - 26); ctx.lineTo(w - 16, biY - 26); ctx.stroke();
+                ctx.fillStyle = "#fbbf24"; ctx.font = "bold 12px Inter, sans-serif";
+                ctx.fillText("Keping Bimetal (Atas: Kuningan, Bawah: Besi)", 16, biY - 8);
+
+                // Penjepit kiri
+                ctx.fillStyle = "#64748b";
+                ctx.fillRect(startX - 14, biY + 10, 14, 44);
+
+                // Lengkungan bimetal: jika dT > 0 melengkung ke bawah (ke arah Besi), jika dT < 0 melengkung ke atas
+                const bend = (s6A.expDT / 250) * 58;
+                const endX = startX + 240;
+                const endY = biY + 32 + bend;
+
+                // Lapisan Atas: Kuningan
+                ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(startX, biY + 28);
+                ctx.quadraticCurveTo(startX + 120, biY + 28, endX, endY - 4);
+                ctx.stroke();
+
+                // Lapisan Bawah: Besi
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(startX, biY + 35);
+                ctx.quadraticCurveTo(startX + 120, biY + 35, endX, endY + 3);
+                ctx.stroke();
+            }
+        }
+
+        // =========================================================================
+        // SIMULASI 6B: PERPINDAHAN KALOR (KONDUKSI, KONVEKSI & RADIASI)
+        // =========================================================================
+        const s6B = {
+            sub: '6B1',
+            time: 0,
+            // 6B-1 Konduksi
+            condMat: 'copper', condK: 400, condName: 'Tembaga', condA: 20, condL: 0.8, condDT: 80,
+            // 6B-2 Konveksi & Pendinginan Newton
+            convHeat: 60, convT0: 95, convParticles: [],
+            // 6B-3 Radiasi Stefan-Boltzmann & Wien
+            radT: 3000, radE: 0.9
+        };
+
+        for (let i = 0; i < 48; i++) {
+            s6B.convParticles.push({
+                phase: Math.random() * Math.PI * 2,
+                side: i % 2 === 0 ? 1 : -1,
+                radiusFactor: 0.35 + Math.random() * 0.55
+            });
+        }
+
+        function setSub6B(sub) {
+            s6B.sub = sub;
+            ['6B1', '6B2', '6B3'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const ctrl = document.getElementById(`ctrl-${id}`);
+                if (id === sub) {
+                    btn.className = "flex-1 min-w-[180px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[180px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+            update6BTelemetry();
+        }
+
+        function setCondMaterial(key, kVal, name) {
+            s6B.condMat = key; s6B.condK = kVal; s6B.condName = name;
+            ['copper', 'iron', 'glass', 'wood'].forEach(k => {
+                document.getElementById(`cm-${k}`).className = k === key
+                    ? "py-1.5 text-[11px] font-bold rounded-lg bg-orange-600 text-white"
+                    : "py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700";
+            });
+            update6BTelemetry();
+        }
+
+        ['cd-a', 'cd-l', 'cd-dt'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6B.condA = parseFloat(document.getElementById('cd-a').value);
+                s6B.condL = parseFloat(document.getElementById('cd-l').value);
+                s6B.condDT = parseFloat(document.getElementById('cd-dt').value);
+                update6BTelemetry();
+            });
+        });
+
+        ['cv-heat', 'cv-t0'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6B.convHeat = parseFloat(document.getElementById('cv-heat').value);
+                s6B.convT0 = parseFloat(document.getElementById('cv-t0').value);
+                update6BTelemetry();
+            });
+        });
+
+        ['rad-t', 'rad-e'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s6B.radT = parseFloat(document.getElementById('rad-t').value);
+                s6B.radE = parseFloat(document.getElementById('rad-e').value);
+                update6BTelemetry();
+            });
+        });
+
+        function setRadTemp(tVal) {
+            s6B.radT = tVal;
+            document.getElementById('rad-t').value = tVal;
+            update6BTelemetry();
+        }
+
+        function update6BTelemetry() {
+            if (s6B.sub === '6B1') {
+                document.getElementById('cd-a-val').textContent = `${s6B.condA} cm²`;
+                document.getElementById('cd-l-val').textContent = `${s6B.condL.toFixed(1)} m`;
+                document.getElementById('cd-dt-val').textContent = `${s6B.condDT} °C (${20 + s6B.condDT}°C vs 20°C)`;
+
+                const aM2 = s6B.condA * 1e-4;
+                const H = (s6B.condK * aM2 * s6B.condDT) / s6B.condL;
+                const gradT = s6B.condDT / s6B.condL;
+
+                document.getElementById('title-6B').textContent = "Konduksi Termal pada Batang Penghantar antara Tandon Panas & Dingin";
+                document.getElementById('badge-6B').textContent = `${s6B.condName} (k = ${s6B.condK} W/m·K)`;
+
+                document.getElementById('tele-6B-l1').textContent = "Laju Kalor Konduksi (H)";
+                document.getElementById('tele-6B-v1').textContent = `${H.toFixed(2)} W`;
+                document.getElementById('tele-6B-l2').textContent = "Konduktivitas (k)";
+                document.getElementById('tele-6B-v2').textContent = `${s6B.condK} W/m·K`;
+                document.getElementById('tele-6B-l3').textContent = "Gradien Suhu (ΔT/L)";
+                document.getElementById('tele-6B-v3').textContent = `${gradT.toFixed(1)} K/m`;
+                document.getElementById('tele-6B-l4').textContent = "Kalor 10 Detik (Q = H·t)";
+                document.getElementById('tele-6B-v4').textContent = `${(H * 10).toFixed(1)} J`;
+
+            } else if (s6B.sub === '6B2') {
+                const lvl = s6B.convHeat < 40 ? "Rendah" : (s6B.convHeat < 80 ? "Sedang" : "Tinggi");
+                document.getElementById('cv-heat-val').textContent = `${lvl} (${s6B.convHeat}%)`;
+                document.getElementById('cv-t0-val').textContent = `${s6B.convT0} °C (Lingkungan 25°C)`;
+
+                document.getElementById('title-6B').textContent = "Sirkulasi Arus Konveksi Fluida & Kurva Pendinginan Newton";
+                document.getElementById('badge-6B').textContent = `Aliran Konveksi (${lvl})`;
+
+                document.getElementById('tele-6B-l1').textContent = "Suhu Awal (T₀)";
+                document.getElementById('tele-6B-v1').textContent = `${s6B.convT0} °C`;
+                document.getElementById('tele-6B-l2').textContent = "Suhu Lingkungan (Ts)";
+                document.getElementById('tele-6B-v2').textContent = "25.0 °C";
+                document.getElementById('tele-6B-l3').textContent = "Beda Suhu Awal (ΔT₀)";
+                document.getElementById('tele-6B-v3').textContent = `${s6B.convT0 - 25} °C`;
+                document.getElementById('tele-6B-l4').textContent = "Mekanisme Aliran";
+                document.getElementById('tele-6B-v4').textContent = "Hangat Naik / Dingin Turun";
+
+            } else {
+                const cName = s6B.radT < 2000 ? "Merah Redup" : (s6B.radT < 4200 ? "Kuning-Jingga" : "Putih-Kebiruan");
+                document.getElementById('rad-t-val').textContent = `${s6B.radT} K (${cName})`;
+                document.getElementById('rad-e-val').textContent = `${s6B.radE.toFixed(2)}`;
+
+                const sigma = 5.67e-8;
+                const intensity = s6B.radE * sigma * (s6B.radT ** 4); // W/m^2
+                const lamMaxNm = (2.898e-3 / s6B.radT) * 1e9; // nm
+
+                document.getElementById('title-6B').textContent = "Radiasi Benda Hitam (Stefan-Boltzmann) & Hukum Pergeseran Wien";
+                document.getElementById('badge-6B').textContent = `${cName} (${s6B.radT} K)`;
+
+                document.getElementById('tele-6B-l1').textContent = "Intensitas Radiasi (P/A)";
+                document.getElementById('tele-6B-v1').textContent = `${(intensity / 1000).toFixed(1)} kW/m²`;
+                document.getElementById('tele-6B-l2').textContent = "Puncak Gelombang (λ_maks)";
+                document.getElementById('tele-6B-v2').textContent = `${lamMaxNm.toFixed(0)} nm`;
+                document.getElementById('tele-6B-l3').textContent = "Suhu Mutlak (T)";
+                document.getElementById('tele-6B-v3').textContent = `${s6B.radT} K`;
+                document.getElementById('tele-6B-l4').textContent = "Emisivitas (e)";
+                document.getElementById('tele-6B-v4').textContent = `${s6B.radE.toFixed(2)}`;
+            }
+        }
+
+        function update6B(dt) {
+            s6B.time += dt;
+            if (s6B.sub === '6B2') {
+                const speed = 0.6 + (s6B.convHeat / 100) * 1.8;
+                s6B.convParticles.forEach(p => {
+                    p.phase = (p.phase + speed * dt) % (Math.PI * 2);
+                });
+            }
+        }
+
+        function draw6B() {
+            const ctx = document.getElementById('canvas-6B').getContext('2d');
+            const { width: w, height: h } = app.dims['6B'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            if (s6B.sub === '6B1') {
+                // Tandon Panas (Kiri) & Tandon Dingin (Kanan)
+                const tankW = 75, tankH = 180;
+                const cy = h * 0.5;
+                const barLen = Math.min(w - 220, 320) * (s6B.condL / 1.6 + 0.35);
+                const barH = 18 + (s6B.condA / 50) * 34;
+
+                const leftX = (w - (tankW * 2 + barLen)) / 2;
+                const rightX = leftX + tankW + barLen;
+
+                // Batang penghantar dengan gradien panas -> dingin
+                const grad = ctx.createLinearGradient(leftX + tankW, 0, rightX, 0);
+                grad.addColorStop(0, "#ef4444");
+                grad.addColorStop(0.5, "#f59e0b");
+                grad.addColorStop(1, "#38bdf8");
+                ctx.fillStyle = grad;
+                ctx.fillRect(leftX + tankW, cy - barH / 2, barLen, barH);
+
+                // Partikel atom bergetar meneruskan energi kalor sepanjang batang
+                const vibScale = (s6B.condK / 400) * 4 + 1.5;
+                const numAtoms = 16;
+                for (let i = 1; i < numAtoms; i++) {
+                    const frac = i / numAtoms;
+                    const ax = leftX + tankW + frac * barLen;
+                    const ay = cy + Math.sin(s6B.time * 16 - i * 0.8) * vibScale * (1 - frac * 0.6);
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+                    ctx.beginPath(); ctx.arc(ax, ay, 3.2, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // Tandon Panas (Merah)
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath(); ctx.roundRect(leftX, cy - tankH / 2, tankW, tankH, 10); ctx.fill();
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px Inter, sans-serif";
+                ctx.fillText(`T₁=${20 + s6B.condDT}°C`, leftX + 10, cy + 4);
+
+                // Tandon Dingin (Biru)
+                ctx.fillStyle = "#0284c7";
+                ctx.beginPath(); ctx.roundRect(rightX, cy - tankH / 2, tankW, tankH, 10); ctx.fill();
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText("T₂=20°C", rightX + 14, cy + 4);
+
+                // Label Bahan & Arah Aliran Kalor
+                ctx.fillStyle = "#fbbf24"; ctx.font = "bold 12px Inter, sans-serif";
+                ctx.fillText(`Aliran Kalor (H) →  [${s6B.condName}]`, leftX + tankW + 14, cy - barH / 2 - 12);
+
+            } else if (s6B.sub === '6B2') {
+                // Kiri: Bejana Sirkulasi Arus Konveksi
+                const bx = 32, by = 45, bw = w * 0.36, bh = h - 95;
+                ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+                ctx.fillRect(bx, by, bw, bh);
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+                ctx.strokeRect(bx, by, bw, bh);
+
+                // Pemanas di dasar tengah
+                ctx.fillStyle = "#f97316";
+                ctx.fillRect(bx + bw * 0.3, by + bh + 4, bw * 0.4, 10);
+
+                // Partikel konveksi berputar dalam 2 loop (naik di tengah, turun di tepi)
+                const cx = bx + bw / 2, cy = by + bh / 2;
+                s6B.convParticles.forEach(p => {
+                    const loopRx = (bw * 0.22) * p.radiusFactor;
+                    const loopRy = (bh * 0.38) * p.radiusFactor;
+                    const loopCenterX = cx + p.side * (bw * 0.23);
+
+                    // Gerak melingkar: naik di sisi tengah, turun di sisi luar
+                    const ang = p.phase;
+                    const px = loopCenterX - p.side * Math.cos(ang) * loopRx;
+                    const py = cy - Math.sin(ang) * loopRy;
+
+                    // Warna hangat (merah-oranye) saat di bawah/naik, dingin (biru) saat di atas/turun
+                    const warmth = Math.max(0, Math.min(1, (py - by) / bh));
+                    ctx.fillStyle = warmth > 0.5 ? "#fb7185" : "#38bdf8";
+                    ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+                });
+
+                // Kanan: Grafik Laju Pendinginan Newton T(t)
+                const gx = w * 0.45, gy = 45, gw = w * 0.50, gh = h - 85;
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill();
+                ctx.strokeStyle = "#334155"; ctx.stroke();
+
+                ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText("Kurva Pendinginan Newton: T(t) = Ts + (T₀ - Ts)e^(-kt)", gx + 14, gy + 20);
+
+                const padL = 36, padR = 16, padT = 36, padB = 26;
+                const plotW = gw - padL - padR, plotH = gh - padT - padB;
+                const ts = 25;
+                const mapY = (t) => gy + padT + plotH - (t / 130) * plotH;
+
+                // Garis asimtot suhu lingkungan Ts = 25C
+                ctx.save();
+                ctx.setLineDash([4, 4]); ctx.strokeStyle = "#34d399";
+                ctx.beginPath(); ctx.moveTo(gx + padL, mapY(ts)); ctx.lineTo(gx + padL + plotW, mapY(ts)); ctx.stroke();
+                ctx.fillStyle = "#34d399"; ctx.font = "10px Inter, sans-serif";
+                ctx.fillText("Ts = 25°C", gx + padL + plotW - 55, mapY(ts) - 5);
+                ctx.restore();
+
+                // Kurva eksponensial peluruhan suhu
+                ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                for (let i = 0; i <= 80; i++) {
+                    const u = i / 80;
+                    const tVal = ts + (s6B.convT0 - ts) * Math.exp(-3.5 * u);
+                    const px = gx + padL + u * plotW;
+                    const py = mapY(tVal);
+                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+            } else {
+                // 6B-3: Bola Pijar Termal (Kiri) & Kurva Spektrum Radiasi Benda Hitam Wien (Kanan)
+                const cx = w * 0.24, cy = h * 0.5;
+                const normT = (s6B.radT - 1000) / 5500;
+
+                // Warna pendar berdasarkan suhu T
+                const r = 255;
+                const g = Math.round(60 + normT * 195);
+                const b = Math.round(20 + (normT ** 2) * 235);
+                const glowCol = `rgb(${r}, ${g}, ${b})`;
+
+                // Gelombang radiasi elektromagnetik memancar keluar
+                for (let k = 0; k < 4; k++) {
+                    const rad = 42 + ((s6B.time * 45 + k * 24) % 92);
+                    const alpha = (1 - (rad - 42) / 92) * (0.3 + s6B.radE * 0.6);
+                    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+                }
+
+                // Bola Pijar
+                const ballGrad = ctx.createRadialGradient(cx - 10, cy - 10, 6, cx, cy, 42);
+                ballGrad.addColorStop(0, "#ffffff");
+                ballGrad.addColorStop(0.5, glowCol);
+                ballGrad.addColorStop(1, "#7c2d12");
+                ctx.fillStyle = ballGrad;
+                ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px Inter, sans-serif";
+                ctx.fillText(`${s6B.radT} K`, cx - 22, cy + 62);
+
+                // Kanan: Grafik Spektrum Radiasi Benda Hitam (Pergeseran Wien)
+                const gx = w * 0.45, gy = 42, gw = w * 0.50, gh = h - 80;
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill();
+                ctx.strokeStyle = "#334155"; ctx.stroke();
+
+                ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText("Spektrum Radiasi Benda Hitam (Hukum Pergeseran Wien)", gx + 14, gy + 20);
+
+                const padL = 24, padR = 16, padT = 36, padB = 26;
+                const plotW = gw - padL - padR, plotH = gh - padT - padB;
+
+                // Pita cahaya tampak (400 - 700 nm) pada rentang sumbu X (200 - 3000 nm)
+                const visX1 = gx + padL + (400 / 3000) * plotW;
+                const visX2 = gx + padL + (700 / 3000) * plotW;
+                const visGrad = ctx.createLinearGradient(visX1, 0, visX2, 0);
+                visGrad.addColorStop(0, "rgba(139, 92, 246, 0.35)");
+                visGrad.addColorStop(0.5, "rgba(16, 185, 129, 0.35)");
+                visGrad.addColorStop(1, "rgba(244, 63, 94, 0.35)");
+                ctx.fillStyle = visGrad;
+                ctx.fillRect(visX1, gy + padT, visX2 - visX1, plotH);
+
+                // Kurva distribusi spektral Planck (dinormalisasi ke puncak T = 6500 K)
+                const lamPeakNm = (2.898e-3 / s6B.radT) * 1e9;
+                const heightFactor = (s6B.radT / 6500) ** 1.35 * s6B.radE;
+
+                ctx.strokeStyle = glowCol; ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                for (let i = 1; i <= 120; i++) {
+                    const lamNm = (i / 120) * 3000;
+                    const ratio = lamPeakNm / lamNm;
+                    // Bentuk kurva Planck ternormalisasi
+                    const val = (ratio ** 3) * Math.exp(3 * (1 - ratio)) * heightFactor;
+                    const px = gx + padL + (lamNm / 3000) * plotW;
+                    const py = gy + padT + plotH - Math.min(0.95, val) * plotH;
+                    if (i === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+                ctx.fillText("UV", gx + padL + 4, gy + padT + plotH + 14);
+                ctx.fillText("Tampak", visX1 - 4, gy + padT + plotH + 14);
+                ctx.fillText("Inframerah (3000 nm)", gx + padL + plotW - 102, gy + padT + plotH + 14);
+            }
+        }
+
+        // =========================================================================
+        // MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastTime = 0;
+
+        function animate(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            if (app.tab === '6A') {
+                update6A(dt);
+                draw6A();
+            } else {
+                update6B(dt);
+                draw6B();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            resizeAllCanvases();
+            update6ATelemetry();
+            update6BTelemetry();
+            renderMath();
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 4 — Fluida Statis & Dinamis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk Rumus Matematika -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            background: #0284c7;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .slider-rose::-webkit-slider-thumb { background: #e11d48 !important; }
+        .slider-emerald::-webkit-slider-thumb { background: #059669 !important; }
+        .slider-amber::-webkit-slider-thumb { background: #d97706 !important; }
+        .slider-purple::-webkit-slider-thumb { background: #7c3aed !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama -->
+    <header class="bg-gradient-to-r from-slate-900 via-cyan-950 to-blue-950 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-cyan-500/20 border border-cyan-400/30 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">Laboratorium Fisika Virtual</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Bab 4: Mekanika Fluida</h1>
+                </div>
+            </div>
+
+            <!-- 2 Tab Utama: Fluida Statis & Fluida Dinamis -->
+            <nav class="flex bg-slate-800/85 p-1.5 rounded-xl border border-slate-700/80 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn flex-1 lg:flex-none px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-cyan-600 text-white shadow-sm whitespace-nowrap">
+                    Simulasi 4A — Fluida Statis
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex-1 lg:flex-none px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    Simulasi 4B — Fluida Dinamis
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: SIMULASI 4A — FLUIDA STATIS                                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-1" class="tab-content space-y-6">
+            <!-- Sub-Mode Selector 4A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSub4A('hydro')" id="s4a-btn-hydro" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-cyan-600 text-white shadow-sm transition-all">
+                    4A-1. Tekanan Hidrostatis ($P_h = \rho g h$)
+                </button>
+                <button onclick="setSub4A('archimedes')" id="s4a-btn-archimedes" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    4A-2. Hukum Archimedes (Apung, Melayang, Tenggelam)
+                </button>
+                <button onclick="setSub4A('capvisc')" id="s4a-btn-capvisc" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    4A-3. Tegangan Permukaan & Viskositas (Stokes)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Kanvas 4A -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                            <h2 id="s4a-title" class="font-bold text-slate-800 text-sm sm:text-base">Tangki Tekanan Hidrostatis (Geser Sensor Tekanan Secara Vertikal)</h2>
+                        </div>
+                        <span id="s4a-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200">
+                            Air Tawar ($\rho = 1000\text{ kg/m}^3$)
+                        </span>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[430px] bg-slate-900" id="canvas-container-1">
+                        <canvas id="canvas-1"></canvas>
+                    </div>
+
+                    <!-- Readout Real-Time Dinamis 4A -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-700 bg-slate-900 text-white p-3 text-center border-t border-slate-800">
+                        <div class="p-1">
+                            <div id="s4a-lbl-1" class="text-[11px] text-slate-400">Kedalaman Sensor ($h$)</div>
+                            <div id="s4a-val-1" class="text-sm sm:text-base font-extrabold text-cyan-400">4.00 m</div>
+                        </div>
+                        <div class="p-1">
+                            <div id="s4a-lbl-2" class="text-[11px] text-slate-400">Massa Jenis ($\rho$)</div>
+                            <div id="s4a-val-2" class="text-sm sm:text-base font-extrabold text-emerald-400">1000 kg/m³</div>
+                        </div>
+                        <div class="p-1">
+                            <div id="s4a-lbl-3" class="text-[11px] text-slate-400">Tekanan Hidrostatis ($P_h$)</div>
+                            <div id="s4a-val-3" class="text-sm sm:text-base font-extrabold text-amber-400">39.20 kPa</div>
+                        </div>
+                        <div class="p-1">
+                            <div id="s4a-lbl-4" class="text-[11px] text-slate-400">Tekanan Mutlak ($P$)</div>
+                            <div id="s4a-val-4" class="text-sm sm:text-base font-extrabold text-rose-400">140.50 kPa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol 4A -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+                    <!-- KONTROL 4A-1: TEKANAN HIDROSTATIS -->
+                    <div id="ctrl-4a-hydro" class="space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Parameter Tekanan Hidrostatis</h3>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1.5">Pilih Jenis Fluida ($\rho$)</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setHydroFluid('water', 1000, 'Air Tawar')" id="hf-water" class="py-1.5 px-2 text-xs font-bold rounded-lg bg-cyan-600 text-white">Air Tawar (1000)</button>
+                                <button onclick="setHydroFluid('seawater', 1030, 'Air Laut')" id="hf-seawater" class="py-1.5 px-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Air Laut (1030)</button>
+                                <button onclick="setHydroFluid('oil', 800, 'Minyak')" id="hf-oil" class="py-1.5 px-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Minyak (800)</button>
+                                <button onclick="setHydroFluid('mercury', 13600, 'Raksa (Hg)')" id="hf-mercury" class="py-1.5 px-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Raksa (13600)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Kedalaman Sensor ($h$ dari permukaan)</label>
+                                <span id="hy-h-val" class="font-bold text-cyan-600">4.0 m</span>
+                            </div>
+                            <input type="range" id="hy-h" min="0" max="10" step="0.1" value="4.0" class="w-full">
+                            <p class="text-[11px] text-slate-400 mt-1">💡 Anda juga dapat menggeser (drag) probe sensor langsung di dalam tangki.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-800">
+                                <input type="checkbox" id="hy-atm" checked class="w-4 h-4 rounded text-cyan-600">
+                                <span>Sertakan Tekanan Atmosfer ($P_0 = 101.3\text{ kPa}$)</span>
+                            </label>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                Tekanan hidrostatis bekerja <strong>ke segala arah</strong> sama besar pada kedalaman yang sama ($P_h = \rho g h$), tidak bergantung pada bentuk wadah (Paradoks Hidrostatis).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 4A-2: HUKUM ARCHIMEDES -->
+                    <div id="ctrl-4a-archimedes" class="hidden space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Parameter Gaya Apung Archimedes</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-rose-700">Massa Jenis Benda ($\rho_{\text{benda}}$)</label>
+                                <span id="ar-rhob-val" class="font-bold text-rose-600">600 kg/m³</span>
+                            </div>
+                            <input type="range" id="ar-rhob" min="200" max="2500" step="50" value="600" class="w-full slider-rose">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="setArchPreset(500)" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 rounded">Kayu (500)</button>
+                                <button onclick="setArchPreset(1000)" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 rounded">Melayang (1000)</button>
+                                <button onclick="setArchPreset(2200)" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 rounded">Batu (2200)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-cyan-700">Massa Jenis Fluida ($\rho_{\text{fluida}}$)</label>
+                                <span id="ar-rhof-val" class="font-bold text-cyan-600">1000 kg/m³</span>
+                            </div>
+                            <input type="range" id="ar-rhof" min="600" max="1500" step="50" value="1000" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Volume Total Benda ($V_{\text{benda}}$)</label>
+                                <span id="ar-vol-val" class="font-bold text-indigo-600">0.050 m³ (50 L)</span>
+                            </div>
+                            <input type="range" id="ar-vol" min="0.01" max="0.10" step="0.005" value="0.05" class="w-full slider-purple">
+                        </div>
+
+                        <div class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1">
+                            <div class="flex justify-between"><span class="text-slate-300">Volume Tercelup ($V_{\text{celup}}$):</span><strong id="ar-vsub-text" class="text-cyan-300">0.030 m³ (60%)</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-300">Berat Benda di Udara ($W$):</span><strong id="ar-w-text" class="text-rose-400">294.0 N</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-300">Gaya Apung ($F_a = \rho_f g V_{\text{celup}}$):</span><strong id="ar-fa-text" class="text-emerald-400">294.0 N</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 4A-3: TEGANGAN PERMUKAAN & VISKOSITAS -->
+                    <div id="ctrl-4a-capvisc" class="hidden space-y-3">
+                        <div class="flex bg-slate-100 p-1 rounded-xl">
+                            <button onclick="setSubCapVisc('capillary')" id="cv-mode-cap" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-cyan-700 shadow-sm">Kapilaritas ($\gamma$)</button>
+                            <button onclick="setSubCapVisc('stokes')" id="cv-mode-stokes" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600">Viskositas (Stokes)</button>
+                        </div>
+
+                        <!-- Kontrol Kapilaritas -->
+                        <div id="cv-box-cap" class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Jari-jari Pipa Kapiler ($r$)</label>
+                                    <span id="cap-r-val" class="font-bold text-cyan-600">0.50 mm</span>
+                                </div>
+                                <input type="range" id="cap-r" min="0.2" max="1.5" step="0.05" value="0.5" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Tegangan Permukaan ($\gamma$)</label>
+                                    <span id="cap-gamma-val" class="font-bold text-emerald-600">0.073 N/m</span>
+                                </div>
+                                <input type="range" id="cap-gamma" min="0.02" max="0.50" step="0.005" value="0.073" class="w-full slider-emerald">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Sudut Kontak ($\theta$)</label>
+                                    <span id="cap-theta-val" class="font-bold text-amber-600">20° (Meniskus Cekung)</span>
+                                </div>
+                                <input type="range" id="cap-theta" min="0" max="150" step="5" value="20" class="w-full slider-amber">
+                                <div class="flex gap-1.5 mt-1.5">
+                                    <button onclick="setCapPreset('water')" class="flex-1 py-1 text-[11px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-200 rounded">Air ($\theta=20^\circ$, Naik)</button>
+                                    <button onclick="setCapPreset('mercury')" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200 rounded">Raksa ($\theta=140^\circ$, Turun)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Viskositas Hukum Stokes -->
+                        <div id="cv-box-stokes" class="hidden space-y-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Fluida Kental ($\eta$ Viskositas)</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="setStokesFluid('water', 0.001, 1000)" id="st-f-water" class="py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700">Air (0.001)</button>
+                                    <button onclick="setStokesFluid('oil', 0.25, 900)" id="st-f-oil" class="py-1.5 text-[11px] font-bold rounded-lg bg-cyan-600 text-white">Oli (0.25)</button>
+                                    <button onclick="setStokesFluid('glycerin', 1.40, 1260)" id="st-f-glycerin" class="py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700">Gliserin (1.4)</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <label class="font-medium text-slate-700">Radius Bola ($r$)</label>
+                                        <span id="st-r-val" class="font-bold text-cyan-600">5.0 mm</span>
+                                    </div>
+                                    <input type="range" id="st-r" min="2" max="10" step="0.5" value="5" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <label class="font-medium text-slate-700">$\rho_{\text{bola}}$</label>
+                                        <span id="st-rhob-val" class="font-bold text-rose-600">2700 kg/m³</span>
+                                    </div>
+                                    <input type="range" id="st-rhob" min="1500" max="7800" step="300" value="2700" class="w-full slider-rose">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="st-play-btn" onclick="togglePlayStokes()" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-sm">▶ Jatuhkan Bola</button>
+                                <button onclick="resetStokes()" class="py-2 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs">↺ Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi & Rumus Ringkas 4A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-cyan-50/70 border border-cyan-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-cyan-900 text-sm mb-1">1. Tekanan Hidrostatis & Pascal</h3>
+                    <p class="text-xs text-slate-600 mb-2">Tekanan akibat berat zat cair diam pada kedalaman $h$ dari permukaan terbuka.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-cyan-100">
+                        $$P_h = \rho g h \quad | \quad P_{\text{mutlak}} = P_0 + \rho g h$$
+                    </div>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-emerald-900 text-sm mb-1">2. Hukum Archimedes</h3>
+                    <p class="text-xs text-slate-600 mb-2">Gaya ke atas sebesar berat fluida yang dipindahkan oleh bagian benda yang tercelup.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-emerald-100">
+                        $$F_a = \rho_{\text{fluida}} \cdot g \cdot V_{\text{celup}}$$
+                    </div>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-amber-900 text-sm mb-1">3. Kapilaritas & Hukum Stokes</h3>
+                    <p class="text-xs text-slate-600 mb-2">Kenaikan pipa kapiler akibat tegangan permukaan $\gamma$, dan gaya hambat viskositas $\eta$.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-amber-100 space-y-1">
+                        <div>$h = \frac{2\gamma \cos\theta}{\rho g r}$</div>
+                        <div>$F_s = 6\pi \eta r v \implies v_T = \frac{2 r^2 g (\rho_b - \rho_f)}{9\eta}$</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SIMULASI 4B — FLUIDA DINAMIS (KONTINUITAS & BERNOULLI)         -->
+        <!-- ===================================================================== -->
+        <section id="tab-content-2" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Area Kanvas Pipa Venturi & Manometer -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <h2 class="font-bold text-slate-800 text-sm sm:text-base">Pipa Venturi & Tabung Manometer (Kontinuitas & Prinsip Bernoulli)</h2>
+                        <span id="ber-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            Aliran Tunak Ideal ($v_2 > v_1 \implies P_2 < P_1$)
+                        </span>
+                    </div>
+
+                    <div class="relative w-full h-80 sm:h-[430px] bg-slate-900" id="canvas-container-2">
+                        <canvas id="canvas-2"></canvas>
+                    </div>
+
+                    <!-- Readout Real-Time Fluida Dinamis -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-700 bg-slate-900 text-white p-3 text-center border-t border-slate-800">
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Debit Aliran ($Q = A_1 v_1$)</div>
+                            <div id="ber-read-q" class="text-sm sm:text-base font-extrabold text-cyan-400">6.00 L/s</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Laju Penampang 2 ($v_2$)</div>
+                            <div id="ber-read-v2" class="text-sm sm:text-base font-extrabold text-amber-400">6.00 m/s</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Tekanan Penampang 2 ($P_2$)</div>
+                            <div id="ber-read-p2" class="text-sm sm:text-base font-extrabold text-emerald-400">134.0 kPa</div>
+                        </div>
+                        <div class="p-1">
+                            <div class="text-[11px] text-slate-400">Beda Tekanan ($\Delta P = P_1 - P_2$)</div>
+                            <div id="ber-read-dp" class="text-sm sm:text-base font-extrabold text-rose-400">16.0 kPa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol 4B -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between space-y-3.5">
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-1.5 text-sm">Parameter Geometri & Aliran Pipa</h3>
+
+                        <!-- Pilih Jenis Fluida -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Fluida Mengalir ($\rho$)</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="setBerFluid('water', 1000)" id="bf-water" class="py-1.5 text-xs font-bold rounded-lg bg-cyan-600 text-white">Air (1000)</button>
+                                <button onclick="setBerFluid('gasoline', 700)" id="bf-gasoline" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Bensin (700)</button>
+                                <button onclick="setBerFluid('blood', 1060)" id="bf-blood" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Darah (1060)</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-cyan-700">Luas $A_1$ (Lebar)</label>
+                                    <span id="ber-a1-val" class="font-bold text-cyan-700">30 cm²</span>
+                                </div>
+                                <input type="range" id="ber-a1" min="15" max="50" step="1" value="30" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-amber-700">Luas $A_2$ (Sempit)</label>
+                                    <span id="ber-a2-val" class="font-bold text-amber-700">10 cm²</span>
+                                </div>
+                                <input type="range" id="ber-a2" min="5" max="30" step="1" value="10" class="w-full slider-amber">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Laju Masuk $v_1$</label>
+                                    <span id="ber-v1-val" class="font-bold text-blue-600">2.0 m/s</span>
+                                </div>
+                                <input type="range" id="ber-v1" min="0.5" max="5.0" step="0.1" value="2.0" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Tekanan $P_1$</label>
+                                    <span id="ber-p1-val" class="font-bold text-emerald-600">150 kPa</span>
+                                </div>
+                                <input type="range" id="ber-p1" min="110" max="250" step="5" value="150" class="w-full slider-emerald">
+                            </div>
+                        </div>
+
+                        <!-- Ketinggian Penampang 2 (h2) -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-purple-700">Ketinggian Penampang 2 ($h_2$, dengan $h_1 = 0$)</label>
+                                <span id="ber-h2-val" class="font-bold text-purple-600">0.0 m (Horizontal)</span>
+                            </div>
+                            <input type="range" id="ber-h2" min="0" max="3.0" step="0.2" value="0" class="w-full slider-purple">
+                        </div>
+
+                        <!-- Neraca Energi Bernoulli -->
+                        <div class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1">
+                            <div class="font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-1">Neraca Energi Bernoulli ($P + \frac{1}{2}\rho v^2 + \rho g h$)</div>
+                            <div class="flex justify-between"><span class="text-cyan-300">Energi Kinetik 1 ($\frac{1}{2}\rho v_1^2$):</span><strong id="ber-ek1">2.00 kPa</strong></div>
+                            <div class="flex justify-between"><span class="text-amber-300">Energi Kinetik 2 ($\frac{1}{2}\rho v_2^2$):</span><strong id="ber-ek2">18.00 kPa</strong></div>
+                            <div class="flex justify-between border-t border-slate-800 pt-1"><span class="text-emerald-300">Total Konstan ($E_{\text{tot}}$):</span><strong id="ber-etot">152.00 kPa</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Play/Pause & Reset -->
+                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+                        <button id="ber-play-btn" onclick="togglePlayBer()" class="py-2.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-sm shadow-sm">⏸ Jeda Aliran</button>
+                        <button onclick="resetBer()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm">↺ Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi & Rumus Ringkas 4B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-cyan-50/70 border border-cyan-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-cyan-900 text-sm mb-1.5">1. Persamaan Kontinuitas (Kekekalan Massa Fluida)</h3>
+                    <p class="text-xs text-slate-600 mb-2 leading-relaxed">
+                        Pada fluida tak termampatkan (inkompresibel), debit aliran ($Q$) di setiap penampang pipa adalah konstan. Saat pipa menyempit ($A_2 < A_1$), kelajuan fluida meningkat ($v_2 > v_1$).
+                    </p>
+                    <div class="text-xs bg-white p-2.5 rounded-lg border border-cyan-100">
+                        $$Q = A_1 v_1 = A_2 v_2 = \text{konstan}$$
+                    </div>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-emerald-900 text-sm mb-1.5">2. Prinsip Bernoulli (Kekekalan Energi Fluida)</h3>
+                    <p class="text-xs text-slate-600 mb-2 leading-relaxed">
+                        Jumlah tekanan, energi kinetik per satuan volume, dan energi potensial gravitasi per satuan volume bernilai konstan sepanjang garis arus. Kelajuan tinggi menyebabkan tekanan turun!
+                    </p>
+                    <div class="text-xs bg-white p-2.5 rounded-lg border border-emerald-100">
+                        $$P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g h_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho g h_2$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 4: Fluida Statis & Fluida Dinamis
+    </footer>
+
+    <script>
+        // =========================================================================
+        // MANAJEMEN TAB & HIGH-DPI CANVAS
+        // =========================================================================
+        let activeTab = 1;
+        const dims = {
+            1: { width: 640, height: 420 },
+            2: { width: 640, height: 420 }
+        };
+
+        function switchTab(idx) {
+            activeTab = idx;
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                if (i + 1 === idx) {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-cyan-600 text-white shadow-sm whitespace-nowrap";
+                } else {
+                    btn.className = "tab-btn flex-1 lg:flex-none px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach((sec, i) => {
+                if (i + 1 === idx) sec.classList.remove('hidden');
+                else sec.classList.add('hidden');
+            });
+
+            resizeAllCanvases();
+        }
+
+        function resizeAllCanvases() {
+            [1, 2].forEach(idx => {
+                const canvas = document.getElementById(`canvas-${idx}`);
+                const container = document.getElementById(`canvas-container-${idx}`);
+                if (!canvas || !container) return;
+                const rect = container.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                dims[idx] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        // Utilitas menggambar vektor panah tajam berlabel pill kontras
+        function drawVector(ctx, x1, y1, x2, y2, color, width = 3, label = "", offset = { x: 0, y: -12 }) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 3) return;
+
+            const angle = Math.atan2(dy, dx);
+            const head = Math.min(11, len * 0.38);
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = "round";
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2 - head * 0.75 * Math.cos(angle), y2 - head * 0.75 * Math.sin(angle));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+
+            if (label) {
+                ctx.font = "bold 11px Inter, sans-serif";
+                const tw = ctx.measureText(label).width;
+                const lx = (x1 + x2) / 2 + offset.x - tw / 2;
+                const ly = (y1 + y2) / 2 + offset.y;
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+                ctx.beginPath();
+                ctx.roundRect(lx - 4, ly - 11, tw + 8, 15, 4);
+                ctx.fill();
+
+                ctx.fillStyle = color;
+                ctx.fillText(label, lx, ly);
+            }
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // TAB 1: SIMULASI 4A — FLUIDA STATIS
+        // =========================================================================
+        const s4A = {
+            sub: 'hydro', // 'hydro' | 'archimedes' | 'capvisc'
+            g: 9.8,
+            // 4A-1: Hydrostatic
+            hyFluid: 'water', hyRho: 1000, hyFluidName: 'Air Tawar', hyDepth: 4.0, hyAtm: true, hyDragging: false,
+            // 4A-2: Archimedes
+            arRhoB: 600, arRhoF: 1000, arVol: 0.05, arBlockY: 0, arBlockVy: 0,
+            // 4A-3: Capillarity & Stokes
+            cvMode: 'capillary', // 'capillary' | 'stokes'
+            capR: 0.5, capGamma: 0.073, capTheta: 20, capRho: 1000,
+            stFluid: 'oil', stEta: 0.25, stRhoF: 900, stR: 5.0, stRhoB: 2700,
+            stPlaying: false, stY: 0, stV: 0, stT: 0, stHistory: []
+        };
+
+        function setSub4A(mode) {
+            s4A.sub = mode;
+            ['hydro', 'archimedes', 'capvisc'].forEach(m => {
+                const btn = document.getElementById(`s4a-btn-${m}`);
+                const ctrl = document.getElementById(`ctrl-4a-${m}`);
+                if (m === mode) {
+                    btn.className = "flex-1 min-w-[190px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-cyan-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[190px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+
+            if (mode === 'hydro') {
+                document.getElementById('s4a-title').textContent = "Tangki Tekanan Hidrostatis (Geser Sensor Tekanan Secara Vertikal)";
+                updateHydroReadouts();
+            } else if (mode === 'archimedes') {
+                document.getElementById('s4a-title').textContent = "Bejana Hukum Archimedes (Mengapung, Melayang & Tenggelam)";
+                updateArchimedesReadouts();
+            } else {
+                setSubCapVisc(s4A.cvMode);
+            }
+        }
+
+        // --- 4A-1: Tekanan Hidrostatis ---
+        function setHydroFluid(key, rho, name) {
+            s4A.hyFluid = key;
+            s4A.hyRho = rho;
+            s4A.hyFluidName = name;
+            ['water', 'seawater', 'oil', 'mercury'].forEach(k => {
+                document.getElementById(`hf-${k}`).className = k === key
+                    ? "py-1.5 px-2 text-xs font-bold rounded-lg bg-cyan-600 text-white"
+                    : "py-1.5 px-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            });
+            updateHydroReadouts();
+        }
+
+        document.getElementById('hy-h').addEventListener('input', (e) => {
+            s4A.hyDepth = parseFloat(e.target.value);
+            updateHydroReadouts();
+        });
+        document.getElementById('hy-atm').addEventListener('change', (e) => {
+            s4A.hyAtm = e.target.checked;
+            updateHydroReadouts();
+        });
+
+        function updateHydroReadouts() {
+            document.getElementById('hy-h-val').textContent = `${s4A.hyDepth.toFixed(1)} m`;
+            document.getElementById('s4a-badge').textContent = `${s4A.hyFluidName} (ρ = ${s4A.hyRho} kg/m³)`;
+
+            const p0 = s4A.hyAtm ? 101.3 : 0; // kPa
+            const ph = (s4A.hyRho * s4A.g * s4A.hyDepth) / 1000; // kPa
+            const pTot = p0 + ph;
+
+            document.getElementById('s4a-lbl-1').textContent = "Kedalaman Sensor (h)";
+            document.getElementById('s4a-val-1').textContent = `${s4A.hyDepth.toFixed(2)} m`;
+            document.getElementById('s4a-lbl-2').textContent = "Massa Jenis (ρ)";
+            document.getElementById('s4a-val-2').textContent = `${s4A.hyRho} kg/m³`;
+            document.getElementById('s4a-lbl-3').textContent = "Tekanan Hidrostatis (Ph)";
+            document.getElementById('s4a-val-3').textContent = `${ph.toFixed(2)} kPa`;
+            document.getElementById('s4a-lbl-4').textContent = s4A.hyAtm ? "Tekanan Mutlak (P0 + Ph)" : "Tekanan Gauge (Ph)";
+            document.getElementById('s4a-val-4').textContent = `${pTot.toFixed(2)} kPa`;
+        }
+
+        // Interaksi Drag Sensor Kedalaman di Canvas 1
+        const canvas1 = document.getElementById('canvas-1');
+        function handlePointer4A(clientY, isStart = false) {
+            if (activeTab !== 1 || s4A.sub !== 'hydro') return;
+            const rect = canvas1.getBoundingClientRect();
+            const py = clientY - rect.top;
+            const h = dims[1].height;
+            const surfY = 65;
+            const botY = h - 42;
+
+            if (isStart) {
+                const probeY = surfY + (s4A.hyDepth / 10) * (botY - surfY);
+                if (Math.abs(py - probeY) <= 32) s4A.hyDragging = true;
+            }
+            if (s4A.hyDragging) {
+                const ratio = Math.max(0, Math.min(1, (py - surfY) / (botY - surfY)));
+                s4A.hyDepth = Math.round(ratio * 100) / 10;
+                document.getElementById('hy-h').value = s4A.hyDepth;
+                updateHydroReadouts();
+            }
+        }
+        canvas1.addEventListener('mousedown', (e) => handlePointer4A(e.clientY, true));
+        window.addEventListener('mousemove', (e) => { if (s4A.hyDragging) handlePointer4A(e.clientY); });
+        window.addEventListener('mouseup', () => { s4A.hyDragging = false; });
+        canvas1.addEventListener('touchstart', (e) => { if (e.touches.length) handlePointer4A(e.touches[0].clientY, true); }, { passive: true });
+        canvas1.addEventListener('touchmove', (e) => { if (s4A.hyDragging && e.touches.length) handlePointer4A(e.touches[0].clientY); }, { passive: true });
+        window.addEventListener('touchend', () => { s4A.hyDragging = false; });
+
+        // --- 4A-2: Hukum Archimedes ---
+        ['ar-rhob', 'ar-rhof', 'ar-vol'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s4A.arRhoB = parseFloat(document.getElementById('ar-rhob').value);
+                s4A.arRhoF = parseFloat(document.getElementById('ar-rhof').value);
+                s4A.arVol = parseFloat(document.getElementById('ar-vol').value);
+                updateArchimedesReadouts();
+            });
+        });
+
+        function setArchPreset(rhoB) {
+            s4A.arRhoB = rhoB;
+            document.getElementById('ar-rhob').value = rhoB;
+            updateArchimedesReadouts();
+        }
+
+        function updateArchimedesReadouts() {
+            document.getElementById('ar-rhob-val').textContent = `${s4A.arRhoB} kg/m³`;
+            document.getElementById('ar-rhof-val').textContent = `${s4A.arRhoF} kg/m³`;
+            document.getElementById('ar-vol-val').textContent = `${s4A.arVol.toFixed(3)} m³ (${Math.round(s4A.arVol * 1000)} L)`;
+
+            const W = s4A.arRhoB * s4A.arVol * s4A.g;
+            const fracSub = Math.min(1, s4A.arRhoB / s4A.arRhoF);
+            const vSub = s4A.arVol * fracSub;
+            const Fa = s4A.arRhoF * s4A.g * vSub;
+            const wSemu = Math.max(0, W - Fa);
+
+            document.getElementById('ar-vsub-text').textContent = `${vSub.toFixed(3)} m³ (${(fracSub * 100).toFixed(0)}%)`;
+            document.getElementById('ar-w-text').textContent = `${W.toFixed(1)} N`;
+            document.getElementById('ar-fa-text').textContent = `${Fa.toFixed(1)} N`;
+
+            const badge = document.getElementById('s4a-badge');
+            if (s4A.arRhoB < s4A.arRhoF) {
+                badge.textContent = "MENGAPUNG (ρ_benda < ρ_fluida)";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+            } else if (s4A.arRhoB === s4A.arRhoF) {
+                badge.textContent = "MELAYANG (ρ_benda = ρ_fluida)";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200";
+            } else {
+                badge.textContent = "TENGGELAM (ρ_benda > ρ_fluida)";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200";
+            }
+
+            document.getElementById('s4a-lbl-1').textContent = "Gaya Berat (W)";
+            document.getElementById('s4a-val-1').textContent = `${W.toFixed(1)} N`;
+            document.getElementById('s4a-lbl-2').textContent = "Gaya Apung (Fa)";
+            document.getElementById('s4a-val-2').textContent = `${Fa.toFixed(1)} N`;
+            document.getElementById('s4a-lbl-3').textContent = "Volume Tercelup";
+            document.getElementById('s4a-val-3').textContent = `${(fracSub * 100).toFixed(0)}% (${(vSub * 1000).toFixed(1)} L)`;
+            document.getElementById('s4a-lbl-4').textContent = "Berat Semu di Fluida";
+            document.getElementById('s4a-val-4').textContent = `${wSemu.toFixed(1)} N`;
+        }
+
+        // --- 4A-3: Kapilaritas & Viskositas ---
+        function setSubCapVisc(mode) {
+            s4A.cvMode = mode;
+            document.getElementById('cv-mode-cap').className = mode === 'capillary' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-cyan-700 shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('cv-mode-stokes').className = mode === 'stokes' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-cyan-700 shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+
+            if (mode === 'capillary') {
+                document.getElementById('cv-box-cap').classList.remove('hidden');
+                document.getElementById('cv-box-stokes').classList.add('hidden');
+                document.getElementById('s4a-title').textContent = "Gejala Kapilaritas & Tegangan Permukaan pada Pipa Kapiler";
+                updateCapillaryReadouts();
+            } else {
+                document.getElementById('cv-box-stokes').classList.remove('hidden');
+                document.getElementById('cv-box-cap').classList.add('hidden');
+                document.getElementById('s4a-title').textContent = "Viskositas Fluida & Kecepatan Terminal (Hukum Stokes)";
+                resetStokes();
+            }
+        }
+
+        ['cap-r', 'cap-gamma', 'cap-theta'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s4A.capR = parseFloat(document.getElementById('cap-r').value);
+                s4A.capGamma = parseFloat(document.getElementById('cap-gamma').value);
+                s4A.capTheta = parseFloat(document.getElementById('cap-theta').value);
+                s4A.capRho = s4A.capTheta > 90 ? 13600 : 1000;
+                updateCapillaryReadouts();
+            });
+        });
+
+        function setCapPreset(type) {
+            if (type === 'water') {
+                s4A.capR = 0.5; s4A.capGamma = 0.073; s4A.capTheta = 20; s4A.capRho = 1000;
+            } else {
+                s4A.capR = 0.5; s4A.capGamma = 0.485; s4A.capTheta = 140; s4A.capRho = 13600;
+            }
+            document.getElementById('cap-r').value = s4A.capR;
+            document.getElementById('cap-gamma').value = s4A.capGamma;
+            document.getElementById('cap-theta').value = s4A.capTheta;
+            updateCapillaryReadouts();
+        }
+
+        function updateCapillaryReadouts() {
+            const rad = (s4A.capTheta * Math.PI) / 180;
+            const rMeters = s4A.capR / 1000;
+            // h = (2 * gamma * cos(theta)) / (rho * g * r) dalam meter -> ubah ke mm
+            const hMeters = (2 * s4A.capGamma * Math.cos(rad)) / (s4A.capRho * s4A.g * rMeters);
+            const hMm = hMeters * 1000;
+
+            const menType = s4A.capTheta < 90 ? "Meniskus Cekung (Naik)" : (s4A.capTheta > 90 ? "Meniskus Cembung (Turun)" : "Datar");
+            document.getElementById('cap-r-val').textContent = `${s4A.capR.toFixed(2)} mm`;
+            document.getElementById('cap-gamma-val').textContent = `${s4A.capGamma.toFixed(3)} N/m`;
+            document.getElementById('cap-theta-val').textContent = `${s4A.capTheta}° (${menType})`;
+
+            document.getElementById('s4a-badge').textContent = menType;
+            document.getElementById('s4a-lbl-1').textContent = "Jari-jari Pipa (r)";
+            document.getElementById('s4a-val-1').textContent = `${s4A.capR.toFixed(2)} mm`;
+            document.getElementById('s4a-lbl-2').textContent = "Tegangan Permukaan (γ)";
+            document.getElementById('s4a-val-2').textContent = `${s4A.capGamma.toFixed(3)} N/m`;
+            document.getElementById('s4a-lbl-3').textContent = "Sudut Kontak (θ)";
+            document.getElementById('s4a-val-3').textContent = `${s4A.capTheta}°`;
+            document.getElementById('s4a-lbl-4').textContent = "Kenaikan/Penurunan (h)";
+            document.getElementById('s4a-val-4').textContent = `${hMm >= 0 ? '+' : ''}${hMm.toFixed(2)} mm`;
+            return hMm;
+        }
+
+        function setStokesFluid(key, eta, rhoF) {
+            s4A.stFluid = key; s4A.stEta = eta; s4A.stRhoF = rhoF;
+            ['water', 'oil', 'glycerin'].forEach(k => {
+                document.getElementById(`st-f-${k}`).className = k === key
+                    ? "py-1.5 text-[11px] font-bold rounded-lg bg-cyan-600 text-white"
+                    : "py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700";
+            });
+            resetStokes();
+        }
+
+        ['st-r', 'st-rhob'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s4A.stR = parseFloat(document.getElementById('st-r').value);
+                s4A.stRhoB = parseFloat(document.getElementById('st-rhob').value);
+                document.getElementById('st-r-val').textContent = `${s4A.stR.toFixed(1)} mm`;
+                document.getElementById('st-rhob-val').textContent = `${s4A.stRhoB} kg/m³`;
+                resetStokes();
+            });
+        });
+
+        function getStokesTerminalVel() {
+            const rM = s4A.stR / 1000;
+            return (2 * (rM ** 2) * s4A.g * (s4A.stRhoB - s4A.stRhoF)) / (9 * s4A.stEta);
+        }
+
+        function togglePlayStokes() {
+            s4A.stPlaying = !s4A.stPlaying;
+            document.getElementById('st-play-btn').textContent = s4A.stPlaying ? "⏸ Jeda" : "▶ Jatuhkan Bola";
+        }
+
+        function resetStokes() {
+            s4A.stPlaying = false;
+            s4A.stY = 0; s4A.stV = 0; s4A.stT = 0;
+            s4A.stHistory = [{ t: 0, v: 0 }];
+            document.getElementById('st-play-btn').textContent = "▶ Jatuhkan Bola";
+            const vT = getStokesTerminalVel();
+            document.getElementById('s4a-badge').textContent = `Kecepatan Terminal vT = ${vT.toFixed(3)} m/s`;
+            document.getElementById('s4a-lbl-1').textContent = "Viskositas Fluida (η)";
+            document.getElementById('s4a-val-1').textContent = `${s4A.stEta.toFixed(3)} Pa·s`;
+            document.getElementById('s4a-lbl-2').textContent = "Kecepatan Sesaat (v)";
+            document.getElementById('s4a-val-2').textContent = "0.000 m/s";
+            document.getElementById('s4a-lbl-3').textContent = "Kecepatan Terminal (vT)";
+            document.getElementById('s4a-val-3').textContent = `${vT.toFixed(3)} m/s`;
+            document.getElementById('s4a-lbl-4').textContent = "Gaya Stokes (Fs)";
+            document.getElementById('s4a-val-4').textContent = "0.000 N";
+        }
+
+        function updatePart4A(dt) {
+            if (s4A.sub === 'archimedes') {
+                // Animasi pegas lembut menuju posisi setimbang Archimedes
+                const targetFrac = Math.min(1.0, s4A.arRhoB / s4A.arRhoF);
+                const targetY = s4A.arRhoB > s4A.arRhoF ? 1.35 : targetFrac; // >1 artinya tenggelam di dasar bejana
+                const force = (targetY - s4A.arBlockY) * 28 - s4A.arBlockVy * 7;
+                s4A.arBlockVy += force * dt;
+                s4A.arBlockY += s4A.arBlockVy * dt;
+            } else if (s4A.sub === 'capvisc' && s4A.cvMode === 'stokes' && s4A.stPlaying) {
+                const rM = s4A.stR / 1000;
+                const vol = (4 / 3) * Math.PI * (rM ** 3);
+                const mass = s4A.stRhoB * vol;
+                const W = mass * s4A.g;
+                const Fa = s4A.stRhoF * vol * s4A.g;
+
+                // Sub-stepping agar stabil untuk viskositas tinggi (Gliserin/Oli)
+                const subSteps = 8;
+                const subDt = dt / subSteps;
+                let Fs = 0;
+                for (let i = 0; i < subSteps; i++) {
+                    Fs = 6 * Math.PI * s4A.stEta * rM * s4A.stV;
+                    const acc = (W - Fa - Fs) / mass;
+                    s4A.stV = Math.max(0, s4A.stV + acc * subDt);
+                    s4A.stY += s4A.stV * subDt;
+                    s4A.stT += subDt;
+                }
+
+                if (s4A.stHistory.length === 0 || s4A.stT - s4A.stHistory[s4A.stHistory.length - 1].t >= 0.03) {
+                    s4A.stHistory.push({ t: s4A.stT, v: s4A.stV });
+                }
+
+                document.getElementById('s4a-val-2').textContent = `${s4A.stV.toFixed(3)} m/s`;
+                document.getElementById('s4a-val-4').textContent = `${Fs.toFixed(4)} N`;
+
+                // Batas tabung 0.8 meter
+                if (s4A.stY >= 0.8) {
+                    s4A.stY = 0.8;
+                    s4A.stPlaying = false;
+                    document.getElementById('st-play-btn').textContent = "▶ Dasar Tabung";
+                }
+            }
+        }
+
+        function drawPart4A() {
+            const ctx = document.getElementById('canvas-1').getContext('2d');
+            const { width: w, height: h } = dims[1];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            if (s4A.sub === 'hydro') {
+                const tankX = w * 0.28, tankW = w * 0.44;
+                const surfY = 65, botY = h - 42;
+                const tankH = botY - surfY;
+
+                // Warna fluida
+                const fluidColors = {
+                    water: "rgba(14, 165, 233, 0.38)",
+                    seawater: "rgba(20, 184, 166, 0.42)",
+                    oil: "rgba(234, 179, 8, 0.35)",
+                    mercury: "rgba(148, 163, 184, 0.65)"
+                };
+                ctx.fillStyle = fluidColors[s4A.hyFluid];
+                ctx.fillRect(tankX, surfY, tankW, tankH);
+
+                // Dinding tangki
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(tankX, surfY - 20); ctx.lineTo(tankX, botY); ctx.lineTo(tankX + tankW, botY); ctx.lineTo(tankX + tankW, surfY - 20);
+                ctx.stroke();
+
+                // Garis permukaan fluida
+                ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(tankX, surfY); ctx.lineTo(tankX + tankW, surfY); ctx.stroke();
+
+                // Skala kedalaman (0 - 10 m) di dinding kiri tangki
+                ctx.fillStyle = "#cbd5e1"; ctx.font = "11px Inter, sans-serif";
+                for (let m = 0; m <= 10; m += 2) {
+                    const y = surfY + (m / 10) * tankH;
+                    ctx.fillRect(tankX - 8, y, 8, 1.5);
+                    ctx.fillText(`${m} m`, tankX - 38, y + 4);
+                }
+
+                // Panah Tekanan Atmosfer P0 di permukaan atas
+                if (s4A.hyAtm) {
+                    [0.25, 0.5, 0.75].forEach(frac => {
+                        drawVector(ctx, tankX + tankW * frac, surfY - 38, tankX + tankW * frac, surfY - 4, "#f43f5e", 2.2, frac === 0.5 ? "P₀ = 101.3 kPa" : "", { x: 0, y: -22 });
+                    });
+                }
+
+                // Sensor Tekanan (Probe) di dalam tangki
+                const probeX = tankX + tankW * 0.5;
+                const probeY = surfY + (s4A.hyDepth / 10) * tankH;
+
+                // Kabel sensor ke atas
+                ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(probeX, probeY); ctx.lineTo(probeX, surfY - 25); ctx.stroke();
+
+                // Lingkaran Probe
+                ctx.fillStyle = "#fbbf24";
+                ctx.beginPath(); ctx.arc(probeX, probeY, 12, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+
+                // Panah tekanan hidrostatis dari 4 arah menekan sensor (semakin dalam semakin panjang)
+                if (s4A.hyDepth > 0.1) {
+                    const arrowLen = 14 + (s4A.hyDepth / 10) * 44;
+                    drawVector(ctx, probeX - 15 - arrowLen, probeY, probeX - 15, probeY, "#38bdf8", 2.5);
+                    drawVector(ctx, probeX + 15 + arrowLen, probeY, probeX + 15, probeY, "#38bdf8", 2.5);
+                    drawVector(ctx, probeX, probeY - 15 - arrowLen, probeX, probeY - 15, "#38bdf8", 2.5);
+                    drawVector(ctx, probeX, probeY + 15 + arrowLen, probeX, probeY + 15, "#38bdf8", 2.5);
+                }
+
+            } else if (s4A.sub === 'archimedes') {
+                const tankX = w * 0.3, tankW = w * 0.4;
+                const botY = h - 42;
+                const baseFluidH = 190;
+                const fracSub = Math.min(1, s4A.arRhoB / s4A.arRhoF);
+                // Kenaikan permukaan air akibat volume tercelup
+                const risePx = (s4A.arVol * fracSub) * 380;
+                const surfY = botY - baseFluidH - risePx;
+
+                // Air di dalam bejana
+                ctx.fillStyle = "rgba(6, 182, 212, 0.38)";
+                ctx.fillRect(tankX, surfY, tankW, botY - surfY);
+
+                // Garis permukaan awal (putus-putus)
+                ctx.save();
+                ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
+                ctx.beginPath(); ctx.moveTo(tankX, botY - baseFluidH); ctx.lineTo(tankX + tankW, botY - baseFluidH); ctx.stroke();
+                ctx.restore();
+
+                // Dinding bejana
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(tankX, 45); ctx.lineTo(tankX, botY); ctx.lineTo(tankX + tankW, botY); ctx.lineTo(tankX + tankW, 45);
+                ctx.stroke();
+
+                // Ukuran balok proporsional dengan Volume
+                const bSize = 46 + (s4A.arVol / 0.1) * 34;
+                const bx = tankX + (tankW - bSize) / 2;
+                // Posisi Y balok berdasarkan arBlockY
+                const maxSinkY = botY - bSize;
+                const floatY = surfY - bSize * (1 - Math.min(1, s4A.arBlockY));
+                const by = s4A.arBlockY > 1 ? Math.min(maxSinkY, surfY + (s4A.arBlockY - 1) * (maxSinkY - surfY)) : floatY;
+
+                // Gambar Balok
+                ctx.fillStyle = s4A.arRhoB > s4A.arRhoF ? "#64748b" : "#d97706";
+                ctx.beginPath(); ctx.roundRect(bx, by, bSize, bSize, 6); ctx.fill();
+                ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`${s4A.arRhoB}`, bx + bSize / 2 - 14, by + bSize / 2 + 4);
+
+                // Vektor Gaya Berat (W) & Gaya Apung (Fa)
+                const W = s4A.arRhoB * s4A.arVol * s4A.g;
+                const Fa = s4A.arRhoF * s4A.g * (s4A.arVol * fracSub);
+                const fScale = 0.08;
+                const cxB = bx + bSize / 2, cyB = by + bSize / 2;
+
+                drawVector(ctx, cxB - 10, cyB, cxB - 10, cyB + Math.min(110, W * fScale), "#f43f5e", 3.2, `W=${W.toFixed(0)}N`, { x: -42, y: 12 });
+                drawVector(ctx, cxB + 10, cyB, cxB + 10, cyB - Math.min(110, Fa * fScale), "#34d399", 3.2, `Fa=${Fa.toFixed(0)}N`, { x: 42, y: -12 });
+
+            } else if (s4A.sub === 'capvisc') {
+                if (s4A.cvMode === 'capillary') {
+                    const cx = w * 0.5, bathTop = h * 0.56, bathBot = h - 35;
+                    const bathW = 240;
+                    const isMercury = s4A.capTheta > 90;
+
+                    // Wadah cairan utama
+                    ctx.fillStyle = isMercury ? "rgba(148, 163, 184, 0.75)" : "rgba(14, 165, 233, 0.42)";
+                    ctx.fillRect(cx - bathW / 2, bathTop, bathW, bathBot - bathTop);
+                    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+                    ctx.strokeRect(cx - bathW / 2, bathTop - 25, bathW, bathBot - bathTop + 25);
+
+                    // Pipa Kapiler di tengah
+                    const tubeW = 14 + s4A.capR * 18;
+                    const hMm = updateCapillaryReadouts();
+                    const pxPerMm = 2.2;
+                    const liquidTopY = Math.max(45, Math.min(bathBot - 15, bathTop - hMm * pxPerMm));
+
+                    // Cairan di dalam pipa kapiler
+                    ctx.fillStyle = isMercury ? "#cbd5e1" : "#38bdf8";
+                    ctx.fillRect(cx - tubeW / 2, liquidTopY, tubeW, bathBot - 10 - liquidTopY);
+
+                    // Kurva Meniskus (Cekung jika theta < 90, Cembung jika theta > 90)
+                    ctx.beginPath();
+                    ctx.moveTo(cx - tubeW / 2, liquidTopY);
+                    const curveOffset = Math.cos((s4A.capTheta * Math.PI) / 180) * 10;
+                    ctx.quadraticCurveTo(cx, liquidTopY + curveOffset, cx + tubeW / 2, liquidTopY);
+                    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+
+                    // Dinding kaca pipa kapiler
+                    ctx.strokeStyle = "rgba(226, 232, 240, 0.85)"; ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(cx - tubeW / 2, 35); ctx.lineTo(cx - tubeW / 2, bathBot - 10);
+                    ctx.moveTo(cx + tubeW / 2, 35); ctx.lineTo(cx + tubeW / 2, bathBot - 10);
+                    ctx.stroke();
+
+                    // Label kenaikan h
+                    ctx.fillStyle = "#fbbf24"; ctx.font = "bold 12px Inter, sans-serif";
+                    ctx.fillText(`h = ${hMm >= 0 ? '+' : ''}${hMm.toFixed(1)} mm`, cx + tubeW / 2 + 14, (bathTop + liquidTopY) / 2 + 4);
+
+                } else {
+                    // Viskositas Hukum Stokes: Tabung kiri + Grafik v(t) kanan
+                    const cylX = w * 0.22, cylW = 90, cylTop = 45, cylBot = h - 35;
+                    const cylH = cylBot - cylTop;
+
+                    const fCol = s4A.stFluid === 'oil' ? "rgba(234, 179, 8, 0.35)" : (s4A.stFluid === 'glycerin' ? "rgba(168, 85, 247, 0.3)" : "rgba(14, 165, 233, 0.35)");
+                    ctx.fillStyle = fCol;
+                    ctx.fillRect(cylX - cylW / 2, cylTop, cylW, cylH);
+                    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+                    ctx.strokeRect(cylX - cylW / 2, cylTop, cylW, cylH);
+
+                    // Posisi bola jatuh (0 - 0.8 m)
+                    const ballR = 6 + s4A.stR * 1.1;
+                    const by = cylTop + ballR + (s4A.stY / 0.8) * (cylH - ballR * 2);
+
+                    ctx.fillStyle = "#f43f5e";
+                    ctx.beginPath(); ctx.arc(cylX, by, ballR, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+
+                    // Vektor W (bawah), Fa (atas), Fs (atas)
+                    drawVector(ctx, cylX, by, cylX, by + 36, "#f43f5e", 2.5, "W", { x: -16, y: 8 });
+                    drawVector(ctx, cylX - 8, by, cylX - 8, by - 18, "#34d399", 2.2, "Fa", { x: -18, y: -4 });
+                    if (s4A.stV > 0.001) {
+                        const vT = getStokesTerminalVel();
+                        const fsLen = Math.min(36, (s4A.stV / Math.max(0.001, vT)) * 28);
+                        drawVector(ctx, cylX + 8, by, cylX + 8, by - fsLen, "#fbbf24", 2.2, "Fs", { x: 18, y: -4 });
+                    }
+
+                    // Grafik v(t) di sebelah kanan
+                    const gx = w * 0.42, gy = 45, gw = w * 0.52, gh = h - 80;
+                    ctx.fillStyle = "#1e293b";
+                    ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 10); ctx.fill();
+                    ctx.strokeStyle = "#334155"; ctx.stroke();
+
+                    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px Inter, sans-serif";
+                    ctx.fillText("Grafik Kecepatan Jatuh v(t) Menuju Kecepatan Terminal (vT)", gx + 14, gy + 22);
+
+                    const vT = getStokesTerminalVel();
+                    const maxV = Math.max(0.01, vT * 1.25);
+                    const padL = 36, padR = 20, padT = 36, padB = 26;
+                    const plotW = gw - padL - padR, plotH = gh - padT - padB;
+                    const baseGY = gy + padT + plotH;
+
+                    // Garis asimtot vT
+                    const vtY = baseGY - (vT / maxV) * plotH;
+                    ctx.save();
+                    ctx.setLineDash([5, 5]); ctx.strokeStyle = "#34d399";
+                    ctx.beginPath(); ctx.moveTo(gx + padL, vtY); ctx.lineTo(gx + padL + plotW, vtY); ctx.stroke();
+                    ctx.fillStyle = "#34d399"; ctx.font = "bold 11px Inter, sans-serif";
+                    ctx.fillText(`vT = ${vT.toFixed(3)} m/s`, gx + padL + plotW - 105, vtY - 6);
+                    ctx.restore();
+
+                    // Kurva v(t)
+                    if (s4A.stHistory.length > 1) {
+                        const maxT = Math.max(1.5, s4A.stHistory[s4A.stHistory.length - 1].t);
+                        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        s4A.stHistory.forEach((pt, i) => {
+                            const px = gx + padL + (pt.t / maxT) * plotW;
+                            const py = baseGY - (pt.v / maxV) * plotH;
+                            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                        });
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // =========================================================================
+        // TAB 2: SIMULASI 4B — FLUIDA DINAMIS (KONTINUITAS & BERNOULLI)
+        // =========================================================================
+        const s4B = {
+            playing: true,
+            fluid: 'water', rho: 1000, g: 9.8,
+            a1: 30, // cm^2
+            a2: 10, // cm^2
+            v1: 2.0, // m/s
+            p1: 150, // kPa
+            h2: 0.0, // m
+            particles: []
+        };
+
+        // Inisialisasi partikel aliran dalam pipa
+        for (let i = 0; i < 65; i++) {
+            s4B.particles.push({
+                normX: Math.random(), // 0..1 sepanjang pipa
+                laneY: (Math.random() - 0.5) * 0.72 // -0.36..+0.36 dari sumbu tengah pipa
+            });
+        }
+
+        function setBerFluid(key, rho) {
+            s4B.fluid = key; s4B.rho = rho;
+            ['water', 'gasoline', 'blood'].forEach(k => {
+                document.getElementById(`bf-${k}`).className = k === key
+                    ? "py-1.5 text-xs font-bold rounded-lg bg-cyan-600 text-white"
+                    : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            });
+            updateBernoulliReadouts();
+        }
+
+        ['ber-a1', 'ber-a2', 'ber-v1', 'ber-p1', 'ber-h2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s4B.a1 = parseFloat(document.getElementById('ber-a1').value);
+                s4B.a2 = parseFloat(document.getElementById('ber-a2').value);
+                s4B.v1 = parseFloat(document.getElementById('ber-v1').value);
+                s4B.p1 = parseFloat(document.getElementById('ber-p1').value);
+                s4B.h2 = parseFloat(document.getElementById('ber-h2').value);
+                updateBernoulliReadouts();
+            });
+        });
+
+        function updateBernoulliReadouts() {
+            document.getElementById('ber-a1-val').textContent = `${s4B.a1} cm²`;
+            document.getElementById('ber-a2-val').textContent = `${s4B.a2} cm²`;
+            document.getElementById('ber-v1-val').textContent = `${s4B.v1.toFixed(1)} m/s`;
+            document.getElementById('ber-p1-val').textContent = `${s4B.p1} kPa`;
+            document.getElementById('ber-h2-val').textContent = s4B.h2 === 0 ? "0.0 m (Horizontal)" : `+${s4B.h2.toFixed(1)} m`;
+
+            // Kontinuitas: Q = A1 * v1 = A2 * v2
+            const a1M2 = s4B.a1 * 1e-4;
+            const qM3s = a1M2 * s4B.v1;
+            const qLs = qM3s * 1000;
+            const v2 = (s4B.a1 / s4B.a2) * s4B.v1;
+
+            // Bernoulli: P1 + 0.5*rho*v1^2 + 0 = P2 + 0.5*rho*v2^2 + rho*g*h2
+            const ek1 = 0.5 * s4B.rho * (s4B.v1 ** 2) / 1000; // kPa
+            const ek2 = 0.5 * s4B.rho * (v2 ** 2) / 1000; // kPa
+            const ep2 = (s4B.rho * s4B.g * s4B.h2) / 1000; // kPa
+            const p2 = s4B.p1 + ek1 - ek2 - ep2;
+            const dP = s4B.p1 - p2;
+
+            document.getElementById('ber-read-q').textContent = `${qLs.toFixed(2)} L/s`;
+            document.getElementById('ber-read-v2').textContent = `${v2.toFixed(2)} m/s`;
+            document.getElementById('ber-read-p2').textContent = p2 <= 0 ? "0.0 kPa (Kavitasi!)" : `${p2.toFixed(1)} kPa`;
+            document.getElementById('ber-read-dp').textContent = `${dP.toFixed(1)} kPa`;
+
+            document.getElementById('ber-ek1').textContent = `${ek1.toFixed(2)} kPa`;
+            document.getElementById('ber-ek2').textContent = `${ek2.toFixed(2)} kPa`;
+            document.getElementById('ber-etot').textContent = `${(s4B.p1 + ek1).toFixed(2)} kPa`;
+
+            const badge = document.getElementById('ber-status-badge');
+            if (p2 <= 5) {
+                badge.textContent = "PERINGATAN: Tekanan P₂ Sangat Rendah (Kavitasi!)";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+            } else if (s4B.a2 < s4B.a1) {
+                badge.textContent = "Penyempitan: v₂ > v₁ ⟹ P₂ < P₁";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+            } else {
+                badge.textContent = "Pelebaran: v₂ ≤ v₁ ⟹ P₂ ≥ P₁";
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-cyan-100 text-cyan-800";
+            }
+
+            return { v2, p2 };
+        }
+
+        function togglePlayBer() {
+            s4B.playing = !s4B.playing;
+            document.getElementById('ber-play-btn').textContent = s4B.playing ? "⏸ Jeda Aliran" : "▶ Lanjut Aliran";
+        }
+
+        function resetBer() {
+            s4B.a1 = 30; s4B.a2 = 10; s4B.v1 = 2.0; s4B.p1 = 150; s4B.h2 = 0;
+            document.getElementById('ber-a1').value = 30;
+            document.getElementById('ber-a2').value = 10;
+            document.getElementById('ber-v1').value = 2.0;
+            document.getElementById('ber-p1').value = 150;
+            document.getElementById('ber-h2').value = 0;
+            s4B.playing = true;
+            document.getElementById('ber-play-btn').textContent = "⏸ Jeda Aliran";
+            updateBernoulliReadouts();
+        }
+
+        // Helper profil radius & ketinggian pusat pipa pada posisi normX (0..1)
+        function getPipeProfile(normX, h) {
+            const baseCenterY = h * 0.68;
+            const r1Px = 18 + (s4B.a1 / 50) * 28;
+            const r2Px = 10 + (s4B.a2 / 50) * 28;
+            const liftY = (s4B.h2 / 3.0) * 65;
+
+            // Transisi halus dari Penampang 1 (0..0.3) ke Penampang 2 (0.4..0.65) lalu kembali ke Penampang 1 (0.75..1.0)
+            let blend = 0;
+            if (normX > 0.25 && normX < 0.42) {
+                blend = 0.5 - 0.5 * Math.cos(((normX - 0.25) / 0.17) * Math.PI);
+            } else if (normX >= 0.42 && normX <= 0.65) {
+                blend = 1;
+            } else if (normX > 0.65 && normX < 0.82) {
+                blend = 0.5 + 0.5 * Math.cos(((normX - 0.65) / 0.17) * Math.PI);
+            }
+
+            const r = r1Px + (r2Px - r1Px) * blend;
+            const cy = baseCenterY - liftY * blend;
+            return { r, cy, blend };
+        }
+
+        function updatePart4B(dt) {
+            if (!s4B.playing) return;
+            const { v2 } = updateBernoulliReadouts();
+
+            s4B.particles.forEach(p => {
+                const { blend } = getPipeProfile(p.normX, dims[2].height);
+                const localV = s4B.v1 + (v2 - s4B.v1) * blend;
+                p.normX += (localV * 0.085) * dt;
+                if (p.normX > 1.0) p.normX -= 1.0;
+            });
+        }
+
+        function drawPart4B() {
+            const ctx = document.getElementById('canvas-2').getContext('2d');
+            const { width: w, height: h } = dims[2];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const pipeLeft = 36, pipeRight = w - 36;
+            const pipeW = pipeRight - pipeLeft;
+            const { v2, p2 } = updateBernoulliReadouts();
+
+            // Gambar Badan Fluida dalam Pipa Venturi
+            const fluidColors = {
+                water: "rgba(14, 165, 233, 0.42)",
+                gasoline: "rgba(245, 158, 11, 0.38)",
+                blood: "rgba(225, 29, 72, 0.45)"
+            };
+            ctx.fillStyle = fluidColors[s4B.fluid];
+            ctx.beginPath();
+            const steps = 80;
+            for (let i = 0; i <= steps; i++) {
+                const nx = i / steps;
+                const { r, cy } = getPipeProfile(nx, h);
+                const x = pipeLeft + nx * pipeW;
+                if (i === 0) ctx.moveTo(x, cy - r); else ctx.lineTo(x, cy - r);
+            }
+            for (let i = steps; i >= 0; i--) {
+                const nx = i / steps;
+                const { r, cy } = getPipeProfile(nx, h);
+                const x = pipeLeft + nx * pipeW;
+                ctx.lineTo(x, cy + r);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Dinding Pipa Atas & Bawah
+            ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const nx = i / steps;
+                const { r, cy } = getPipeProfile(nx, h);
+                const x = pipeLeft + nx * pipeW;
+                if (i === 0) ctx.moveTo(x, cy - r); else ctx.lineTo(x, cy - r);
+            }
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const nx = i / steps;
+                const { r, cy } = getPipeProfile(nx, h);
+                const x = pipeLeft + nx * pipeW;
+                if (i === 0) ctx.moveTo(x, cy + r); else ctx.lineTo(x, cy + r);
+            }
+            ctx.stroke();
+
+            // Partikel Arus Fluida (Streamlines)
+            ctx.fillStyle = "#e0f2fe";
+            s4B.particles.forEach(p => {
+                const { r, cy } = getPipeProfile(p.normX, h);
+                const px = pipeLeft + p.normX * pipeW;
+                const py = cy + p.laneY * (r * 1.6);
+                ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // Tabung Manometer Vertikal di Penampang 1 (nx = 0.16) dan Penampang 2 (nx = 0.53)
+            const m1 = getPipeProfile(0.16, h);
+            const m2 = getPipeProfile(0.53, h);
+            const x1 = pipeLeft + 0.16 * pipeW;
+            const x2 = pipeLeft + 0.53 * pipeW;
+
+            drawManometerTube(ctx, x1, m1.cy - m1.r, s4B.p1, `P₁=${s4B.p1}kPa`, "#38bdf8");
+            drawManometerTube(ctx, x2, m2.cy - m2.r, Math.max(0, p2), `P₂=${Math.max(0, p2).toFixed(0)}kPa`, "#fbbf24");
+
+            // Vektor Kecepatan v1 & v2
+            drawVector(ctx, x1 - 20, m1.cy, x1 - 20 + Math.min(75, s4B.v1 * 12), m1.cy, "#34d399", 3, `v₁=${s4B.v1.toFixed(1)}m/s`, { x: 0, y: 18 });
+            drawVector(ctx, x2 - 20, m2.cy, x2 - 20 + Math.min(95, v2 * 7), m2.cy, "#f43f5e", 3, `v₂=${v2.toFixed(1)}m/s`, { x: 0, y: 18 });
+
+            // Label Penampang A1 & A2
+            ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(`Penampang 1 (A₁=${s4B.a1}cm²)`, x1 - 55, m1.cy + m1.r + 18);
+            ctx.fillText(`Penampang 2 (A₂=${s4B.a2}cm²)`, x2 - 55, m2.cy + m2.r + 18);
+        }
+
+        function drawManometerTube(ctx, x, pipeTopY, pressureKpa, label, color) {
+            const tubeTopY = 26;
+            const maxH = pipeTopY - tubeTopY;
+            const colH = Math.max(4, Math.min(maxH - 8, (pressureKpa / 260) * maxH));
+
+            // Kolom fluida dalam manometer
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.65;
+            ctx.fillRect(x - 7, pipeTopY - colH, 14, colH);
+            ctx.globalAlpha = 1.0;
+
+            // Dinding tabung manometer
+            ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x - 7, tubeTopY); ctx.lineTo(x - 7, pipeTopY);
+            ctx.moveTo(x + 7, tubeTopY); ctx.lineTo(x + 7, pipeTopY);
+            ctx.stroke();
+
+            // Label tekanan
+            ctx.fillStyle = color; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(label, x + 12, pipeTopY - colH + 4);
+        }
+
+        // =========================================================================
+        // MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastTime = 0;
+
+        function animate(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            if (activeTab === 1) {
+                updatePart4A(dt);
+                drawPart4A();
+            } else if (activeTab === 2) {
+                updatePart4B(dt);
+                drawPart4B();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            resizeAllCanvases();
+            updateHydroReadouts();
+            updateBernoulliReadouts();
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

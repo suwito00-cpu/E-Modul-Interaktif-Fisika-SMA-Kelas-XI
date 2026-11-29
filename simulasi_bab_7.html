@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 7 — Termodinamika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk Render Rumus Matematika -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        input[type=range]:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .slider-orange::-webkit-slider-thumb { background: #ea580c !important; }
+        .slider-blue::-webkit-slider-thumb { background: #0284c7 !important; }
+        .slider-emerald::-webkit-slider-thumb { background: #059669 !important; }
+        .slider-rose::-webkit-slider-thumb { background: #e11d48 !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Dua Tab Utama -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-gradient-to-br from-orange-500/30 to-indigo-500/30 border border-orange-400/30 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-300 block">Laboratorium Fisika Virtual</span>
+                    <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight">Bab 7: Termodinamika</h1>
+                </div>
+            </div>
+
+            <!-- 2 Tab Utama -->
+            <nav class="flex bg-slate-900/90 p-1.5 rounded-xl border border-white/10 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchMainTab('7A')" id="tab-btn-7A" class="main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap">
+                    Tab 7A — Gas Ideal & Sistem Termodinamika
+                </button>
+                <button onclick="switchMainTab('7B')" id="tab-btn-7B" class="main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+                    Tab 7B — Proses Termodinamika, Hukum I & II
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 7A: GAS IDEAL & KONSEP DASAR TERMODINAMIKA                        -->
+        <!-- ===================================================================== -->
+        <section id="sec-7A" class="tab-sec space-y-5">
+            <!-- Sub-Mode Selector 7A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="setSub7A('7A1')" id="btn-7A1" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    7A-1. Hukum-Hukum Gas Ideal (Boyle, Charles, Gay-Lussac & $PV = nRT$)
+                </button>
+                <button onclick="setSub7A('7A2')" id="btn-7A2" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    7A-2. Jenis Sistem Termodinamika & Aturan Tanda Kalor/Kerja
+                </button>
+            </div>
+
+            <!-- SUB-MODE 7A-1: HUKUM GAS IDEAL -->
+            <div id="view-7A1" class="space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Area Canvas Silinder + Grafik P-V (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+                                    <h2 class="font-bold text-slate-800 text-xs sm:text-sm">Silinder Gas Ideal Monoatomik & Kurva Keadaan $P\text{-}V$</h2>
+                                </div>
+                                <span id="badge-7A1" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
+                                    Hukum Boyle ($T$ Konstan)
+                                </span>
+                            </div>
+                            <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-7A1">
+                                <canvas id="canvas-7A1"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Telemetri Mikroskopik & Makroskopik Gas Ideal -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-[11px] font-semibold text-slate-500">Tekanan Gas ($P$)</div>
+                                <div id="tele-7A1-p" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">498.8 kPa</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-[11px] font-semibold text-slate-500">Kelajuan Efektif ($v_{\text{rms}}$)</div>
+                                <div id="tele-7A1-vrms" class="text-base sm:text-lg font-extrabold text-orange-600 mt-0.5">1368 m/s</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-[11px] font-semibold text-slate-500">Energi Kinetik ($\bar{E}_k = \frac{3}{2}kT$)</div>
+                                <div id="tele-7A1-ek" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">6.21 × 10⁻²¹ J</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-[11px] font-semibold text-slate-500">Energi Dalam ($U = \frac{3}{2}nRT$)</div>
+                                <div id="tele-7A1-u" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">3741 J</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kontrol Mode Kunci Variabel (4 Kolom) -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Hukum Gas (Kunci Variabel)</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setGasLawMode('boyle')" id="gl-boyle" class="py-2 px-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm transition-all">
+                                    Hukum Boyle ($T$ Tetap)
+                                </button>
+                                <button onclick="setGasLawMode('charles')" id="gl-charles" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                                    Hukum Charles ($P$ Tetap)
+                                </button>
+                                <button onclick="setGasLawMode('gaylussac')" id="gl-gaylussac" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                                    Gay-Lussac ($V$ Tetap)
+                                </button>
+                                <button onclick="setGasLawMode('free')" id="gl-free" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                                    Bebas ($PV = nRT$)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 border-t border-slate-100 pt-3">
+                            <!-- Volume V -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-700">Volume Wadah ($V$) <span id="lock-v" class="text-[10px] text-amber-600 font-bold"></span></span>
+                                    <strong id="g7a-v-val" class="text-cyan-600">5.0 L</strong>
+                                </div>
+                                <input type="range" id="g7a-v" min="1.5" max="10.0" step="0.1" value="5.0" class="w-full slider-blue">
+                            </div>
+
+                            <!-- Suhu T -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-700">Suhu Mutlak ($T$) <span id="lock-t" class="text-[10px] text-amber-600 font-bold">(Terkunci)</span></span>
+                                    <strong id="g7a-t-val" class="text-orange-600">300 K (27°C)</strong>
+                                </div>
+                                <input type="range" id="g7a-t" min="100" max="800" step="10" value="300" disabled class="w-full slider-orange">
+                            </div>
+
+                            <!-- Jumlah Mol n -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-700">Jumlah Mol Gas ($n$) <span id="lock-n" class="text-[10px] text-amber-600 font-bold">(Terkunci)</span></span>
+                                    <strong id="g7a-n-val" class="text-indigo-600">1.0 mol</strong>
+                                </div>
+                                <input type="range" id="g7a-n" min="0.5" max="2.5" step="0.1" value="1.0" disabled class="w-full">
+                            </div>
+                        </div>
+
+                        <div id="gas-law-desc" class="bg-indigo-50/80 border border-indigo-200/80 p-3 rounded-xl text-xs text-indigo-950 leading-relaxed">
+                            <strong>Hukum Boyle ($P_1 V_1 = P_2 V_2$):</strong> Pada suhu tetap, tekanan gas berbanding terbalik dengan volumenya. Perkecil volume untuk melihat tumbukan partikel semakin rapat dan tekanan meningkat!
+                        </div>
+
+                        <button onclick="resetGasIdeal()" class="w-full py-2 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs transition-all">
+                            ↺ Reset ke Keadaan Standar ($300\text{ K}, 5.0\text{ L}, 1.0\text{ mol}$)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MODE 7A-2: JENIS SISTEM TERMODINAMIKA -->
+            <div id="view-7A2" class="hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <h2 class="font-bold text-slate-800 text-xs sm:text-sm">Perbandingan Interaktif: Sistem Terbuka, Sistem Tertutup & Sistem Terisolasi</h2>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Konvensi Tanda IUPAC</span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-7A2">
+                            <canvas id="canvas-7A2"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Uji Interaksi Lingkungan dengan Sistem</h3>
+                        
+                        <div class="space-y-2.5">
+                            <button onclick="triggerSysAction('heat_in')" class="w-full py-2.5 px-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs flex items-center justify-between shadow-sm">
+                                <span>🔥 Panaskan dari Bawah ($+Q$ Masuk)</span>
+                                <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Q > 0</span>
+                            </button>
+                            <button onclick="triggerSysAction('heat_out')" class="w-full py-2.5 px-3 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-xl text-xs flex items-center justify-between shadow-sm">
+                                <span>❄️ Dinginkan Wadah ($-Q$ Keluar)</span>
+                                <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Q < 0</span>
+                            </button>
+                            <button onclick="triggerSysAction('work_by')" class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-between shadow-sm">
+                                <span>⬆️ Gas Memuai Mendorong Piston ($+W$)</span>
+                                <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">W > 0</span>
+                            </button>
+                            <button onclick="triggerSysAction('work_on')" class="w-full py-2.5 px-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs flex items-center justify-between shadow-sm">
+                                <span>⬇️ Piston Ditekan dari Luar ($-W$)</span>
+                                <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">W < 0</span>
+                            </button>
+                        </div>
+
+                        <div id="sys-status-box" class="bg-slate-900 text-white p-3.5 rounded-xl text-xs space-y-1.5 leading-relaxed">
+                            <div class="font-bold text-amber-400">Status Saat Ini: Kalor Masuk ($+Q$)</div>
+                            <p class="text-slate-300">
+                                • <strong>Terbuka:</strong> Kalor masuk & uap partikel bebas keluar.<br>
+                                • <strong>Tertutup:</strong> Kalor masuk mendorong piston naik, jumlah partikel tetap.<br>
+                                • <strong>Terisolasi:</strong> Dinding adiabatik tebal menahan kalor, massa & energi tetap.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Teori & Rumus Tab 7A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-indigo-50/70 border border-indigo-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-indigo-950 text-sm mb-1">1. Persamaan Keadaan Gas Ideal</h3>
+                    <p class="text-xs text-slate-600 mb-2">Menghubungkan tekanan $P$, volume $V$, jumlah mol $n$, dan suhu mutlak $T$ ($R = 8.314\text{ J/mol}\cdot\text{K}$).</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-indigo-100">
+                        $$P V = n R T = N k_B T \quad | \quad \frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$$
+                    </div>
+                </div>
+                <div class="bg-orange-50/70 border border-orange-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-orange-950 text-sm mb-1">2. Teori Kinetik Gas & Energi Dalam</h3>
+                    <p class="text-xs text-slate-600 mb-2">Energi kinetik translasi rata-rata partikel sebanding dengan suhu mutlak Kelvin.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-orange-100">
+                        $$v_{\text{rms}} = \sqrt{\frac{3RT}{M}} \quad | \quad U = \frac{3}{2} n R T \text{ (Monoatomik)}$$
+                    </div>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-emerald-950 text-sm mb-1">3. Aturan Tanda Kalor & Kerja</h3>
+                    <p class="text-xs text-slate-600 mb-2">Dalam fisika termodinamika, usaha bernilai positif saat gas berekspansi melawan lingkungan.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-emerald-100 space-y-0.5">
+                        <div>• $+Q$: Kalor diserap sistem &nbsp;|&nbsp; $-Q$: Kalor dilepas</div>
+                        <div>• $+W$: Sistem melakukan usaha &nbsp;|&nbsp; $-W$: Dikenai usaha</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 7B: PROSES TERMODINAMIKA, HUKUM I & II TERMODINAMIKA              -->
+        <!-- ===================================================================== -->
+        <section id="sec-7B" class="tab-sec hidden space-y-5">
+            <!-- Sub-Mode Selector 7B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="setSub7B('7B1')" id="btn-7B1" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    7B-1. 4 Proses Termodinamika & Hukum I Termodinamika ($\Delta U = Q - W$)
+                </button>
+                <button onclick="setSub7B('7B2')" id="btn-7B2" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    7B-2. Hukum II Termodinamika — Siklus Carnot, Mesin Kalor & Pompa Kalor
+                </button>
+            </div>
+
+            <!-- SUB-MODE 7B-1: 4 PROSES TERMODINAMIKA & HUKUM I -->
+            <div id="view-7B1" class="space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Area Visualisasi Ganda: Piston Kiri + Diagram P-V Berarsir Kanan (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <h2 id="title-7B1" class="font-bold text-slate-800 text-xs sm:text-sm">Proses Isobarik ($P$ Konstan) — Silinder Piston & Luas Usaha $W = \int P\,dV$</h2>
+                                </div>
+                                <span id="badge-7B1" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                    Ekspansi ($W > 0$)
+                                </span>
+                            </div>
+                            <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-7B1">
+                                <canvas id="canvas-7B1"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Pembacaan Hukum I Termodinamika: Q = Delta U + W -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white p-3.5 rounded-2xl border-2 border-orange-200 shadow-sm">
+                                <div class="text-[11px] font-bold text-orange-700 uppercase">Kalor Sistem ($Q$)</div>
+                                <div id="h1-read-q" class="text-lg sm:text-xl font-extrabold text-orange-600 mt-0.5">+1500 J</div>
+                                <div id="h1-desc-q" class="text-[10px] text-slate-500 mt-0.5">Kalor masuk ke sistem</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border-2 border-indigo-200 shadow-sm">
+                                <div class="text-[11px] font-bold text-indigo-700 uppercase">Perubahan Energi Dalam ($\Delta U$)</div>
+                                <div id="h1-read-du" class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-0.5">+900 J</div>
+                                <div id="h1-desc-du" class="text-[10px] text-slate-500 mt-0.5">Suhu gas meningkat</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm">
+                                <div class="text-[11px] font-bold text-emerald-700 uppercase">Usaha Luar ($W = \int P\,dV$)</div>
+                                <div id="h1-read-w" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">+600 J</div>
+                                <div id="h1-desc-w" class="text-[10px] text-slate-500 mt-0.5">Luas arsir bawah kurva P-V</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kontrol 4 Proses Termodinamika (4 Kolom) -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Jenis Proses Termodinamika</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setThermoProcess('isobaric')" id="tp-isobaric" class="py-2 px-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm">
+                                    1. Isobarik ($P$ Tetap)
+                                </button>
+                                <button onclick="setThermoProcess('isochoric')" id="tp-isochoric" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+                                    2. Isokhorik ($V$ Tetap)
+                                </button>
+                                <button onclick="setThermoProcess('isothermal')" id="tp-isothermal" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+                                    3. Isotermal ($T$ Tetap)
+                                </button>
+                                <button onclick="setThermoProcess('adiabatic')" id="tp-adiabatic" class="py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+                                    4. Adiabatik ($Q = 0$)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 border-t border-slate-100 pt-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Tekanan Awal ($P_1$)</span>
+                                    <strong id="tp-p1-val" class="text-rose-600">200 kPa</strong>
+                                </div>
+                                <input type="range" id="tp-p1" min="100" max="400" step="20" value="200" class="w-full slider-rose">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Volume Awal ($V_1$)</span>
+                                    <strong id="tp-v1-val" class="text-cyan-600">3.0 L</strong>
+                                </div>
+                                <input type="range" id="tp-v1" min="2.0" max="6.0" step="0.5" value="3.0" class="w-full slider-blue">
+                            </div>
+
+                            <!-- Slider Rasio Perubahan (V2/V1 atau P2/P1 saat Isokhorik) -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span id="tp-ratio-lbl" class="font-medium text-slate-700">Rasio Volume ($V_2 / V_1$)</span>
+                                    <strong id="tp-ratio-val" class="text-emerald-600">2.0× (Ekspansi ke 6.0 L)</strong>
+                                </div>
+                                <input type="range" id="tp-ratio" min="0.5" max="2.5" step="0.1" value="2.0" class="w-full slider-emerald">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1">
+                            <div class="flex justify-between"><span class="text-slate-400">Keadaan Awal $(P_1, V_1, T_1)$:</span><strong id="tp-st1" class="text-cyan-300">200kPa, 3.0L, 72.2K</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Keadaan Akhir $(P_2, V_2, T_2)$:</span><strong id="tp-st2" class="text-amber-300">200kPa, 6.0L, 144.3K</strong></div>
+                            <div class="border-t border-slate-800 pt-1 text-center font-mono text-[11px] text-emerald-400" id="tp-eq-check">
+                                Q (+1500 J) = ΔU (+900 J) + W (+600 J)
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="runThermoProcess()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm">
+                                ▶ Jalankan Proses
+                            </button>
+                            <button onclick="resetThermoProcess()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">
+                                ↺ Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MODE 7B-2: HUKUM II TERMODINAMIKA (MESIN KALOR CARNOT & POMPA KALOR/KULKAS) -->
+            <div id="view-7B2" class="hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Area Visualisasi Ganda: Aliran Sankey Kiri + Siklus Carnot P-V Kanan (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                                <h2 id="title-7B2" class="font-bold text-slate-800 text-xs sm:text-sm">Diagram Aliran Energi Sankey & Siklus Carnot $P\text{-}V$ (Mesin Kalor)</h2>
+                                <span id="badge-7B2" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                    Efisiensi Carnot $\eta = 50.0\%$
+                                </span>
+                            </div>
+                            <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-7B2">
+                                <canvas id="canvas-7B2"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Telemetri Hukum II Termodinamika -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div id="h2-l1" class="text-[11px] font-semibold text-slate-500">Efisiensi Carnot ($\eta$)</div>
+                                <div id="h2-v1" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">50.0%</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div id="h2-l2" class="text-[11px] font-semibold text-slate-500">Kalor Reservoir Panas ($Q_1$)</div>
+                                <div id="h2-v2" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">1000 J</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div id="h2-l3" class="text-[11px] font-semibold text-slate-500">Kerja Mekanik ($W$)</div>
+                                <div id="h2-v3" class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">500 J</div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div id="h2-l4" class="text-[11px] font-semibold text-slate-500">Kalor Reservoir Dingin ($Q_2$)</div>
+                                <div id="h2-v4" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">500 J</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kontrol Mesin Kalor vs Pompa Kalor / Kulkas (4 Kolom) -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Mode Operasi Siklik</label>
+                            <div class="grid grid-cols-1 gap-1.5">
+                                <button onclick="setCarnotMode('engine')" id="cm-engine" class="py-2 px-3 text-xs font-bold rounded-xl bg-orange-600 text-white shadow-sm text-left flex justify-between items-center">
+                                    <span>🔥 Mesin Kalor (Carnot Engine)</span>
+                                    <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Q₁ → W + Q₂</span>
+                                </button>
+                                <button onclick="setCarnotMode('fridge')" id="cm-fridge" class="py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-left flex justify-between items-center">
+                                    <span>❄️ Mesin Pendingin / Pompa Kalor</span>
+                                    <span class="text-[10px] bg-slate-200 px-2 py-0.5 rounded">Q₂ + W → Q₁</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 border-t border-slate-100 pt-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-rose-700">Suhu Reservoir Tinggi ($T_1$)</span>
+                                    <strong id="c7b-t1-val" class="text-rose-600">600 K</strong>
+                                </div>
+                                <input type="range" id="c7b-t1" min="400" max="1000" step="20" value="600" class="w-full slider-rose">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-cyan-700">Suhu Reservoir Rendah ($T_2$)</span>
+                                    <strong id="c7b-t2-val" class="text-cyan-600">300 K</strong>
+                                </div>
+                                <input type="range" id="c7b-t2" min="100" max="380" step="10" value="300" class="w-full slider-blue">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span id="c7b-in-lbl" class="font-semibold text-slate-700">Kalor Masukan ($Q_1$)</span>
+                                    <strong id="c7b-in-val" class="text-amber-600">1000 J</strong>
+                                </div>
+                                <input type="range" id="c7b-in" min="200" max="2000" step="100" value="1000" class="w-full slider-orange">
+                            </div>
+                        </div>
+
+                        <div id="carnot-cop-box" class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1.5">
+                            <div class="flex justify-between"><span class="text-slate-400">Perubahan Entropi ($\Delta S_{\text{siklus}}$):</span><strong class="text-emerald-400">0.00 J/K (Reversibel)</strong></div>
+                            <div id="carnot-extra-row" class="flex justify-between"><span class="text-slate-400">Batas Kelvin-Planck:</span><strong class="text-amber-300">$\eta < 100\%$ ($T_2 > 0\text{ K}$)</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Teori & Rumus Tab 7B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-indigo-50/70 border border-indigo-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-indigo-950 text-sm mb-1">1. Hukum I Termodinamika</h3>
+                    <p class="text-xs text-slate-600 mb-2">Kekekalan energi termodinamika: kalor yang masuk digunakan mengubah energi dalam dan melakukan usaha.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-indigo-100">
+                        $$Q = \Delta U + W \quad | \quad W = \int_{V_1}^{V_2} P\,dV$$
+                    </div>
+                </div>
+                <div class="bg-orange-50/70 border border-orange-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-orange-950 text-sm mb-1">2. Mesin Kalor & Efisiensi Carnot</h3>
+                    <p class="text-xs text-slate-600 mb-2">Mustahil mesin siklik mengubah seluruh kalor $Q_1$ menjadi usaha $W$ tanpa membuang sisa kalor $Q_2$.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-orange-100">
+                        $$\eta = \frac{W}{Q_1} = 1 - \frac{Q_2}{Q_1} \implies \eta_{\text{Carnot}} = \left(1 - \frac{T_2}{T_1}\right)\times 100\%$$
+                    </div>
+                </div>
+                <div class="bg-cyan-50/70 border border-cyan-100 p-4 rounded-xl">
+                    <h3 class="font-bold text-cyan-950 text-sm mb-1">3. Mesin Pendingin & Pompa Kalor</h3>
+                    <p class="text-xs text-slate-600 mb-2">Memindahkan kalor dari suhu rendah $T_2$ ke suhu tinggi $T_1$ memerlukan usaha luar $W$.</p>
+                    <div class="text-xs bg-white p-2 rounded-lg border border-cyan-100">
+                        $$COP_{\text{kulkas}} = \frac{Q_2}{W} = \frac{T_2}{T_1 - T_2} \quad | \quad COP_{\text{pompa}} = \frac{Q_1}{W} = \frac{T_1}{T_1 - T_2}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 7: Termodinamika (Hukum Gas Ideal, Hukum I & II Termodinamika, Siklus Carnot)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // RENDER KATEX & MANAJEMEN TAB + HIGH-DPI CANVAS
+        // =========================================================================
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        const app = {
+            tab: '7A',
+            sub7A: '7A1',
+            sub7B: '7B1',
+            time: 0,
+            dims: {
+                '7A1': { width: 640, height: 420 },
+                '7A2': { width: 640, height: 420 },
+                '7B1': { width: 640, height: 420 },
+                '7B2': { width: 640, height: 420 }
+            }
+        };
+
+        function switchMainTab(tabId) {
+            app.tab = tabId;
+            ['7A', '7B'].forEach(id => {
+                const btn = document.getElementById(`tab-btn-${id}`);
+                const sec = document.getElementById(`sec-${id}`);
+                if (id === tabId) {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
+                    sec.classList.add('hidden');
+                }
+            });
+            resizeAllCanvases();
+            renderMath();
+        }
+
+        function setSub7A(sub) {
+            app.sub7A = sub;
+            ['7A1', '7A2'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const view = document.getElementById(`view-${id}`);
+                if (id === sub) {
+                    btn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all";
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    view.classList.add('hidden');
+                }
+            });
+            resizeAllCanvases();
+            renderMath();
+        }
+
+        function setSub7B(sub) {
+            app.sub7B = sub;
+            ['7B1', '7B2'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const view = document.getElementById(`view-${id}`);
+                if (id === sub) {
+                    btn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all";
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    view.classList.add('hidden');
+                }
+            });
+            resizeAllCanvases();
+            renderMath();
+        }
+
+        function resizeAllCanvases() {
+            ['7A1', '7A2', '7B1', '7B2'].forEach(id => {
+                const canvas = document.getElementById(`canvas-${id}`);
+                const wrap = document.getElementById(`wrap-canvas-${id}`);
+                if (!canvas || !wrap) return;
+                const rect = wrap.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                app.dims[id] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        // Helper Panah Vektor
+        function drawVector(ctx, x1, y1, x2, y2, color, lw = 3, label = "", off = { x: 0, y: -10 }) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 3) return;
+            const ang = Math.atan2(dy, dx);
+            const head = Math.min(11, len * 0.38);
+
+            ctx.save();
+            ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(x1, y1);
+            ctx.lineTo(x2 - head * 0.7 * Math.cos(ang), y2 - head * 0.7 * Math.sin(ang));
+            ctx.stroke();
+
+            ctx.beginPath(); ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+            ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+            ctx.closePath(); ctx.fill();
+
+            if (label) {
+                ctx.font = "bold 11px Inter, sans-serif";
+                const tw = ctx.measureText(label).width;
+                const lx = (x1 + x2) / 2 + off.x - tw / 2;
+                const ly = (y1 + y2) / 2 + off.y;
+                ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+                ctx.beginPath(); ctx.roundRect(lx - 4, ly - 10, tw + 8, 14, 4); ctx.fill();
+                ctx.fillStyle = color;
+                ctx.fillText(label, lx, ly);
+            }
+            ctx.restore();
+        }
+
+        // Helper Warna Suhu (Biru Dingin 100K -> Oranye/Merah Panas 800K)
+        function tempToColor(T) {
+            const norm = Math.max(0, Math.min(1, (T - 100) / 700));
+            const r = Math.round(56 + norm * 199);
+            const g = Math.round(189 - norm * 120);
+            const b = Math.round(248 - norm * 210);
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        // =========================================================================
+        // SUB-MODE 7A-1: HUKUM-HUKUM GAS IDEAL (PV = nRT)
+        // =========================================================================
+        const s7A1 = {
+            mode: 'boyle', // 'boyle' | 'charles' | 'gaylussac' | 'free'
+            V: 5.0,        // Liter (1.5 .. 10.0)
+            T: 300,        // Kelvin (100 .. 800)
+            n: 1.0,        // mol (0.5 .. 2.5)
+            P: 498.84,     // kPa
+            constRatio: 0, // Penyimpan rasio konstan untuk Charles (V/T) atau Gay-Lussac (P/T)
+            particles: []
+        };
+
+        // Inisialisasi 55 partikel gas ideal
+        for (let i = 0; i < 55; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            s7A1.particles.push({
+                nx: 0.1 + Math.random() * 0.8,
+                ny: 0.1 + Math.random() * 0.8,
+                vx: Math.cos(ang),
+                vy: Math.sin(ang)
+            });
+        }
+
+        function setGasLawMode(mode) {
+            s7A1.mode = mode;
+            ['boyle', 'charles', 'gaylussac', 'free'].forEach(m => {
+                document.getElementById(`gl-${m}`).className = m === mode
+                    ? "py-2 px-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm transition-all"
+                    : "py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+            });
+
+            const slV = document.getElementById('g7a-v');
+            const slT = document.getElementById('g7a-t');
+            const slN = document.getElementById('g7a-n');
+            const lkV = document.getElementById('lock-v');
+            const lkT = document.getElementById('lock-t');
+            const lkN = document.getElementById('lock-n');
+            const desc = document.getElementById('gas-law-desc');
+            const badge = document.getElementById('badge-7A1');
+
+            if (mode === 'boyle') {
+                slV.disabled = false; slT.disabled = true; slN.disabled = true;
+                lkV.textContent = ""; lkT.textContent = "(Terkunci)"; lkN.textContent = "(Terkunci)";
+                badge.textContent = "Hukum Boyle (T Konstan)";
+                desc.innerHTML = "<strong>Hukum Boyle ($P_1 V_1 = P_2 V_2$):</strong> Pada suhu tetap, tekanan gas berbanding terbalik dengan volumenya. Perkecil volume untuk melihat tumbukan partikel semakin rapat!";
+            } else if (mode === 'charles') {
+                slV.disabled = true; slT.disabled = false; slN.disabled = true;
+                lkV.textContent = "(Otomatis)"; lkT.textContent = ""; lkN.textContent = "(Terkunci)";
+                s7A1.constRatio = s7A1.V / s7A1.T;
+                badge.textContent = "Hukum Charles (P Konstan)";
+                desc.innerHTML = "<strong>Hukum Charles ($V_1 / T_1 = V_2 / T_2$):</strong> Pada tekanan tetap, volume gas berbanding lurus dengan suhu mutlaknya. Naikkan suhu untuk melihat piston terangkat naik!";
+            } else if (mode === 'gaylussac') {
+                slV.disabled = true; slT.disabled = false; slN.disabled = true;
+                lkV.textContent = "(Terkunci)"; lkT.textContent = ""; lkN.textContent = "(Terkunci)";
+                badge.textContent = "Hukum Gay-Lussac (V Konstan)";
+                desc.innerHTML = "<strong>Hukum Gay-Lussac ($P_1 / T_1 = P_2 / T_2$):</strong> Pada volume tetap (piston terkunci), tekanan gas berbanding lurus dengan suhu mutlaknya.";
+            } else {
+                slV.disabled = false; slT.disabled = false; slN.disabled = false;
+                lkV.textContent = ""; lkT.textContent = ""; lkN.textContent = "";
+                badge.textContent = "Persamaan Umum (PV = nRT)";
+                desc.innerHTML = "<strong>Persamaan Umum Gas Ideal ($PV = nRT$):</strong> Ubah jumlah mol ($n$), suhu ($T$), dan volume ($V$) secara bebas untuk mengamati dinamika gas ideal.";
+            }
+            updateGasIdealCalc();
+        }
+
+        document.getElementById('g7a-v').addEventListener('input', (e) => {
+            s7A1.V = parseFloat(e.target.value);
+            updateGasIdealCalc();
+        });
+
+        document.getElementById('g7a-t').addEventListener('input', (e) => {
+            s7A1.T = parseFloat(e.target.value);
+            if (s7A1.mode === 'charles') {
+                const newV = Math.max(1.5, Math.min(10.0, s7A1.constRatio * s7A1.T));
+                s7A1.V = newV;
+                document.getElementById('g7a-v').value = newV.toFixed(1);
+            }
+            updateGasIdealCalc();
+        });
+
+        document.getElementById('g7a-n').addEventListener('input', (e) => {
+            s7A1.n = parseFloat(e.target.value);
+            updateGasIdealCalc();
+        });
+
+        function resetGasIdeal() {
+            s7A1.V = 5.0; s7A1.T = 300; s7A1.n = 1.0;
+            s7A1.constRatio = 5.0 / 300;
+            document.getElementById('g7a-v').value = 5.0;
+            document.getElementById('g7a-t').value = 300;
+            document.getElementById('g7a-n').value = 1.0;
+            updateGasIdealCalc();
+        }
+
+        function updateGasIdealCalc() {
+            const R = 8.314;
+            const kB = 1.38e-23;
+            const vMeters3 = s7A1.V * 1e-3;
+            s7A1.P = (s7A1.n * R * s7A1.T) / vMeters3 / 1000; // kPa
+
+            // Gas Helium-like monoatomik (M = 0.004 kg/mol) untuk nilai v_rms realistis
+            const vRms = Math.sqrt((3 * R * s7A1.T) / 0.004);
+            const ekAvg = 1.5 * kB * s7A1.T;
+            const uTotal = 1.5 * s7A1.n * R * s7A1.T;
+
+            document.getElementById('g7a-v-val').textContent = `${s7A1.V.toFixed(1)} L`;
+            document.getElementById('g7a-t-val').textContent = `${s7A1.T} K (${Math.round(s7A1.T - 273)}°C)`;
+            document.getElementById('g7a-n-val').textContent = `${s7A1.n.toFixed(1)} mol`;
+
+            document.getElementById('tele-7A1-p').textContent = `${s7A1.P.toFixed(1)} kPa`;
+            document.getElementById('tele-7A1-vrms').textContent = `${Math.round(vRms)} m/s`;
+            document.getElementById('tele-7A1-ek').textContent = `${(ekAvg * 1e21).toFixed(2)} × 10⁻²¹ J`;
+            document.getElementById('tele-7A1-u').textContent = `${Math.round(uTotal)} J`;
+        }
+
+        function update7A1(dt) {
+            const speedFactor = Math.sqrt(s7A1.T / 300) * 1.1;
+            s7A1.particles.forEach(p => {
+                p.nx += p.vx * speedFactor * dt;
+                p.ny += p.vy * speedFactor * dt;
+                if (p.nx < 0.04) { p.nx = 0.04; p.vx *= -1; }
+                if (p.nx > 0.96) { p.nx = 0.96; p.vx *= -1; }
+                if (p.ny < 0.04) { p.ny = 0.04; p.vy *= -1; }
+                if (p.ny > 0.96) { p.ny = 0.96; p.vy *= -1; }
+            });
+        }
+
+        function draw7A1() {
+            const ctx = document.getElementById('canvas-7A1').getContext('2d');
+            const { width: w, height: h } = app.dims['7A1'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // SISI KIRI: Silinder Piston & Manometer
+            const cylX = 48, cylW = Math.min(180, w * 0.3);
+            const cylBot = h - 55, cylMaxH = h - 125;
+            const chamberH = Math.max(36, (s7A1.V / 10.0) * cylMaxH);
+            const pistonY = cylBot - chamberH;
+
+            // Pemanas / Pendingin di bawah silinder
+            if (s7A1.T > 320) {
+                ctx.fillStyle = "#f97316";
+                ctx.beginPath();
+                ctx.moveTo(cylX + 20, cylBot + 24);
+                ctx.quadraticCurveTo(cylX + cylW / 2, cylBot + 4, cylX + cylW - 20, cylBot + 24);
+                ctx.fill();
+            } else if (s7A1.T < 260) {
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillRect(cylX + 20, cylBot + 8, cylW - 40, 12);
+            }
+
+            // Dinding Silinder
+            ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cylX, cylBot - cylMaxH - 12);
+            ctx.lineTo(cylX, cylBot);
+            ctx.lineTo(cylX + cylW, cylBot);
+            ctx.lineTo(cylX + cylW, cylBot - cylMaxH - 12);
+            ctx.stroke();
+
+            // Skala Volume di sisi kiri silinder
+            ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+            [2, 4, 6, 8, 10].forEach(lit => {
+                const sy = cylBot - (lit / 10.0) * cylMaxH;
+                ctx.fillRect(cylX - 6, sy, 6, 1.5);
+                ctx.fillText(`${lit}L`, cylX - 28, sy + 3);
+            });
+
+            // Partikel Gas Aktif (jumlah proporsional mol n)
+            const activeCount = Math.round((s7A1.n / 2.5) * s7A1.particles.length);
+            const pColor = tempToColor(s7A1.T);
+            ctx.fillStyle = pColor;
+            for (let i = 0; i < activeCount; i++) {
+                const p = s7A1.particles[i];
+                const px = cylX + 6 + p.nx * (cylW - 12);
+                const py = pistonY + 6 + p.ny * (chamberH - 12);
+                ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+            }
+
+            // Kepala Piston & Batang Piston
+            ctx.fillStyle = s7A1.mode === 'gaylussac' ? "#e11d48" : "#64748b";
+            ctx.fillRect(cylX + 2, pistonY - 12, cylW - 4, 12);
+            ctx.fillRect(cylX + cylW / 2 - 6, pistonY - 46, 12, 34);
+            if (s7A1.mode === 'gaylussac') {
+                ctx.fillStyle = "#fda4af"; ctx.font = "bold 10px Inter, sans-serif";
+                ctx.fillText("TERKUNCI", cylX + cylW / 2 - 24, pistonY - 52);
+            }
+
+            // Manometer Digital & Analog Mini di atas silinder
+            const gaugeX = cylX + cylW + 32, gaugeY = 58;
+            ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(gaugeX, gaugeY, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            const needleAng = -Math.PI * 0.8 + Math.min(1, s7A1.P / 2000) * Math.PI * 1.6;
+            ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(gaugeX, gaugeY);
+            ctx.lineTo(gaugeX + 19 * Math.cos(needleAng), gaugeY + 19 * Math.sin(needleAng));
+            ctx.stroke();
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 10px Inter, sans-serif";
+            ctx.fillText(`${Math.round(s7A1.P)} kPa`, gaugeX - 22, gaugeY + 40);
+
+            // SISI KANAN: Grafik P-V Real-Time
+            const gx = Math.max(cylX + cylW + 72, w * 0.44);
+            const gy = 36, gw = w - gx - 22, gh = h - 76;
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 12); ctx.fill();
+            ctx.strokeStyle = "#334155"; ctx.stroke();
+
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText("Diagram Keadaan Gas Ideal (P vs V)", gx + 14, gy + 20);
+
+            const padL = 36, padR = 16, padT = 36, padB = 28;
+            const plotW = gw - padL - padR, plotH = gh - padT - padB;
+            const maxV = 10.5, maxP = 1800; // kPa
+
+            const mapX = (v) => gx + padL + (v / maxV) * plotW;
+            const mapY = (p) => gy + padT + plotH - Math.min(1, p / maxP) * plotH;
+
+            // Sumbu X (V) dan Y (P)
+            ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(gx + padL, gy + padT);
+            ctx.lineTo(gx + padL, gy + padT + plotH);
+            ctx.lineTo(gx + padL + plotW, gy + padT + plotH);
+            ctx.stroke();
+
+            ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+            ctx.fillText("P", gx + 14, gy + padT + 10);
+            ctx.fillText("V (Liter)", gx + padL + plotW - 42, gy + padT + plotH + 18);
+
+            // Kurva Isotermal referensi pada suhu T saat ini
+            ctx.strokeStyle = "rgba(129, 140, 248, 0.55)"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+                const vi = 1.2 + (i / 60) * 9.0;
+                const pi = (s7A1.n * 8.314 * s7A1.T) / (vi * 1e-3) / 1000;
+                const px = mapX(vi), py = mapY(pi);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // Titik keadaan gas saat ini
+            const curX = mapX(s7A1.V);
+            const curY = mapY(s7A1.P);
+
+            ctx.save();
+            ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+            ctx.beginPath();
+            ctx.moveTo(gx + padL, curY); ctx.lineTo(curX, curY); ctx.lineTo(curX, gy + padT + plotH);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath(); ctx.arc(curX, curY, 6.5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        // =========================================================================
+        // SUB-MODE 7A-2: JENIS SISTEM TERMODINAMIKA
+        // =========================================================================
+        const s7A2 = {
+            action: 'heat_in',
+            pistonOffset: 0,
+            escapedParticles: []
+        };
+
+        for (let i = 0; i < 12; i++) {
+            s7A2.escapedParticles.push({ y: Math.random(), x: (Math.random() - 0.5) * 30 });
+        }
+
+        function triggerSysAction(act) {
+            s7A2.action = act;
+            const box = document.getElementById('sys-status-box');
+            if (act === 'heat_in') {
+                box.innerHTML = `<div class="font-bold text-orange-400">Kalor Masuk (+Q > 0)</div><p class="text-slate-300">• <strong>Terbuka:</strong> Kalor masuk & molekul uap keluar bebas.<br>• <strong>Tertutup:</strong> Kalor masuk menaikkan suhu & mendorong piston (+W), massa tetap.<br>• <strong>Terisolasi:</strong> Dinding adiabatik menghalangi kalor masuk.</p>`;
+            } else if (act === 'heat_out') {
+                box.innerHTML = `<div class="font-bold text-cyan-400">Kalor Keluar (-Q < 0)</div><p class="text-slate-300">• <strong>Terbuka & Tertutup:</strong> Melepas kalor ke lingkungan dingin sehingga suhu turun.<br>• <strong>Terisolasi:</strong> Suhu dan energi dalam tetap terjaga.</p>`;
+            } else if (act === 'work_by') {
+                box.innerHTML = `<div class="font-bold text-emerald-400">Sistem Melakukan Usaha (+W > 0)</div><p class="text-slate-300">Gas memuai mendorong piston ke atas melawan tekanan luar (+W). Pada sistem terisolasi, ekspansi ini menurunkan suhu internal gas.</p>`;
+            } else {
+                box.innerHTML = `<div class="font-bold text-rose-400">Lingkungan Melakukan Usaha (-W < 0)</div><p class="text-slate-300">Piston ditekan ke bawah memampatkan gas (-W). Pada sistem tertutup & terisolasi, pemampatan meningkatkan energi dalam gas.</p>`;
+            }
+        }
+
+        function update7A2(dt) {
+            const targetP = (s7A2.action === 'heat_in' || s7A2.action === 'work_by') ? -24 : 18;
+            s7A2.pistonOffset += (targetP - s7A2.pistonOffset) * 3.5 * dt;
+
+            s7A2.escapedParticles.forEach(p => {
+                p.y += 0.45 * dt;
+                if (p.y > 1) p.y -= 1;
+            });
+        }
+
+        function draw7A2() {
+            const ctx = document.getElementById('canvas-7A2').getContext('2d');
+            const { width: w, height: h } = app.dims['7A2'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const systems = [
+                { title: "1. Sistem Terbuka", sub: "Massa & Energi Bertukar", type: 'open', col: "#38bdf8" },
+                { title: "2. Sistem Tertutup", sub: "Hanya Energi (Massa Tetap)", type: 'closed', col: "#34d399" },
+                { title: "3. Sistem Terisolasi", sub: "Adiabatik (Massa & Kalor 0)", type: 'isolated', col: "#fbbf24" }
+            ];
+
+            const boxW = Math.min(145, w * 0.25);
+            const boxBot = h - 75, boxH = 175;
+
+            systems.forEach((sys, idx) => {
+                const cx = ((idx + 0.5) / 3) * w;
+                const bx = cx - boxW / 2;
+
+                // Judul sistem
+                ctx.fillStyle = sys.col; ctx.font = "bold 12px Inter, sans-serif";
+                const tw = ctx.measureText(sys.title).width;
+                ctx.fillText(sys.title, cx - tw / 2, 28);
+                ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+                const sw = ctx.measureText(sys.sub).width;
+                ctx.fillText(sys.sub, cx - sw / 2, 43);
+
+                // Dinding Wadah
+                ctx.strokeStyle = sys.type === 'isolated' ? "#f59e0b" : "#94a3b8";
+                ctx.lineWidth = sys.type === 'isolated' ? 8 : 3;
+                ctx.beginPath();
+                ctx.moveTo(bx, boxBot - boxH);
+                ctx.lineTo(bx, boxBot);
+                ctx.lineTo(bx + boxW, boxBot);
+                ctx.lineTo(bx + boxW, boxBot - boxH);
+                if (sys.type === 'isolated') {
+                    ctx.closePath(); // Tertutup rapat dinding isolator
+                }
+                ctx.stroke();
+
+                // Piston pada sistem tertutup
+                if (sys.type === 'closed') {
+                    const py = boxBot - boxH * 0.68 + s7A2.pistonOffset;
+                    ctx.fillStyle = "#64748b";
+                    ctx.fillRect(bx + 2, py - 10, boxW - 4, 10);
+                    ctx.fillRect(cx - 5, py - 34, 10, 24);
+                    if (s7A2.action === 'work_by') {
+                        drawVector(ctx, cx + 22, py - 4, cx + 22, py - 34, "#34d399", 2.5, "+W");
+                    } else if (s7A2.action === 'work_on') {
+                        drawVector(ctx, cx + 22, py - 34, cx + 22, py - 4, "#f43f5e", 2.5, "-W");
+                    }
+                }
+
+                // Partikel di dalam wadah
+                const pCol = s7A2.action === 'heat_in' ? "#fb923c" : (s7A2.action === 'heat_out' ? "#38bdf8" : "#a5b4fc");
+                ctx.fillStyle = pCol;
+                for (let k = 0; k < 14; k++) {
+                    const px = bx + 16 + ((k * 37 + Math.sin(app.time * 4 + k) * 14) % (boxW - 32));
+                    const py = boxBot - 16 - ((k * 29 + Math.cos(app.time * 4 + k) * 14) % (boxH * 0.55));
+                    ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // Partikel keluar-masuk pada sistem terbuka
+                if (sys.type === 'open') {
+                    s7A2.escapedParticles.forEach(ep => {
+                        const py = (boxBot - boxH * 0.65) - ep.y * 85;
+                        ctx.fillStyle = "rgba(56, 189, 248, 0.75)";
+                        ctx.beginPath(); ctx.arc(cx + ep.x, py, 3.2, 0, Math.PI * 2); ctx.fill();
+                    });
+                }
+
+                // Panah Aliran Kalor Q di bawah wadah (kecuali Terisolasi)
+                if (sys.type !== 'isolated') {
+                    if (s7A2.action === 'heat_in') {
+                        drawVector(ctx, cx, boxBot + 42, cx, boxBot + 8, "#f97316", 3, "+Q", { x: 20, y: 0 });
+                    } else if (s7A2.action === 'heat_out') {
+                        drawVector(ctx, cx, boxBot + 8, cx, boxBot + 42, "#38bdf8", 3, "-Q", { x: 20, y: 0 });
+                    }
+                } else {
+                    ctx.fillStyle = "#fbbf24"; ctx.font = "bold 10px Inter, sans-serif";
+                    ctx.fillText("Q = 0, W = 0", cx - 28, boxBot + 24);
+                }
+            });
+        }
+
+        // =========================================================================
+        // SUB-MODE 7B-1: 4 PROSES TERMODINAMIKA & HUKUM I (Q = dU + W)
+        // =========================================================================
+        const s7B1 = {
+            proc: 'isobaric', // 'isobaric' | 'isochoric' | 'isothermal' | 'adiabatic'
+            p1: 200,          // kPa
+            v1: 3.0,          // Liter
+            ratio: 2.0,       // V2/V1 atau P2/P1
+            progress: 1.0,    // 0..1 animasi proses
+            animating: false,
+            gamma: 5 / 3      // Gas monoatomik
+        };
+
+        function setThermoProcess(proc) {
+            s7B1.proc = proc;
+            ['isobaric', 'isochoric', 'isothermal', 'adiabatic'].forEach(p => {
+                document.getElementById(`tp-${p}`).className = p === proc
+                    ? "py-2 px-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm"
+                    : "py-2 px-2.5 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200";
+            });
+
+            document.getElementById('tp-ratio-lbl').textContent = proc === 'isochoric'
+                ? "Rasio Tekanan (P₂ / P₁)"
+                : "Rasio Volume (V₂ / V₁)";
+            update7B1Calc();
+        }
+
+        ['tp-p1', 'tp-v1', 'tp-ratio'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s7B1.p1 = parseFloat(document.getElementById('tp-p1').value);
+                s7B1.v1 = parseFloat(document.getElementById('tp-v1').value);
+                s7B1.ratio = parseFloat(document.getElementById('tp-ratio').value);
+                s7B1.progress = 1.0;
+                s7B1.animating = false;
+                update7B1Calc();
+            });
+        });
+
+        function runThermoProcess() {
+            s7B1.progress = 0;
+            s7B1.animating = true;
+        }
+
+        function resetThermoProcess() {
+            s7B1.progress = 0;
+            s7B1.animating = false;
+        }
+
+        function compute7B1States() {
+            const P1 = s7B1.p1 * 1000; // Pa
+            const V1 = s7B1.v1 * 1e-3; // m^3
+            const n = 1.0, R = 8.314;
+            const T1 = (P1 * V1) / (n * R);
+
+            let P2 = P1, V2 = V1, T2 = T1, W = 0, dU = 0, Q = 0;
+
+            if (s7B1.proc === 'isobaric') {
+                P2 = P1;
+                V2 = V1 * s7B1.ratio;
+                T2 = T1 * s7B1.ratio;
+                W = P1 * (V2 - V1);
+                dU = 1.5 * n * R * (T2 - T1);
+                Q = dU + W;
+            } else if (s7B1.proc === 'isochoric') {
+                V2 = V1;
+                P2 = P1 * s7B1.ratio;
+                T2 = T1 * s7B1.ratio;
+                W = 0;
+                dU = 1.5 * n * R * (T2 - T1);
+                Q = dU;
+            } else if (s7B1.proc === 'isothermal') {
+                V2 = V1 * s7B1.ratio;
+                P2 = P1 / s7B1.ratio;
+                T2 = T1;
+                W = P1 * V1 * Math.log(V2 / V1);
+                dU = 0;
+                Q = W;
+            } else {
+                // Adiabatik: P1 * V1^gamma = P2 * V2^gamma
+                V2 = V1 * s7B1.ratio;
+                P2 = P1 * Math.pow(V1 / V2, s7B1.gamma);
+                T2 = T1 * Math.pow(V1 / V2, s7B1.gamma - 1);
+                Q = 0;
+                dU = 1.5 * n * R * (T2 - T1);
+                W = -dU;
+            }
+
+            return { P1, V1, T1, P2, V2, T2, Q, dU, W };
+        }
+
+        function update7B1Calc() {
+            document.getElementById('tp-p1-val').textContent = `${s7B1.p1} kPa`;
+            document.getElementById('tp-v1-val').textContent = `${s7B1.v1.toFixed(1)} L`;
+
+            const st = compute7B1States();
+            const v2L = st.V2 * 1000;
+            const p2Kpa = st.P2 / 1000;
+
+            if (s7B1.proc === 'isochoric') {
+                const act = s7B1.ratio > 1 ? "Pemanasan" : (s7B1.ratio < 1 ? "Pendinginan" : "Tetap");
+                document.getElementById('tp-ratio-val').textContent = `${s7B1.ratio.toFixed(1)}× (${act} ke ${p2Kpa.toFixed(0)} kPa)`;
+            } else {
+                const act = s7B1.ratio > 1 ? "Ekspansi" : (s7B1.ratio < 1 ? "Kompresi" : "Tetap");
+                document.getElementById('tp-ratio-val').textContent = `${s7B1.ratio.toFixed(1)}× (${act} ke ${v2L.toFixed(1)} L)`;
+            }
+
+            const procNames = {
+                isobaric: "Proses Isobarik (P Konstan)",
+                isochoric: "Proses Isokhorik (V Konstan)",
+                isothermal: "Proses Isotermal (T Konstan)",
+                adiabatic: "Proses Adiabatik (Q = 0)"
+            };
+            document.getElementById('title-7B1').textContent = `${procNames[s7B1.proc]} — Piston & Luas Usaha W = ∫ P dV`;
+            document.getElementById('badge-7B1').textContent = st.W > 1 ? "Ekspansi (W > 0)" : (st.W < -1 ? "Kompresi (W < 0)" : "Isokhorik (W = 0)");
+
+            const fmt = (val) => `${val > 0.5 ? '+' : ''}${Math.round(val)} J`;
+            document.getElementById('h1-read-q').textContent = fmt(st.Q);
+            document.getElementById('h1-read-du').textContent = fmt(st.dU);
+            document.getElementById('h1-read-w').textContent = fmt(st.W);
+
+            document.getElementById('h1-desc-q').textContent = st.Q > 0.5 ? "Kalor diserap sistem" : (st.Q < -0.5 ? "Kalor dilepas sistem" : "Tidak ada pertukaran kalor");
+            document.getElementById('h1-desc-du').textContent = st.dU > 0.5 ? "Suhu gas meningkat" : (st.dU < -0.5 ? "Suhu gas menurun" : "Suhu konstan (ΔT = 0)");
+            document.getElementById('h1-desc-w').textContent = st.W > 0.5 ? "Sistem melakukan usaha" : (st.W < -0.5 ? "Sistem dikenai usaha" : "Volume tetap (ΔV = 0)");
+
+            document.getElementById('tp-st1').textContent = `${s7B1.p1}kPa, ${s7B1.v1.toFixed(1)}L, ${st.T1.toFixed(0)}K`;
+            document.getElementById('tp-st2').textContent = `${p2Kpa.toFixed(0)}kPa, ${v2L.toFixed(1)}L, ${st.T2.toFixed(0)}K`;
+            document.getElementById('tp-eq-check').textContent = `Q (${fmt(st.Q)}) = ΔU (${fmt(st.dU)}) + W (${fmt(st.W)})`;
+        }
+
+        function update7B1(dt) {
+            if (s7B1.animating) {
+                s7B1.progress = Math.min(1.0, s7B1.progress + dt * 0.65);
+                if (s7B1.progress >= 1.0) s7B1.animating = false;
+            }
+        }
+
+        function draw7B1() {
+            const ctx = document.getElementById('canvas-7B1').getContext('2d');
+            const { width: w, height: h } = app.dims['7B1'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const st = compute7B1States();
+            const u = s7B1.progress;
+
+            // Interpolasi keadaan sesaat
+            const curV = st.V1 + (st.V2 - st.V1) * u;
+            let curP = st.P1;
+            if (s7B1.proc === 'isochoric') curP = st.P1 + (st.P2 - st.P1) * u;
+            else if (s7B1.proc === 'isothermal') curP = (st.P1 * st.V1) / curV;
+            else if (s7B1.proc === 'adiabatic') curP = st.P1 * Math.pow(st.V1 / curV, s7B1.gamma);
+            const curT = (curP * curV) / 8.314;
+
+            // SISI KIRI: Silinder Piston Dinamis
+            const cylX = 44, cylW = Math.min(165, w * 0.28);
+            const cylBot = h - 55, cylMaxH = h - 125;
+            const curVL = curV * 1000;
+            const chamberH = Math.max(28, Math.min(cylMaxH, (curVL / 15.0) * cylMaxH));
+            const pistonY = cylBot - chamberH;
+
+            // Warna gas dalam silinder sesuai suhu sesaat
+            ctx.fillStyle = tempToColor(curT);
+            ctx.globalAlpha = 0.28;
+            ctx.fillRect(cylX + 2, pistonY, cylW - 4, chamberH);
+            ctx.globalAlpha = 1.0;
+
+            // Dinding silinder
+            ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cylX, cylBot - cylMaxH - 10);
+            ctx.lineTo(cylX, cylBot);
+            ctx.lineTo(cylX + cylW, cylBot);
+            ctx.lineTo(cylX + cylW, cylBot - cylMaxH - 10);
+            ctx.stroke();
+
+            // Piston
+            ctx.fillStyle = "#64748b";
+            ctx.fillRect(cylX + 2, pistonY - 11, cylW - 4, 11);
+            ctx.fillRect(cylX + cylW / 2 - 5, pistonY - 38, 10, 27);
+
+            // Panah Kerja W pada piston
+            if (st.W > 1) {
+                drawVector(ctx, cylX + cylW / 2 + 24, pistonY - 4, cylX + cylW / 2 + 24, pistonY - 36, "#10b981", 3, "+W");
+            } else if (st.W < -1) {
+                drawVector(ctx, cylX + cylW / 2 + 24, pistonY - 36, cylX + cylW / 2 + 24, pistonY - 4, "#f43f5e", 3, "-W");
+            }
+
+            // Panah Kalor Q di bawah silinder
+            if (st.Q > 1) {
+                drawVector(ctx, cylX + cylW / 2, cylBot + 42, cylX + cylW / 2, cylBot + 6, "#f97316", 3, "+Q", { x: 24, y: 0 });
+            } else if (st.Q < -1) {
+                drawVector(ctx, cylX + cylW / 2, cylBot + 6, cylX + cylW / 2, cylBot + 42, "#38bdf8", 3, "-Q", { x: 24, y: 0 });
+            }
+
+            // SISI KANAN: Diagram P-V dengan Arsir Luas Usaha W
+            const gx = Math.max(cylX + cylW + 46, w * 0.42);
+            const gy = 34, gw = w - gx - 22, gh = h - 72;
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 12); ctx.fill();
+            ctx.strokeStyle = "#334155"; ctx.stroke();
+
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText("Diagram P-V & Luas Usaha W = ∫ P dV", gx + 14, gy + 20);
+
+            const padL = 36, padR = 16, padT = 36, padB = 28;
+            const plotW = gw - padL - padR, plotH = gh - padT - padB;
+            const maxVL = 16.0, maxPKpa = 1000;
+
+            const mapX = (vLit) => gx + padL + Math.min(1, vLit / maxVL) * plotW;
+            const mapY = (pKpa) => gy + padT + plotH - Math.min(1, pKpa / maxPKpa) * plotH;
+
+            // Sumbu koordinat
+            ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(gx + padL, gy + padT);
+            ctx.lineTo(gx + padL, gy + padT + plotH);
+            ctx.lineTo(gx + padL + plotW, gy + padT + plotH);
+            ctx.stroke();
+
+            // Arsir area di bawah kurva P-V (jika V berubah)
+            if (Math.abs(curV - st.V1) > 1e-5) {
+                ctx.save();
+                ctx.fillStyle = st.W >= 0 ? "rgba(16, 185, 129, 0.28)" : "rgba(244, 63, 94, 0.28)";
+                ctx.beginPath();
+                ctx.moveTo(mapX(st.V1 * 1000), gy + padT + plotH);
+                const steps = 45;
+                for (let i = 0; i <= steps; i++) {
+                    const frac = (i / steps) * u;
+                    const vi = st.V1 + (st.V2 - st.V1) * frac;
+                    let pi = st.P1;
+                    if (s7B1.proc === 'isothermal') pi = (st.P1 * st.V1) / vi;
+                    else if (s7B1.proc === 'adiabatic') pi = st.P1 * Math.pow(st.V1 / vi, s7B1.gamma);
+                    ctx.lineTo(mapX(vi * 1000), mapY(pi / 1000));
+                }
+                ctx.lineTo(mapX(curVL), gy + padT + plotH);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Garis Kurva Proses dari Keadaan 1 ke Sesaat
+            ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3;
+            ctx.beginPath();
+            const steps = 45;
+            for (let i = 0; i <= steps; i++) {
+                const frac = (i / steps) * u;
+                const vi = st.V1 + (st.V2 - st.V1) * frac;
+                let pi = st.P1;
+                if (s7B1.proc === 'isochoric') pi = st.P1 + (st.P2 - st.P1) * frac;
+                else if (s7B1.proc === 'isothermal') pi = (st.P1 * st.V1) / vi;
+                else if (s7B1.proc === 'adiabatic') pi = st.P1 * Math.pow(st.V1 / vi, s7B1.gamma);
+                const px = mapX(vi * 1000), py = mapY(pi / 1000);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // Titik Awal (1) & Titik Sesaat (2)
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath(); ctx.arc(mapX(st.V1 * 1000), mapY(st.P1 / 1000), 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath(); ctx.arc(mapX(curVL), mapY(curP / 1000), 6, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // =========================================================================
+        // SUB-MODE 7B-2: HUKUM II TERMODINAMIKA — CARNOT ENGINE & HEAT PUMP
+        // =========================================================================
+        const s7B2 = {
+            mode: 'engine', // 'engine' | 'fridge'
+            T1: 600,        // K
+            T2: 300,        // K
+            energyIn: 1000, // Q1 (engine) atau W (fridge)
+            cyclePhase: 0   // 0..4 menyusuri siklus Carnot A->B->C->D->A
+        };
+
+        function setCarnotMode(mode) {
+            s7B2.mode = mode;
+            document.getElementById('cm-engine').className = mode === 'engine'
+                ? "py-2 px-3 text-xs font-bold rounded-xl bg-orange-600 text-white shadow-sm text-left flex justify-between items-center"
+                : "py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-left flex justify-between items-center";
+            document.getElementById('cm-fridge').className = mode === 'fridge'
+                ? "py-2 px-3 text-xs font-bold rounded-xl bg-cyan-600 text-white shadow-sm text-left flex justify-between items-center"
+                : "py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-left flex justify-between items-center";
+
+            document.getElementById('c7b-in-lbl').textContent = mode === 'engine'
+                ? "Kalor Masukan (Q₁)"
+                : "Kerja Kompresor (W)";
+            update7B2Calc();
+        }
+
+        ['c7b-t1', 'c7b-t2', 'c7b-in'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s7B2.T1 = parseFloat(document.getElementById('c7b-t1').value);
+                s7B2.T2 = parseFloat(document.getElementById('c7b-t2').value);
+                s7B2.energyIn = parseFloat(document.getElementById('c7b-in').value);
+                update7B2Calc();
+            });
+        });
+
+        function update7B2Calc() {
+            document.getElementById('c7b-t1-val').textContent = `${s7B2.T1} K`;
+            document.getElementById('c7b-t2-val').textContent = `${s7B2.T2} K`;
+            document.getElementById('c7b-in-val').textContent = `${s7B2.energyIn} J`;
+
+            if (s7B2.mode === 'engine') {
+                const eta = 1 - s7B2.T2 / s7B2.T1;
+                const Q1 = s7B2.energyIn;
+                const W = eta * Q1;
+                const Q2 = Q1 - W;
+
+                document.getElementById('title-7B2').textContent = "Diagram Aliran Energi Sankey & Siklus Carnot P-V (Mesin Kalor)";
+                document.getElementById('badge-7B2').textContent = `Efisiensi Carnot η = ${(eta * 100).toFixed(1)}%`;
+                document.getElementById('badge-7B2').className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+
+                document.getElementById('h2-l1').textContent = "Efisiensi Carnot (η)";
+                document.getElementById('h2-v1').textContent = `${(eta * 100).toFixed(1)}%`;
+                document.getElementById('h2-l2').textContent = "Kalor Diserap (Q₁)";
+                document.getElementById('h2-v2').textContent = `${Math.round(Q1)} J`;
+                document.getElementById('h2-l3').textContent = "Usaha Dihasilkan (W)";
+                document.getElementById('h2-v3').textContent = `${Math.round(W)} J`;
+                document.getElementById('h2-l4').textContent = "Kalor Terbuang (Q₂)";
+                document.getElementById('h2-v4').textContent = `${Math.round(Q2)} J`;
+
+                document.getElementById('carnot-extra-row').innerHTML = `<span class="text-slate-400">Hukum II (Kelvin-Planck):</span><strong class="text-amber-300">η < 100% (T₂ > 0 K)</strong>`;
+                return { Q1, W, Q2 };
+            } else {
+                const W = s7B2.energyIn;
+                const copCool = s7B2.T2 / (s7B2.T1 - s7B2.T2);
+                const copHeat = s7B2.T1 / (s7B2.T1 - s7B2.T2);
+                const Q2 = copCool * W;
+                const Q1 = Q2 + W;
+
+                document.getElementById('title-7B2').textContent = "Diagram Aliran Energi & Siklus Carnot Terbalik (Kulkas / Pompa Kalor)";
+                document.getElementById('badge-7B2').textContent = `COP Kulkas = ${copCool.toFixed(2)} | COP Pompa = ${copHeat.toFixed(2)}`;
+                document.getElementById('badge-7B2').className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800";
+
+                document.getElementById('h2-l1').textContent = "COP Kulkas / Pompa";
+                document.getElementById('h2-v1').textContent = `${copCool.toFixed(2)} / ${copHeat.toFixed(2)}`;
+                document.getElementById('h2-l2').textContent = "Kalor Dibuang ke T₁ (Q₁)";
+                document.getElementById('h2-v2').textContent = `${Math.round(Q1)} J`;
+                document.getElementById('h2-l3').textContent = "Kerja Kompresor (W)";
+                document.getElementById('h2-v3').textContent = `${Math.round(W)} J`;
+                document.getElementById('h2-l4').textContent = "Kalor Diserap dari T₂ (Q₂)";
+                document.getElementById('h2-v4').textContent = `${Math.round(Q2)} J`;
+
+                document.getElementById('carnot-extra-row').innerHTML = `<span class="text-slate-400">Hukum II (Clausius):</span><strong class="text-cyan-300">Butuh Kerja W > 0</strong>`;
+                return { Q1, W, Q2 };
+            }
+        }
+
+        function update7B2(dt) {
+            s7B2.cyclePhase = (s7B2.cyclePhase + dt * 0.9) % 4;
+        }
+
+        function draw7B2() {
+            const ctx = document.getElementById('canvas-7B2').getContext('2d');
+            const { width: w, height: h } = app.dims['7B2'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const { Q1, W, Q2 } = update7B2Calc();
+            const isEngine = s7B2.mode === 'engine';
+
+            // SISI KIRI: Diagram Aliran Energi (Sankey Animated Flow)
+            const leftW = w * 0.44;
+            const cx = leftW * 0.44;
+            const resH = 44, resW = Math.min(150, leftW * 0.72);
+            const topY = 28, botY = h - 28 - resH, midY = h * 0.5;
+
+            // Reservoir Panas T1 (Atas)
+            ctx.fillStyle = "#dc2626";
+            ctx.beginPath(); ctx.roundRect(cx - resW / 2, topY, resW, resH, 10); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(`Reservoir T₁ = ${s7B2.T1} K`, cx - resW / 2 + 16, topY + 26);
+
+            // Reservoir Dingin T2 (Bawah)
+            ctx.fillStyle = "#0284c7";
+            ctx.beginPath(); ctx.roundRect(cx - resW / 2, botY, resW, resH, 10); ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(`Reservoir T₂ = ${s7B2.T2} K`, cx - resW / 2 + 16, botY + 26);
+
+            // Lebar aliran proporsional energi
+            const maxE = Math.max(Q1, 100);
+            const wQ1 = Math.max(6, (Q1 / maxE) * 26);
+            const wQ2 = Math.max(6, (Q2 / maxE) * 26);
+            const wW = Math.max(6, (W / maxE) * 24);
+
+            // Aliran Q1 (antara T1 dan Mesin)
+            ctx.fillStyle = "rgba(249, 115, 22, 0.35)";
+            ctx.fillRect(cx - wQ1 / 2, topY + resH, wQ1, midY - 26 - (topY + resH));
+
+            // Aliran Q2 (antara Mesin dan T2)
+            ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+            ctx.fillRect(cx - wQ2 / 2, midY + 26, wQ2, botY - (midY + 26));
+
+            // Aliran Kerja W (ke kanan)
+            const workEndX = cx + 88;
+            ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
+            ctx.fillRect(cx + 26, midY - wW / 2, workEndX - (cx + 26), wW);
+
+            // Partikel Energi Bergerak (Sankey Flow)
+            const flowT = (app.time * 1.4) % 1;
+            const yQ1 = isEngine
+                ? (topY + resH) + flowT * (midY - 26 - topY - resH)
+                : (midY - 26) - flowT * (midY - 26 - topY - resH);
+            ctx.fillStyle = "#fb923c";
+            ctx.beginPath(); ctx.arc(cx, yQ1, 4.5, 0, Math.PI * 2); ctx.fill();
+
+            const yQ2 = isEngine
+                ? (midY + 26) + flowT * (botY - midY - 26)
+                : botY - flowT * (botY - midY - 26);
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath(); ctx.arc(cx, yQ2, 4.5, 0, Math.PI * 2); ctx.fill();
+
+            const xW = isEngine
+                ? (cx + 26) + flowT * (workEndX - cx - 26)
+                : workEndX - flowT * (workEndX - cx - 26);
+            ctx.fillStyle = "#34d399";
+            ctx.beginPath(); ctx.arc(xW, midY, 4.5, 0, Math.PI * 2); ctx.fill();
+
+            // Lingkaran Mesin Siklik di Tengah
+            ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(cx, midY, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#fbbf24"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(isEngine ? "MESIN" : "POMPA", cx - 19, midY + 4);
+
+            // Label Q1, Q2, W
+            ctx.fillStyle = "#fdba74"; ctx.fillText(`Q₁=${Math.round(Q1)}J`, cx + wQ1 / 2 + 6, (topY + resH + midY - 26) / 2);
+            ctx.fillStyle = "#7dd3fc"; ctx.fillText(`Q₂=${Math.round(Q2)}J`, cx + wQ2 / 2 + 6, (midY + 26 + botY) / 2);
+            ctx.fillStyle = "#6ee7b7"; ctx.fillText(`W=${Math.round(W)}J`, cx + 32, midY - wW / 2 - 6);
+
+            // SISI KANAN: Diagram Siklus Carnot P-V (A -> B -> C -> D -> A)
+            const gx = leftW + 12, gy = 30, gw = w - gx - 20, gh = h - 60;
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 12); ctx.fill();
+            ctx.strokeStyle = "#334155"; ctx.stroke();
+
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(isEngine ? "Siklus Carnot P-V (Searah Jarum Jam)" : "Siklus Carnot Terbalik (Berlawanan Jarum Jam)", gx + 14, gy + 20);
+
+            const padL = 32, padR = 18, padT = 36, padB = 26;
+            const plotW = gw - padL - padR, plotH = gh - padT - padB;
+
+            // Sumbu P-V
+            ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(gx + padL, gy + padT);
+            ctx.lineTo(gx + padL, gy + padT + plotH);
+            ctx.lineTo(gx + padL + plotW, gy + padT + plotH);
+            ctx.stroke();
+
+            // 4 Titik Sudut Siklus Carnot ternormalisasi pada plot
+            const ptA = { x: gx + padL + plotW * 0.16, y: gy + padT + plotH * 0.16 };
+            const ptB = { x: gx + padL + plotW * 0.56, y: gy + padT + plotH * 0.38 };
+            const ptC = { x: gx + padL + plotW * 0.86, y: gy + padT + plotH * 0.78 };
+            const ptD = { x: gx + padL + plotW * 0.36, y: gy + padT + plotH * 0.62 };
+
+            // Arsir Luas Siklus Carnot (= Usaha W)
+            ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+            ctx.beginPath();
+            ctx.moveTo(ptA.x, ptA.y);
+            ctx.quadraticCurveTo((ptA.x + ptB.x) / 2 - 8, (ptA.y + ptB.y) / 2 + 12, ptB.x, ptB.y);
+            ctx.quadraticCurveTo((ptB.x + ptC.x) / 2 - 6, (ptB.y + ptC.y) / 2 + 14, ptC.x, ptC.y);
+            ctx.quadraticCurveTo((ptC.x + ptD.x) / 2 + 6, (ptC.y + ptD.y) / 2 - 10, ptD.x, ptD.y);
+            ctx.quadraticCurveTo((ptD.x + ptA.x) / 2 + 8, (ptD.y + ptA.y) / 2 - 12, ptA.x, ptA.y);
+            ctx.fill();
+
+            // Kurva A-B (Isotermal T1 - Merah) & C-D (Isotermal T2 - Biru) & Adiabatik (Kuning)
+            drawQuadCurve(ctx, ptA, ptB, -8, 12, "#f43f5e", 2.8);
+            drawQuadCurve(ctx, ptB, ptC, -6, 14, "#fbbf24", 2.5);
+            drawQuadCurve(ctx, ptC, ptD, 6, -10, "#38bdf8", 2.8);
+            drawQuadCurve(ctx, ptD, ptA, 8, -12, "#fbbf24", 2.5);
+
+            // Label Titik A, B, C, D
+            ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText("A", ptA.x - 14, ptA.y - 4);
+            ctx.fillText("B", ptB.x + 8, ptB.y - 4);
+            ctx.fillText("C", ptC.x + 6, ptC.y + 10);
+            ctx.fillText("D", ptD.x - 16, ptD.y + 12);
+
+            // Titik animasi menyusuri siklus
+            const phase = isEngine ? s7B2.cyclePhase : (4 - s7B2.cyclePhase) % 4;
+            const seg = Math.floor(phase);
+            const tSeg = phase - seg;
+            const pairs = [[ptA, ptB], [ptB, ptC], [ptC, ptD], [ptD, ptA]];
+            const [pStart, pEnd] = pairs[seg];
+            const dotX = pStart.x + (pEnd.x - pStart.x) * tSeg;
+            const dotY = pStart.y + (pEnd.y - pStart.y) * tSeg;
+
+            ctx.fillStyle = "#10b981";
+            ctx.beginPath(); ctx.arc(dotX, dotY, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        function drawQuadCurve(ctx, p1, p2, ox, oy, col, lw) {
+            ctx.strokeStyle = col; ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.quadraticCurveTo((p1.x + p2.x) / 2 + ox, (p1.y + p2.y) / 2 + oy, p2.x, p2.y);
+            ctx.stroke();
+        }
+
+        // =========================================================================
+        // MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastTime = 0;
+
+        function mainLoop(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+            app.time += dt;
+
+            if (app.tab === '7A') {
+                if (app.sub7A === '7A1') {
+                    update7A1(dt);
+                    draw7A1();
+                } else {
+                    update7A2(dt);
+                    draw7A2();
+                }
+            } else {
+                if (app.sub7B === '7B1') {
+                    update7B1(dt);
+                    draw7B1();
+                } else {
+                    update7B2(dt);
+                    draw7B2();
+                }
+            }
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.onload = function () {
+            resizeAllCanvases();
+            updateGasIdealCalc();
+            update7B1Calc();
+            update7B2Calc();
+            renderMath();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>

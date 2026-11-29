@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Fisika Interaktif: Bab 5 — Gelombang, Bunyi & Cahaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk Rumus Matematika -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 17px;
+            width: 17px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .slider-emerald::-webkit-slider-thumb { background: #10b981 !important; }
+        .slider-amber::-webkit-slider-thumb { background: #f59e0b !important; }
+        .slider-rose::-webkit-slider-thumb { background: #f43f5e !important; }
+        .slider-cyan::-webkit-slider-thumb { background: #06b6d4 !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Sticky Header & Navigasi Utama -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <!-- Judul Modul -->
+            <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm shadow-indigo-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600 block">Laboratorium Fisika Virtual</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Bab 5: Gelombang, Bunyi & Cahaya</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Navigasi Tab 5A, 5B, 5C -->
+            <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full lg:w-auto overflow-x-auto">
+                <button onclick="switchMainTab('5A')" id="nav-5A" class="main-tab flex-1 lg:flex-none px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap">
+                    5A. Gelombang Mekanik
+                </button>
+                <button onclick="switchMainTab('5B')" id="nav-5B" class="main-tab flex-1 lg:flex-none px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    5B. Gelombang Bunyi
+                </button>
+                <button onclick="switchMainTab('5C')" id="nav-5C" class="main-tab flex-1 lg:flex-none px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    5C. Gelombang Cahaya
+                </button>
+            </nav>
+
+            <!-- Kontrol Global: Play/Pause, Slow Motion (0.5x), Reset -->
+            <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+                <button onclick="toggleGlobalPlay()" id="btn-global-play" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5">
+                    <span id="icon-global-play">⏸</span> <span id="lbl-global-play">Jeda</span>
+                </button>
+                <button onclick="toggleSlowMo()" id="btn-global-slow" class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center justify-center gap-1">
+                    🐢 <span>0.5x</span>
+                </button>
+                <button onclick="resetCurrentSim()" class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-all flex items-center justify-center gap-1">
+                    ↺ <span>Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama (Layout 2 Kolom: 7-Col Canvas+Telemetry kiri, 5-Col Kontrol+Teori kanan) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5A: GELOMBANG MEKANIK                                             -->
+        <!-- ===================================================================== -->
+        <section id="sec-5A" class="tab-sec space-y-5">
+            <!-- Sub-mode selector 5A -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSub5A('5A1')" id="btn-5A1" class="flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    5A-1: Transversal, Longitudinal & Beda Fase
+                </button>
+                <button onclick="setSub5A('5A2')" id="btn-5A2" class="flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    5A-2: Prinsip Gelombang (Superposisi & Stasioner)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri (7 Col): Canvas & Telemetri -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
+                                <h2 id="title-5A" class="font-bold text-slate-800 text-xs sm:text-sm">Gelombang Berjalan & Analisis Beda Fase (Titik P dan Q)</h2>
+                            </div>
+                            <span id="badge-5A" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                Sefase ($\Delta\varphi = 1.00$)
+                            </span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[410px] bg-slate-900" id="wrap-canvas-5A">
+                            <canvas id="canvas-5A"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Telemetri Real-time 5A -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5A-l1" class="text-[11px] font-semibold text-slate-500">Cepat Rambat ($v = \lambda f$)</div>
+                            <div id="tele-5A-v1" class="text-base sm:text-lg font-extrabold text-indigo-600 mt-0.5">2.00 m/s</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5A-l2" class="text-[11px] font-semibold text-slate-500">Periode ($T = 1/f$)</div>
+                            <div id="tele-5A-v2" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">2.00 s</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5A-l3" class="text-[11px] font-semibold text-slate-500">Beda Fase ($\Delta\varphi$)</div>
+                            <div id="tele-5A-v3" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">1.00</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5A-l4" class="text-[11px] font-semibold text-slate-500">Sudut Fase ($\Delta\theta$)</div>
+                            <div id="tele-5A-v4" class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">2.00π rad (360°)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 Col): Kontrol Interaktif & Teori KaTeX -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- KONTROL 5A-1 -->
+                    <div id="ctrl-5A1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <span class="font-bold text-slate-800 text-sm">Jenis Gelombang:</span>
+                            <div class="flex bg-slate-100 p-1 rounded-xl">
+                                <button onclick="setWaveType5A('transversal')" id="wt-trans" class="px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm">Transversal</button>
+                                <button onclick="setWaveType5A('longitudinal')" id="wt-long" class="px-3 py-1 text-xs font-bold rounded-lg text-slate-600">Longitudinal</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Amplitudo ($A$)</span>
+                                    <strong id="v5a-a-val" class="text-indigo-600">1.2 m</strong>
+                                </div>
+                                <input type="range" id="v5a-a" min="0.2" max="2.0" step="0.1" value="1.2" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Frekuensi ($f$)</span>
+                                    <strong id="v5a-f-val" class="text-cyan-600">0.5 Hz</strong>
+                                </div>
+                                <input type="range" id="v5a-f" min="0.2" max="2.0" step="0.1" value="0.5" class="w-full slider-cyan">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-700">Panjang ($\lambda$)</span>
+                                    <strong id="v5a-l-val" class="text-emerald-600">4.0 m</strong>
+                                </div>
+                                <input type="range" id="v5a-l" min="1.0" max="6.0" step="0.2" value="4.0" class="w-full slider-emerald">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 p-3.5 rounded-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Posisi Titik P ($x_1$) & Titik Q ($x_2$)</span>
+                                <span class="text-[10px] text-slate-500">Geser slider / drag di kanvas</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-semibold text-amber-700">Titik P ($x_1$)</span>
+                                        <strong id="v5a-x1-val" class="text-amber-600">2.0 m</strong>
+                                    </div>
+                                    <input type="range" id="v5a-x1" min="0" max="12" step="0.2" value="2.0" class="w-full slider-amber">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-semibold text-rose-700">Titik Q ($x_2$)</span>
+                                        <strong id="v5a-x2-val" class="text-rose-600">6.0 m</strong>
+                                    </div>
+                                    <input type="range" id="v5a-x2" min="0" max="12" step="0.2" value="6.0" class="w-full slider-rose">
+                                </div>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button onclick="setPhasePreset5A(1.0)" class="flex-1 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-100">Sefase ($\Delta x = \lambda$)</button>
+                                <button onclick="setPhasePreset5A(0.5)" class="flex-1 py-1 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded-lg hover:bg-rose-100">Berlawanan ($\Delta x = \frac{1}{2}\lambda$)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 5A-2: SUPERPOSISI & STASIONER -->
+                    <div id="ctrl-5A2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div class="flex bg-slate-100 p-1 rounded-xl">
+                            <button onclick="setPrinciple5A('superposition')" id="pr-super" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm">Superposisi 2 Gelombang</button>
+                            <button onclick="setPrinciple5A('stationary')" id="pr-stat" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600">Gelombang Stasioner</button>
+                        </div>
+
+                        <!-- Kontrol Superposisi -->
+                        <div id="box-superposition" class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Beda Sudut Fase Gelombang 2 ($\Delta\phi_0$)</label>
+                                    <strong id="sup-phi-val" class="text-indigo-600">0° (Konstruktif Maks)</strong>
+                                </div>
+                                <input type="range" id="sup-phi" min="0" max="180" step="15" value="0" class="w-full">
+                                <div class="flex gap-1.5 mt-1.5">
+                                    <button onclick="setSupPhi(0)" class="flex-1 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">0° (Saling Menguatkan)</button>
+                                    <button onclick="setSupPhi(180)" class="flex-1 py-1 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded">180° (Saling Meniadakan)</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Amplitudo Masing-masing ($A_1 = A_2$)</label>
+                                    <strong id="sup-a-val" class="text-cyan-600">0.8 m</strong>
+                                </div>
+                                <input type="range" id="sup-a" min="0.3" max="1.2" step="0.1" value="0.8" class="w-full slider-cyan">
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Gelombang Stasioner -->
+                        <div id="box-stationary" class="hidden space-y-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Ujung Pemantulan Tali</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="setStationaryEnd('fixed')" id="st-end-fixed" class="py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white">Ujung Terikat</button>
+                                    <button onclick="setStationaryEnd('free')" id="st-end-free" class="py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Ujung Bebas</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Orde Harmonik ($n$)</label>
+                                    <strong id="stat-n-val" class="text-emerald-600">n = 2 (2 Perut, 3 Simpul)</strong>
+                                </div>
+                                <input type="range" id="stat-n" min="1" max="5" step="1" value="2" class="w-full slider-emerald">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-amber-700">Titik Inspeksi Amplitudo ($x$ dari ujung pantul)</label>
+                                    <strong id="stat-x-val" class="text-amber-600">1.50 m</strong>
+                                </div>
+                                <input type="range" id="stat-x" min="0" max="6" step="0.1" value="1.5" class="w-full slider-amber">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Teori KaTeX 5A -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">Konsep & Persamaan Gelombang Mekanik</h3>
+                        <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                            <p><strong>1. Gelombang Berjalan & Beda Fase:</strong></p>
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70 text-slate-800">
+                                $$y(x,t) = A \sin(\omega t - kx) \quad | \quad \Delta\varphi = \frac{\Delta x}{\lambda}, \quad \Delta\theta = 2\pi\Delta\varphi$$
+                            </div>
+                            <p><strong>2. Gelombang Stasioner (Paduan Gelombang Datang & Pantul):</strong></p>
+                            <div class="bg-indigo-50/60 p-2.5 rounded-xl border border-indigo-100 text-slate-800 space-y-1">
+                                <div>• Ujung Terikat: $y_p = 2A \sin(kx) \cos(\omega t)$</div>
+                                <div>• Ujung Bebas: $y_p = 2A \cos(kx) \sin(\omega t)$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5B: GELOMBANG BUNYI                                               -->
+        <!-- ===================================================================== -->
+        <section id="sec-5B" class="tab-sec hidden space-y-5">
+            <!-- Sub-mode selector 5B -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSub5B('5B1')" id="btn-5B1" class="flex-1 min-w-[180px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    5B-1: Efek Doppler
+                </button>
+                <button onclick="setSub5B('5B2')" id="btn-5B2" class="flex-1 min-w-[180px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    5B-2: Resonansi Pipa Organa
+                </button>
+                <button onclick="setSub5B('5B3')" id="btn-5B3" class="flex-1 min-w-[180px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    5B-3: Pelayangan & Taraf Intensitas
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri (7 Col): Canvas & Telemetri -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                <h2 id="title-5B" class="font-bold text-slate-800 text-xs sm:text-sm">Simulasi Efek Doppler: Muka Gelombang Sumber & Pendengar</h2>
+                            </div>
+                            <span id="badge-5B" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
+                                Sumber Mendekat ($f_p > f_s$)
+                            </span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[420px] bg-slate-900" id="wrap-canvas-5B">
+                            <canvas id="canvas-5B"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Telemetri Real-time 5B -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5B-l1" class="text-[11px] font-semibold text-slate-500">Frekuensi Sumber ($f_s$)</div>
+                            <div id="tele-5B-v1" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">500 Hz</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5B-l2" class="text-[11px] font-semibold text-slate-500">Frekuensi Pendengar ($f_p$)</div>
+                            <div id="tele-5B-v2" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">548.4 Hz</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5B-l3" class="text-[11px] font-semibold text-slate-500">Pergeseran ($\Delta f$)</div>
+                            <div id="tele-5B-v3" class="text-base sm:text-lg font-extrabold text-indigo-600 mt-0.5">+48.4 Hz</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5B-l4" class="text-[11px] font-semibold text-slate-500">Cepat Rambat Udara ($v$)</div>
+                            <div id="tele-5B-v4" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">340 m/s</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 Col): Kontrol & Teori 5B -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- KONTROL 5B-1: EFEK DOPPLER -->
+                    <div id="ctrl-5B1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Parameter Efek Doppler</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-rose-700">Kecepatan Sumber $v_s$ (+ Mendekat, - Menjauh)</label>
+                                <strong id="dop-vs-val" class="text-rose-600">+30 m/s</strong>
+                            </div>
+                            <input type="range" id="dop-vs" min="-60" max="60" step="5" value="30" class="w-full slider-rose">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-emerald-700">Kecepatan Pendengar $v_p$ (+ Mendekat, - Menjauh)</label>
+                                <strong id="dop-vp-val" class="text-emerald-600">0 m/s</strong>
+                            </div>
+                            <input type="range" id="dop-vp" min="-50" max="50" step="5" value="0" class="w-full slider-emerald">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Frekuensi $f_s$</label>
+                                    <strong id="dop-fs-val" class="text-indigo-600">500 Hz</strong>
+                                </div>
+                                <input type="range" id="dop-fs" min="200" max="1000" step="20" value="500" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Laju Bunyi ($v$)</label>
+                                    <strong id="dop-v-val" class="text-cyan-600">340 m/s</strong>
+                                </div>
+                                <input type="range" id="dop-v" min="320" max="360" step="2" value="340" class="w-full slider-cyan">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 5B-2: PIPA ORGANA -->
+                    <div id="ctrl-5B2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Resonansi Kolom Udara / Pipa Organa</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setPipeType('open')" id="pipe-open" class="py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm">Pipa Organa Terbuka</button>
+                            <button onclick="setPipeType('closed')" id="pipe-closed" class="py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700">Pipa Organa Tertutup</button>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Orde Harmonik ($n$)</label>
+                                <strong id="pipe-n-val" class="text-indigo-600">n = 0 (Nada Dasar $f_0$)</strong>
+                            </div>
+                            <input type="range" id="pipe-n" min="0" max="3" step="1" value="0" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Panjang Pipa ($L$)</label>
+                                <strong id="pipe-l-val" class="text-cyan-600">0.85 m</strong>
+                            </div>
+                            <input type="range" id="pipe-l" min="0.25" max="1.70" step="0.05" value="0.85" class="w-full slider-cyan">
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 5B-3: PELAYANGAN & TARAF INTENSITAS -->
+                    <div id="ctrl-5B3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <div class="space-y-2.5 border-b border-slate-100 pb-3">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">1. Pelayangan Gelombang Bunyi</div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span>Frekuensi $f_1$</span>
+                                        <strong id="beat-f1-val" class="text-cyan-600">440 Hz</strong>
+                                    </div>
+                                    <input type="range" id="beat-f1" min="400" max="450" step="1" value="440" class="w-full slider-cyan">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span>Frekuensi $f_2$</span>
+                                        <strong id="beat-f2-val" class="text-rose-600">444 Hz</strong>
+                                    </div>
+                                    <input type="range" id="beat-f2" min="400" max="450" step="1" value="444" class="w-full slider-rose">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600">2. Taraf Intensitas & Jarak ($r_1 = 1\text{ m}$)</div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span>Jumlah ($n$)</span>
+                                        <strong id="ti-n-val" class="text-indigo-600">10</strong>
+                                    </div>
+                                    <input type="range" id="ti-n" min="1" max="1000" step="1" value="10" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span>$TI_1$ (dB)</span>
+                                        <strong id="ti-1-val" class="text-emerald-600">60 dB</strong>
+                                    </div>
+                                    <input type="range" id="ti-1" min="40" max="90" step="5" value="60" class="w-full slider-emerald">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span>Jarak ($r_2$)</span>
+                                        <strong id="ti-r2-val" class="text-amber-600">10 m</strong>
+                                    </div>
+                                    <input type="range" id="ti-r2" min="1" max="100" step="1" value="10" class="w-full slider-amber">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Teori KaTeX 5B -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-1.5">Persamaan Gelombang Bunyi</h3>
+                        <div class="text-xs text-slate-600 space-y-2">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200/70 text-slate-800">
+                                <strong>Efek Doppler:</strong> $f_p = \left(\frac{v \pm v_p}{v \mp v_s}\right) f_s$
+                            </div>
+                            <div class="bg-indigo-50/60 p-2 rounded-xl border border-indigo-100 text-slate-800 space-y-1">
+                                <div><strong>Pipa Terbuka:</strong> $f_n = \frac{(n+1)v}{2L}$ &nbsp;|&nbsp; <strong>Pipa Tertutup:</strong> $f_n = \frac{(2n+1)v}{4L}$</div>
+                                <div><strong>Pelayangan:</strong> $f_p = |f_1 - f_2|$ &nbsp;|&nbsp; <strong>Taraf Intensitas:</strong> $TI_n = TI_1 + 10\log n - 20\log\left(\frac{r_2}{r_1}\right)$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5C: GELOMBANG CAHAYA                                              -->
+        <!-- ===================================================================== -->
+        <section id="sec-5C" class="tab-sec hidden space-y-5">
+            <!-- Sub-mode selector 5C -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+                <button onclick="setSub5C('5C1')" id="btn-5C1" class="flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    5C-1: Interferensi Celah Ganda (Young) & Difraksi Celah Tunggal
+                </button>
+                <button onclick="setSub5C('5C2')" id="btn-5C2" class="flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    5C-2: Polarisasi Cahaya (Hukum Malus)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri (7 Col): Canvas & Telemetri -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span id="dot-5C" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                <h2 id="title-5C" class="font-bold text-slate-800 text-xs sm:text-sm">Meja Optik Interferensi Celah Ganda Young & Pola Frinji Layar</h2>
+                            </div>
+                            <span id="badge-5C" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                $\lambda = 532\text{ nm}$ (Hijau)
+                            </span>
+                        </div>
+                        <div class="relative w-full h-80 sm:h-[420px] bg-slate-950" id="wrap-canvas-5C">
+                            <canvas id="canvas-5C"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Telemetri Real-time 5C -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5C-l1" class="text-[11px] font-semibold text-slate-500">Jarak Pita Terang ke-$m$ ($p$)</div>
+                            <div id="tele-5C-v1" class="text-base sm:text-lg font-extrabold text-indigo-600 mt-0.5">5.32 mm</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5C-l2" class="text-[11px] font-semibold text-slate-500">Jarak Antar Frinji ($\Delta y$)</div>
+                            <div id="tele-5C-v2" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">5.32 mm</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5C-l3" class="text-[11px] font-semibold text-slate-500">Sudut Deviasi ($\theta_m$)</div>
+                            <div id="tele-5C-v3" class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">0.20°</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div id="tele-5C-l4" class="text-[11px] font-semibold text-slate-500">Frekuensi Cahaya ($f = c/\lambda$)</div>
+                            <div id="tele-5C-v4" class="text-base sm:text-lg font-extrabold text-cyan-600 mt-0.5">563.9 THz</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 Col): Kontrol & Teori 5C -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- KONTROL 5C-1: INTERFERENSI & DIFRAKSI -->
+                    <div id="ctrl-5C1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3.5">
+                        <div class="flex bg-slate-100 p-1 rounded-xl">
+                            <button onclick="setOpticMode('young')" id="op-young" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm">Interferensi Young (2 Celah)</button>
+                            <button onclick="setOpticMode('single')" id="op-single" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600">Difraksi (1 Celah)</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-slate-700">Panjang Gelombang Laser ($\lambda$)</label>
+                                <strong id="opt-lam-val" class="text-emerald-600">532 nm (Hijau)</strong>
+                            </div>
+                            <input type="range" id="opt-lam" min="400" max="700" step="2" value="532" class="w-full slider-emerald">
+                            <div class="flex gap-1 mt-1.5">
+                                <button onclick="setWavelength(420)" class="flex-1 py-1 text-[10px] font-bold rounded bg-violet-100 text-violet-800">420nm</button>
+                                <button onclick="setWavelength(470)" class="flex-1 py-1 text-[10px] font-bold rounded bg-blue-100 text-blue-800">470nm</button>
+                                <button onclick="setWavelength(532)" class="flex-1 py-1 text-[10px] font-bold rounded bg-emerald-100 text-emerald-800">532nm</button>
+                                <button onclick="setWavelength(590)" class="flex-1 py-1 text-[10px] font-bold rounded bg-amber-100 text-amber-800">590nm</button>
+                                <button onclick="setWavelength(650)" class="flex-1 py-1 text-[10px] font-bold rounded bg-rose-100 text-rose-800">650nm</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label id="opt-d-lbl" class="font-medium text-slate-700">Jarak Celah ($d$)</label>
+                                    <strong id="opt-d-val" class="text-indigo-600">0.15 mm</strong>
+                                </div>
+                                <input type="range" id="opt-d" min="0.05" max="0.50" step="0.01" value="0.15" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <label class="font-medium text-slate-700">Jarak Layar ($L$)</label>
+                                    <strong id="opt-l-val" class="text-cyan-600">1.50 m</strong>
+                                </div>
+                                <input type="range" id="opt-l" min="0.5" max="3.0" step="0.1" value="1.5" class="w-full slider-cyan">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label id="opt-m-lbl" class="font-medium text-amber-700">Orde Pita Terang ($m$)</label>
+                                <strong id="opt-m-val" class="text-amber-600">Orde m = 1</strong>
+                            </div>
+                            <input type="range" id="opt-m" min="1" max="5" step="1" value="1" class="w-full slider-amber">
+                        </div>
+                    </div>
+
+                    <!-- KONTROL 5C-2: POLARISASI CAHAYA (HUKUM MALUS) -->
+                    <div id="ctrl-5C2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 text-sm">Setup Optik Polarisator & Analisator</h3>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-indigo-700">Sudut Sumbu Analisator ($\theta$)</label>
+                                <strong id="pol-theta-val" class="text-indigo-600">30° (Transmisi 75.0%)</strong>
+                            </div>
+                            <input type="range" id="pol-theta" min="0" max="180" step="1" value="30" class="w-full">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="setPolAngle(0)" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 rounded">0° (Sejajar)</button>
+                                <button onclick="setPolAngle(45)" class="flex-1 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 rounded">45° (50%)</button>
+                                <button onclick="setPolAngle(90)" class="flex-1 py-1 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 rounded">90° (Gelap Total)</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-medium text-amber-700">Intensitas Cahaya Awal ($I_0$)</label>
+                                <strong id="pol-i0-val" class="text-amber-600">800 W/m²</strong>
+                            </div>
+                            <input type="range" id="pol-i0" min="100" max="1000" step="50" value="800" class="w-full slider-amber">
+                        </div>
+                    </div>
+
+                    <!-- Kartu Teori KaTeX 5C -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+                        <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-1.5">Persamaan Gelombang Cahaya (Optika Fisis)</h3>
+                        <div class="text-xs text-slate-600 space-y-2">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200/70 text-slate-800 space-y-1">
+                                <div><strong>Interferensi Young (Terang ke-$m$):</strong> $\frac{d \cdot p}{L} = m\lambda$</div>
+                                <div><strong>Difraksi Celah Tunggal (Gelap ke-$m$):</strong> $\frac{d \cdot p}{L} = m\lambda$</div>
+                            </div>
+                            <div class="bg-amber-50/70 p-2 rounded-xl border border-amber-100 text-slate-800">
+                                <strong>Polarisasi (Hukum Malus):</strong> $I_1 = \tfrac{1}{2}I_0 \implies I_2 = I_1 \cos^2\theta = \tfrac{1}{2}I_0 \cos^2\theta$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Lab Fisika Interaktif — Bab 5: Gelombang, Bunyi dan Cahaya (5A, 5B, 5C)
+    </footer>
+
+    <script>
+        // =========================================================================
+        // RENDER KATEX & MANAJEMEN TAB GLOBAL
+        // =========================================================================
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        const appState = {
+            tab: '5A',
+            playing: true,
+            slowMo: false,
+            time: 0,
+            dims: {
+                '5A': { width: 640, height: 400 },
+                '5B': { width: 640, height: 400 },
+                '5C': { width: 640, height: 400 }
+            }
+        };
+
+        function switchMainTab(tabId) {
+            appState.tab = tabId;
+            ['5A', '5B', '5C'].forEach(id => {
+                const btn = document.getElementById(`nav-${id}`);
+                const sec = document.getElementById(`sec-${id}`);
+                if (id === tabId) {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "main-tab flex-1 lg:flex-none px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap";
+                    sec.classList.add('hidden');
+                }
+            });
+            resizeAllCanvases();
+            renderMath();
+        }
+
+        function toggleGlobalPlay() {
+            appState.playing = !appState.playing;
+            const btn = document.getElementById('btn-global-play');
+            document.getElementById('icon-global-play').textContent = appState.playing ? "⏸" : "▶";
+            document.getElementById('lbl-global-play').textContent = appState.playing ? "Jeda" : "Mulai";
+            btn.className = appState.playing
+                ? "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5"
+                : "flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5";
+        }
+
+        function toggleSlowMo() {
+            appState.slowMo = !appState.slowMo;
+            const btn = document.getElementById('btn-global-slow');
+            btn.className = appState.slowMo
+                ? "flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 transition-all flex items-center justify-center gap-1"
+                : "flex-1 sm:flex-none px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center justify-center gap-1";
+        }
+
+        function resetCurrentSim() {
+            appState.time = 0;
+            if (appState.tab === '5B' && s5B.sub === '5B1') {
+                s5B.sourceX = 120;
+                s5B.wavefronts = [];
+            }
+        }
+
+        function resizeAllCanvases() {
+            ['5A', '5B', '5C'].forEach(id => {
+                const canvas = document.getElementById(`canvas-${id}`);
+                const wrap = document.getElementById(`wrap-canvas-${id}`);
+                if (!canvas || !wrap) return;
+                const rect = wrap.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                appState.dims[id] = { width: rect.width, height: rect.height };
+            });
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        // Helper menggambar panah vektor tajam
+        function drawVector(ctx, x1, y1, x2, y2, color, width = 2.8, label = "", off = { x: 0, y: -10 }) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 3) return;
+            const ang = Math.atan2(dy, dx);
+            const head = Math.min(10, len * 0.4);
+
+            ctx.save();
+            ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(x1, y1);
+            ctx.lineTo(x2 - head * 0.7 * Math.cos(ang), y2 - head * 0.7 * Math.sin(ang));
+            ctx.stroke();
+
+            ctx.beginPath(); ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+            ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+            ctx.closePath(); ctx.fill();
+
+            if (label) {
+                ctx.font = "bold 11px Inter, sans-serif";
+                const tw = ctx.measureText(label).width;
+                const lx = (x1 + x2) / 2 + off.x - tw / 2;
+                const ly = (y1 + y2) / 2 + off.y;
+                ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+                ctx.beginPath(); ctx.roundRect(lx - 4, ly - 10, tw + 8, 14, 4); ctx.fill();
+                ctx.fillStyle = color;
+                ctx.fillText(label, lx, ly);
+            }
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // TAB 5A: GELOMBANG MEKANIK
+        // =========================================================================
+        const s5A = {
+            sub: '5A1', // '5A1' | '5A2'
+            waveType: 'transversal', // 'transversal' | 'longitudinal'
+            A: 1.2, f: 0.5, lambda: 4.0,
+            x1: 2.0, x2: 6.0,
+            draggingPoint: null, // 'P' | 'Q' | null
+            // 5A-2
+            principle: 'superposition', // 'superposition' | 'stationary'
+            supPhi: 0, supA: 0.8,
+            statEnd: 'fixed', // 'fixed' | 'free'
+            statN: 2, statX: 1.5
+        };
+
+        function setSub5A(sub) {
+            s5A.sub = sub;
+            ['5A1', '5A2'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const ctrl = document.getElementById(`ctrl-${id}`);
+                if (id === sub) {
+                    btn.className = "flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+            update5ATelemetry();
+        }
+
+        function setWaveType5A(type) {
+            s5A.waveType = type;
+            document.getElementById('wt-trans').className = type === 'transversal' ? "px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "px-3 py-1 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('wt-long').className = type === 'longitudinal' ? "px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "px-3 py-1 text-xs font-bold rounded-lg text-slate-600";
+        }
+
+        ['v5a-a', 'v5a-f', 'v5a-l', 'v5a-x1', 'v5a-x2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5A.A = parseFloat(document.getElementById('v5a-a').value);
+                s5A.f = parseFloat(document.getElementById('v5a-f').value);
+                s5A.lambda = parseFloat(document.getElementById('v5a-l').value);
+                s5A.x1 = parseFloat(document.getElementById('v5a-x1').value);
+                s5A.x2 = parseFloat(document.getElementById('v5a-x2').value);
+                update5ATelemetry();
+            });
+        });
+
+        function setPhasePreset5A(mult) {
+            s5A.x1 = 2.0;
+            s5A.x2 = Math.min(12.0, +(s5A.x1 + mult * s5A.lambda).toFixed(1));
+            document.getElementById('v5a-x1').value = s5A.x1;
+            document.getElementById('v5a-x2').value = s5A.x2;
+            update5ATelemetry();
+        }
+
+        function setPrinciple5A(pr) {
+            s5A.principle = pr;
+            document.getElementById('pr-super').className = pr === 'superposition' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('pr-stat').className = pr === 'stationary' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('box-superposition').classList.toggle('hidden', pr !== 'superposition');
+            document.getElementById('box-stationary').classList.toggle('hidden', pr !== 'stationary');
+            update5ATelemetry();
+        }
+
+        document.getElementById('sup-phi').addEventListener('input', (e) => {
+            s5A.supPhi = parseFloat(e.target.value);
+            update5ATelemetry();
+        });
+        document.getElementById('sup-a').addEventListener('input', (e) => {
+            s5A.supA = parseFloat(e.target.value);
+            update5ATelemetry();
+        });
+        function setSupPhi(deg) {
+            s5A.supPhi = deg;
+            document.getElementById('sup-phi').value = deg;
+            update5ATelemetry();
+        }
+
+        function setStationaryEnd(endType) {
+            s5A.statEnd = endType;
+            document.getElementById('st-end-fixed').className = endType === 'fixed' ? "py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white" : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            document.getElementById('st-end-free').className = endType === 'free' ? "py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white" : "py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700";
+            update5ATelemetry();
+        }
+
+        ['stat-n', 'stat-x'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5A.statN = parseInt(document.getElementById('stat-n').value);
+                s5A.statX = parseFloat(document.getElementById('stat-x').value);
+                update5ATelemetry();
+            });
+        });
+
+        function update5ATelemetry() {
+            if (s5A.sub === '5A1') {
+                document.getElementById('v5a-a-val').textContent = `${s5A.A.toFixed(1)} m`;
+                document.getElementById('v5a-f-val').textContent = `${s5A.f.toFixed(1)} Hz`;
+                document.getElementById('v5a-l-val').textContent = `${s5A.lambda.toFixed(1)} m`;
+                document.getElementById('v5a-x1-val').textContent = `${s5A.x1.toFixed(1)} m`;
+                document.getElementById('v5a-x2-val').textContent = `${s5A.x2.toFixed(1)} m`;
+
+                const v = s5A.lambda * s5A.f;
+                const T = 1 / s5A.f;
+                const dx = Math.abs(s5A.x2 - s5A.x1);
+                const dPhi = dx / s5A.lambda;
+                const dThetaDeg = (dPhi * 360) % 360;
+
+                document.getElementById('title-5A').textContent = s5A.waveType === 'transversal'
+                    ? "Gelombang Transversal & Beda Fase (Titik P dan Q)"
+                    : "Gelombang Longitudinal (Rapatan-Regangan) & Beda Fase";
+
+                document.getElementById('tele-5A-l1').textContent = "Cepat Rambat (v = λf)";
+                document.getElementById('tele-5A-v1').textContent = `${v.toFixed(2)} m/s`;
+                document.getElementById('tele-5A-l2').textContent = "Periode (T = 1/f)";
+                document.getElementById('tele-5A-v2').textContent = `${T.toFixed(2)} s`;
+                document.getElementById('tele-5A-l3').textContent = "Beda Fase (Δφ = Δx/λ)";
+                document.getElementById('tele-5A-v3').textContent = `${dPhi.toFixed(2)}`;
+                document.getElementById('tele-5A-l4').textContent = "Sudut Fase (Δθ)";
+                document.getElementById('tele-5A-v4').textContent = `${(2 * dPhi).toFixed(2)}π rad (${Math.round(dPhi * 360)}°)`;
+
+                const frac = dPhi - Math.floor(dPhi);
+                const badge = document.getElementById('badge-5A');
+                if (frac < 0.05 || frac > 0.95) {
+                    badge.textContent = `Sefase (Δφ = ${dPhi.toFixed(2)})`;
+                    badge.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+                } else if (Math.abs(frac - 0.5) < 0.05) {
+                    badge.textContent = `Berlawanan Fase (Δφ = ${dPhi.toFixed(2)})`;
+                    badge.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200";
+                } else {
+                    badge.textContent = `Beda Fase = ${dPhi.toFixed(2)}`;
+                    badge.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200";
+                }
+            } else {
+                if (s5A.principle === 'superposition') {
+                    const rad = (s5A.supPhi * Math.PI) / 180;
+                    const aRes = 2 * s5A.supA * Math.cos(rad / 2);
+                    const typeLbl = s5A.supPhi === 0 ? "Konstruktif Maks" : (s5A.supPhi === 180 ? "Destruktif Total" : "Interferensi Parsial");
+                    document.getElementById('sup-phi-val').textContent = `${s5A.supPhi}° (${typeLbl})`;
+                    document.getElementById('sup-a-val').textContent = `${s5A.supA.toFixed(1)} m`;
+
+                    document.getElementById('title-5A').textContent = "Prinsip Superposisi Dua Gelombang Berjalan (y = y₁ + y₂)";
+                    document.getElementById('badge-5A').textContent = typeLbl;
+                    document.getElementById('tele-5A-l1').textContent = "Amplitudo Hasil (A_res)";
+                    document.getElementById('tele-5A-v1').textContent = `${aRes.toFixed(2)} m`;
+                    document.getElementById('tele-5A-l2').textContent = "Beda Fase (Δφ₀)";
+                    document.getElementById('tele-5A-v2').textContent = `${(s5A.supPhi / 360).toFixed(2)} λ`;
+                    document.getElementById('tele-5A-l3').textContent = "Amplitudo A₁ & A₂";
+                    document.getElementById('tele-5A-v3').textContent = `${s5A.supA.toFixed(1)} m`;
+                    document.getElementById('tele-5A-l4').textContent = "Sifat Interferensi";
+                    document.getElementById('tele-5A-v4').textContent = aRes > s5A.supA ? "Menguatkan" : "Melemahkan";
+                } else {
+                    const L = 6.0; // Panjang tali 6 meter
+                    const lambda = (2 * L) / s5A.statN;
+                    const k = (2 * Math.PI) / lambda;
+                    const A = 0.75;
+                    const ap = s5A.statEnd === 'fixed'
+                        ? Math.abs(2 * A * Math.sin(k * s5A.statX))
+                        : Math.abs(2 * A * Math.cos(k * s5A.statX));
+
+                    const nodes = s5A.statEnd === 'fixed' ? s5A.statN + 1 : s5A.statN;
+                    const antinodes = s5A.statEnd === 'fixed' ? s5A.statN : s5A.statN + 1;
+
+                    document.getElementById('stat-n-val').textContent = `n = ${s5A.statN} (${antinodes} Perut, ${nodes} Simpul)`;
+                    document.getElementById('stat-x-val').textContent = `${s5A.statX.toFixed(1)} m`;
+                    document.getElementById('title-5A').textContent = `Gelombang Stasioner (${s5A.statEnd === 'fixed' ? 'Ujung Terikat' : 'Ujung Bebas'})`;
+                    document.getElementById('badge-5A').textContent = `Harmonik ke-${s5A.statN}`;
+
+                    document.getElementById('tele-5A-l1').textContent = "Panjang Gelombang (λ)";
+                    document.getElementById('tele-5A-v1').textContent = `${lambda.toFixed(2)} m`;
+                    document.getElementById('tele-5A-l2').textContent = "Amplitudo di Titik x (A_p)";
+                    document.getElementById('tele-5A-v2').textContent = `${ap.toFixed(2)} m`;
+                    document.getElementById('tele-5A-l3').textContent = "Jumlah Simpul (S)";
+                    document.getElementById('tele-5A-v3').textContent = `${nodes} Simpul`;
+                    document.getElementById('tele-5A-l4').textContent = "Jumlah Perut (P)";
+                    document.getElementById('tele-5A-v4').textContent = `${antinodes} Perut`;
+                }
+            }
+        }
+
+        // Drag titik P & Q di Canvas 5A
+        const canvas5A = document.getElementById('canvas-5A');
+        function handleDrag5A(clientX, isStart = false) {
+            if (appState.tab !== '5A' || s5A.sub !== '5A1') return;
+            const rect = canvas5A.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const w = appState.dims['5A'].width;
+            const padL = 44, usableW = w - padL - 28;
+            const maxMeters = 12.0;
+
+            if (isStart) {
+                const px1 = padL + (s5A.x1 / maxMeters) * usableW;
+                const px2 = padL + (s5A.x2 / maxMeters) * usableW;
+                if (Math.abs(px - px1) < 25) s5A.draggingPoint = 'P';
+                else if (Math.abs(px - px2) < 25) s5A.draggingPoint = 'Q';
+            }
+            if (s5A.draggingPoint) {
+                const m = Math.max(0, Math.min(maxMeters, ((px - padL) / usableW) * maxMeters));
+                const snapped = Math.round(m * 5) / 5;
+                if (s5A.draggingPoint === 'P') {
+                    s5A.x1 = snapped;
+                    document.getElementById('v5a-x1').value = snapped;
+                } else {
+                    s5A.x2 = snapped;
+                    document.getElementById('v5a-x2').value = snapped;
+                }
+                update5ATelemetry();
+            }
+        }
+        canvas5A.addEventListener('mousedown', (e) => handleDrag5A(e.clientX, true));
+        window.addEventListener('mousemove', (e) => { if (s5A.draggingPoint) handleDrag5A(e.clientX); });
+        window.addEventListener('mouseup', () => { s5A.draggingPoint = null; });
+        canvas5A.addEventListener('touchstart', (e) => { if (e.touches.length) handleDrag5A(e.touches[0].clientX, true); }, { passive: true });
+        canvas5A.addEventListener('touchmove', (e) => { if (s5A.draggingPoint && e.touches.length) handleDrag5A(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { s5A.draggingPoint = null; });
+
+        function draw5A() {
+            const ctx = document.getElementById('canvas-5A').getContext('2d');
+            const { width: w, height: h } = appState.dims['5A'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            const padL = 44, padR = 28;
+            const usableW = w - padL - padR;
+            const cy = h * 0.52;
+
+            if (s5A.sub === '5A1') {
+                const maxMeters = 12.0;
+                const pxPerM = usableW / maxMeters;
+                const pxPerAmp = (h * 0.34) / 2.0;
+                const omega = 2 * Math.PI * s5A.f;
+                const k = (2 * Math.PI) / s5A.lambda;
+
+                // Sumbu seimbang & skala meter
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy); ctx.stroke();
+
+                ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+                for (let m = 0; m <= maxMeters; m += 1) {
+                    const mx = padL + m * pxPerM;
+                    ctx.fillRect(mx, cy - 4, 1, 8);
+                    if (m % 2 === 0) ctx.fillText(`${m}m`, mx - 8, h - 16);
+                }
+
+                // Penanda panjang gelombang lambda dari x1 ke x1 + lambda
+                if (s5A.x1 + s5A.lambda <= maxMeters) {
+                    const lx1 = padL + s5A.x1 * pxPerM;
+                    const lx2 = padL + (s5A.x1 + s5A.lambda) * pxPerM;
+                    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(lx1, 34); ctx.lineTo(lx2, 34); ctx.stroke();
+                    ctx.fillStyle = "#34d399"; ctx.font = "bold 11px Inter, sans-serif";
+                    ctx.fillText(`λ = ${s5A.lambda.toFixed(1)} m`, (lx1 + lx2) / 2 - 26, 26);
+                }
+
+                if (s5A.waveType === 'transversal') {
+                    // Kurva Gelombang Transversal
+                    ctx.strokeStyle = "#6366f1"; ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 180; i++) {
+                        const xm = (i / 180) * maxMeters;
+                        const ym = s5A.A * Math.sin(omega * appState.time - k * xm);
+                        const px = padL + xm * pxPerM;
+                        const py = cy - ym * pxPerAmp;
+                        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+
+                    // Manik-manik partikel tali
+                    for (let xm = 0; xm <= maxMeters; xm += 0.3) {
+                        const ym = s5A.A * Math.sin(omega * appState.time - k * xm);
+                        ctx.fillStyle = "rgba(129, 140, 248, 0.65)";
+                        ctx.beginPath(); ctx.arc(padL + xm * pxPerM, cy - ym * pxPerAmp, 3, 0, Math.PI * 2); ctx.fill();
+                    }
+
+                    // Titik P dan Q beserta vektor simpangan
+                    [
+                        { lbl: 'P', xm: s5A.x1, col: '#f59e0b' },
+                        { lbl: 'Q', xm: s5A.x2, col: '#f43f5e' }
+                    ].forEach(pt => {
+                        const ym = s5A.A * Math.sin(omega * appState.time - k * pt.xm);
+                        const px = padL + pt.xm * pxPerM;
+                        const py = cy - ym * pxPerAmp;
+
+                        drawVector(ctx, px, cy, px, py, pt.col, 3, `y_${pt.lbl}=${ym.toFixed(2)}m`, { x: pt.lbl === 'P' ? -36 : 36, y: 0 });
+                        ctx.fillStyle = pt.col;
+                        ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+                        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                        ctx.fillText(pt.lbl, px - 3.5, py + 4);
+                    });
+                } else {
+                    // Gelombang Longitudinal (Partikel pegas/udara dengan rapatan & regangan)
+                    const numParticles = 65;
+                    for (let i = 0; i <= numParticles; i++) {
+                        const eqX = (i / numParticles) * maxMeters;
+                        const disp = (s5A.A * 0.38) * Math.sin(omega * appState.time - k * eqX);
+                        const px = padL + (eqX + disp) * pxPerM;
+
+                        // Kepadatan lokal (turunan -cos) untuk mewarnai rapatan vs regangan
+                        const compression = Math.cos(omega * appState.time - k * eqX);
+                        ctx.strokeStyle = compression > 0.3 ? "#38bdf8" : (compression < -0.3 ? "#64748b" : "#94a3b8");
+                        ctx.lineWidth = compression > 0.3 ? 3 : 1.8;
+
+                        ctx.beginPath();
+                        ctx.moveTo(px, cy - 48);
+                        ctx.lineTo(px, cy + 48);
+                        ctx.stroke();
+                    }
+
+                    // Titik P & Q pada partikel longitudinal
+                    [
+                        { lbl: 'P', xm: s5A.x1, col: '#f59e0b' },
+                        { lbl: 'Q', xm: s5A.x2, col: '#f43f5e' }
+                    ].forEach(pt => {
+                        const disp = (s5A.A * 0.38) * Math.sin(omega * appState.time - k * pt.xm);
+                        const px = padL + (pt.xm + disp) * pxPerM;
+                        ctx.fillStyle = pt.col;
+                        ctx.beginPath(); ctx.arc(px, cy, 9, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+                        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                        ctx.fillText(pt.lbl, px - 3.5, cy + 4);
+                    });
+                }
+            } else {
+                // 5A-2: Superposisi & Gelombang Stasioner
+                const maxMeters = 6.0;
+                const pxPerM = usableW / maxMeters;
+                const pxPerAmp = (h * 0.34) / 1.8;
+                const omega = 2 * Math.PI * 0.6;
+
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+                ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy); ctx.stroke();
+
+                if (s5A.principle === 'superposition') {
+                    const k = (2 * Math.PI) / 3.0;
+                    const phiRad = (s5A.supPhi * Math.PI) / 180;
+
+                    // Gelombang 1 (Cyan tipis)
+                    drawWavePath(ctx, padL, cy, pxPerM, pxPerAmp, maxMeters, (x) => s5A.supA * Math.sin(omega * appState.time - k * x), "rgba(34, 211, 238, 0.55)", 1.8, true);
+                    // Gelombang 2 (Rose tipis)
+                    drawWavePath(ctx, padL, cy, pxPerM, pxPerAmp, maxMeters, (x) => s5A.supA * Math.sin(omega * appState.time - k * x + phiRad), "rgba(251, 113, 133, 0.55)", 1.8, true);
+                    // Superposisi y1 + y2 (Amber tebal)
+                    drawWavePath(ctx, padL, cy, pxPerM, pxPerAmp, maxMeters, (x) => s5A.supA * Math.sin(omega * appState.time - k * x) + s5A.supA * Math.sin(omega * appState.time - k * x + phiRad), "#fbbf24", 3.5, false);
+                } else {
+                    // Gelombang Stasioner
+                    const lambda = (2 * maxMeters) / s5A.statN;
+                    const k = (2 * Math.PI) / lambda;
+                    const A = 0.75;
+
+                    // Selubung Amplitudo Stasioner (Envelope)
+                    ctx.save();
+                    ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(148, 163, 184, 0.45)"; ctx.lineWidth = 1.5;
+                    [1, -1].forEach(sign => {
+                        ctx.beginPath();
+                        for (let i = 0; i <= 150; i++) {
+                            const xm = (i / 150) * maxMeters;
+                            const env = s5A.statEnd === 'fixed' ? 2 * A * Math.sin(k * xm) : 2 * A * Math.cos(k * xm);
+                            const px = padL + xm * pxPerM;
+                            const py = cy - sign * Math.abs(env) * pxPerAmp;
+                            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                        }
+                        ctx.stroke();
+                    });
+                    ctx.restore();
+
+                    // Tali bergetar real-time
+                    drawWavePath(ctx, padL, cy, pxPerM, pxPerAmp, maxMeters, (x) => {
+                        return s5A.statEnd === 'fixed'
+                            ? 2 * A * Math.sin(k * x) * Math.cos(omega * appState.time)
+                            : 2 * A * Math.cos(k * x) * Math.sin(omega * appState.time);
+                    }, "#38bdf8", 3.2, false);
+
+                    // Tiang Ujung Pantul di kiri (x = 0)
+                    ctx.fillStyle = "#64748b";
+                    ctx.fillRect(padL - 8, cy - 85, 8, 170);
+
+                    // Penanda Simpul (S) & Perut (P)
+                    ctx.font = "bold 11px Inter, sans-serif";
+                    for (let i = 0; i <= s5A.statN * 2; i++) {
+                        const xm = (i * lambda) / 4;
+                        if (xm > maxMeters + 0.05) break;
+                        const px = padL + xm * pxPerM;
+                        const isNode = s5A.statEnd === 'fixed' ? (i % 2 === 0) : (i % 2 === 1);
+                        if (isNode) {
+                            ctx.fillStyle = "#f43f5e";
+                            ctx.beginPath(); ctx.arc(px, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+                            ctx.fillText("S", px - 4, cy + 18);
+                        } else {
+                            ctx.fillStyle = "#10b981";
+                            ctx.fillText("P", px - 4, cy - 2 * A * pxPerAmp - 8);
+                        }
+                    }
+
+                    // Titik Inspeksi Amplitudo x
+                    const inspPx = padL + s5A.statX * pxPerM;
+                    const inspY = s5A.statEnd === 'fixed'
+                        ? 2 * A * Math.sin(k * s5A.statX) * Math.cos(omega * appState.time)
+                        : 2 * A * Math.cos(k * s5A.statX) * Math.sin(omega * appState.time);
+                    ctx.fillStyle = "#fbbf24";
+                    ctx.beginPath(); ctx.arc(inspPx, cy - inspY * pxPerAmp, 7, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+        }
+
+        function drawWavePath(ctx, padL, cy, pxPerM, pxPerAmp, maxMeters, fnY, color, lw, dashed) {
+            ctx.save();
+            if (dashed) ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = color; ctx.lineWidth = lw;
+            ctx.beginPath();
+            for (let i = 0; i <= 180; i++) {
+                const xm = (i / 180) * maxMeters;
+                const px = padL + xm * pxPerM;
+                const py = cy - fnY(xm) * pxPerAmp;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // TAB 5B: GELOMBANG BUNYI
+        // =========================================================================
+        const s5B = {
+            sub: '5B1', // '5B1' | '5B2' | '5B3'
+            // 5B-1 Doppler
+            vs: 30, vp: 0, fs: 500, vSound: 340,
+            sourceX: 110, emitTimer: 0, wavefronts: [],
+            // 5B-2 Organ Pipe
+            pipeType: 'open', pipeN: 0, pipeL: 0.85,
+            // 5B-3 Beats & Intensity
+            beatF1: 440, beatF2: 444,
+            tiN: 10, ti1: 60, tiR2: 10
+        };
+
+        function setSub5B(sub) {
+            s5B.sub = sub;
+            ['5B1', '5B2', '5B3'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const ctrl = document.getElementById(`ctrl-${id}`);
+                if (id === sub) {
+                    btn.className = "flex-1 min-w-[180px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[180px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+            update5BTelemetry();
+        }
+
+        ['dop-vs', 'dop-vp', 'dop-fs', 'dop-v'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5B.vs = parseFloat(document.getElementById('dop-vs').value);
+                s5B.vp = parseFloat(document.getElementById('dop-vp').value);
+                s5B.fs = parseFloat(document.getElementById('dop-fs').value);
+                s5B.vSound = parseFloat(document.getElementById('dop-v').value);
+                update5BTelemetry();
+            });
+        });
+
+        function setPipeType(type) {
+            s5B.pipeType = type;
+            document.getElementById('pipe-open').className = type === 'open' ? "py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm" : "py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700";
+            document.getElementById('pipe-closed').className = type === 'closed' ? "py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm" : "py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700";
+            update5BTelemetry();
+        }
+
+        ['pipe-n', 'pipe-l'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5B.pipeN = parseInt(document.getElementById('pipe-n').value);
+                s5B.pipeL = parseFloat(document.getElementById('pipe-l').value);
+                update5BTelemetry();
+            });
+        });
+
+        ['beat-f1', 'beat-f2', 'ti-n', 'ti-1', 'ti-r2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5B.beatF1 = parseFloat(document.getElementById('beat-f1').value);
+                s5B.beatF2 = parseFloat(document.getElementById('beat-f2').value);
+                s5B.tiN = parseInt(document.getElementById('ti-n').value);
+                s5B.ti1 = parseFloat(document.getElementById('ti-1').value);
+                s5B.tiR2 = parseFloat(document.getElementById('ti-r2').value);
+                update5BTelemetry();
+            });
+        });
+
+        function update5BTelemetry() {
+            if (s5B.sub === '5B1') {
+                document.getElementById('dop-vs-val').textContent = `${s5B.vs > 0 ? '+' : ''}${s5B.vs} m/s`;
+                document.getElementById('dop-vp-val').textContent = `${s5B.vp > 0 ? '+' : ''}${s5B.vp} m/s`;
+                document.getElementById('dop-fs-val').textContent = `${s5B.fs} Hz`;
+                document.getElementById('dop-v-val').textContent = `${s5B.vSound} m/s`;
+
+                // Rumus Doppler: vs positif = sumber mendekati P -> penyebut (v - vs)
+                // vp positif = pendengar mendekati S -> pembilang (v + vp)
+                const fp = ((s5B.vSound + s5B.vp) / (s5B.vSound - s5B.vs)) * s5B.fs;
+                const df = fp - s5B.fs;
+
+                document.getElementById('title-5B').textContent = "Simulasi Efek Doppler: Muka Gelombang Sumber & Pendengar";
+                document.getElementById('badge-5B').textContent = df >= 0 ? `Frekuensi Naik (+${df.toFixed(1)} Hz)` : `Frekuensi Turun (${df.toFixed(1)} Hz)`;
+                document.getElementById('tele-5B-l1').textContent = "Frekuensi Sumber (fs)";
+                document.getElementById('tele-5B-v1').textContent = `${s5B.fs} Hz`;
+                document.getElementById('tele-5B-l2').textContent = "Frekuensi Pendengar (fp)";
+                document.getElementById('tele-5B-v2').textContent = `${fp.toFixed(1)} Hz`;
+                document.getElementById('tele-5B-l3').textContent = "Pergeseran Doppler (Δf)";
+                document.getElementById('tele-5B-v3').textContent = `${df >= 0 ? '+' : ''}${df.toFixed(1)} Hz`;
+                document.getElementById('tele-5B-l4').textContent = "Cepat Rambat Bunyi (v)";
+                document.getElementById('tele-5B-v4').textContent = `${s5B.vSound} m/s`;
+            } else if (s5B.sub === '5B2') {
+                const harmNames = ["Nada Dasar (f₀)", "Nada Atas 1 (f₁)", "Nada Atas 2 (f₂)", "Nada Atas 3 (f₃)"];
+                document.getElementById('pipe-n-val').textContent = `n = ${s5B.pipeN} (${harmNames[s5B.pipeN]})`;
+                document.getElementById('pipe-l-val').textContent = `${s5B.pipeL.toFixed(2)} m`;
+
+                const v = 340;
+                const lambda = s5B.pipeType === 'open'
+                    ? (2 * s5B.pipeL) / (s5B.pipeN + 1)
+                    : (4 * s5B.pipeL) / (2 * s5B.pipeN + 1);
+                const fn = v / lambda;
+
+                document.getElementById('title-5B').textContent = `Resonansi ${s5B.pipeType === 'open' ? 'Pipa Organa Terbuka' : 'Pipa Organa Tertutup'}`;
+                document.getElementById('badge-5B').textContent = harmNames[s5B.pipeN];
+
+                document.getElementById('tele-5B-l1').textContent = "Frekuensi Resonansi (fn)";
+                document.getElementById('tele-5B-v1').textContent = `${fn.toFixed(1)} Hz`;
+                document.getElementById('tele-5B-l2').textContent = "Panjang Gelombang (λn)";
+                document.getElementById('tele-5B-v2').textContent = `${lambda.toFixed(2)} m`;
+                document.getElementById('tele-5B-l3').textContent = "Panjang Pipa (L)";
+                document.getElementById('tele-5B-v3').textContent = `${s5B.pipeL.toFixed(2)} m`;
+                document.getElementById('tele-5B-l4').textContent = "Simpul & Perut";
+                const sCount = s5B.pipeType === 'open' ? s5B.pipeN + 1 : s5B.pipeN + 1;
+                const pCount = s5B.pipeType === 'open' ? s5B.pipeN + 2 : s5B.pipeN + 1;
+                document.getElementById('tele-5B-v4').textContent = `${sCount} S | ${pCount} P`;
+            } else {
+                document.getElementById('beat-f1-val').textContent = `${s5B.beatF1} Hz`;
+                document.getElementById('beat-f2-val').textContent = `${s5B.beatF2} Hz`;
+                document.getElementById('ti-n-val').textContent = `${s5B.tiN}`;
+                document.getElementById('ti-1-val').textContent = `${s5B.ti1} dB`;
+                document.getElementById('ti-r2-val').textContent = `${s5B.tiR2} m`;
+
+                const fBeat = Math.abs(s5B.beatF1 - s5B.beatF2);
+                const tiN = s5B.ti1 + 10 * Math.log10(s5B.tiN);
+                const tiR2 = Math.max(0, tiN - 20 * Math.log10(s5B.tiR2 / 1.0));
+
+                document.getElementById('title-5B').textContent = "Pelayangan Bunyi (Beats) & Taraf Intensitas (Desibel)";
+                document.getElementById('badge-5B').textContent = `Pelayangan = ${fBeat} Hz | TI(r₂) = ${tiR2.toFixed(1)} dB`;
+
+                document.getElementById('tele-5B-l1').textContent = "Frekuensi Pelayangan (fp)";
+                document.getElementById('tele-5B-v1').textContent = `${fBeat} Hz`;
+                document.getElementById('tele-5B-l2').textContent = "TI Total pada r₁=1m (TIn)";
+                document.getElementById('tele-5B-v2').textContent = `${tiN.toFixed(1)} dB`;
+                document.getElementById('tele-5B-l3').textContent = "TI di Jarak r₂ (TIr₂)";
+                document.getElementById('tele-5B-v3').textContent = `${tiR2.toFixed(1)} dB`;
+                document.getElementById('tele-5B-l4').textContent = "Kategori Kebisingan";
+                document.getElementById('tele-5B-v4').textContent = tiR2 >= 120 ? "Ambang Nyeri!" : (tiR2 >= 85 ? "Bising Tinggi" : "Aman");
+            }
+        }
+
+        function update5B(dt) {
+            if (s5B.sub === '5B1') {
+                const w = appState.dims['5B'].width;
+                const speedScale = 1.4;
+                s5B.sourceX += s5B.vs * speedScale * dt;
+                if (s5B.sourceX > w - 110) s5B.sourceX = 70;
+                if (s5B.sourceX < 50) s5B.sourceX = w - 130;
+
+                s5B.emitTimer += dt;
+                const emitInterval = Math.max(0.14, 140 / s5B.fs);
+                if (s5B.emitTimer >= emitInterval) {
+                    s5B.emitTimer = 0;
+                    s5B.wavefronts.push({ x: s5B.sourceX, r: 6, alpha: 1.0 });
+                }
+
+                const waveSpeedPx = s5B.vSound * speedScale * 0.45;
+                s5B.wavefronts.forEach(wf => {
+                    wf.r += waveSpeedPx * dt;
+                    wf.alpha = Math.max(0, 1 - wf.r / (w * 0.75));
+                });
+                s5B.wavefronts = s5B.wavefronts.filter(wf => wf.alpha > 0.02);
+            }
+        }
+
+        function draw5B() {
+            const ctx = document.getElementById('canvas-5B').getContext('2d');
+            const { width: w, height: h } = appState.dims['5B'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            if (s5B.sub === '5B1') {
+                const roadY = h * 0.56;
+                // Jalan
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(0, roadY + 14, w, h - roadY - 14);
+                ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(0, roadY + 14); ctx.lineTo(w, roadY + 14); ctx.stroke();
+
+                // Muka gelombang melingkar
+                s5B.wavefronts.forEach(wf => {
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${wf.alpha * 0.8})`;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(wf.x, roadY - 8, wf.r, 0, Math.PI * 2); ctx.stroke();
+                });
+
+                // Sumber Bunyi (Ambulans S)
+                const sx = s5B.sourceX;
+                ctx.fillStyle = "#f43f5e";
+                ctx.beginPath(); ctx.roundRect(sx - 24, roadY - 22, 48, 28, 6); ctx.fill();
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText("S", sx - 4, roadY - 4);
+                if (s5B.vs !== 0) {
+                    drawVector(ctx, sx, roadY - 34, sx + s5B.vs * 0.9, roadY - 34, "#fb7185", 2.8, `vs=${s5B.vs}m/s`, { x: 0, y: -10 });
+                }
+
+                // Pendengar (P) di kanan
+                const px = w - 85;
+                ctx.fillStyle = "#10b981";
+                ctx.beginPath(); ctx.arc(px, roadY - 22, 10, 0, Math.PI * 2); ctx.fill();
+                ctx.fillRect(px - 8, roadY - 10, 16, 22);
+                ctx.fillStyle = "#ffffff"; ctx.fillText("P", px - 4, roadY + 4);
+                if (s5B.vp !== 0) {
+                    // vp positif artinya pendengar mendekati S (ke kiri)
+                    drawVector(ctx, px, roadY - 40, px - s5B.vp * 0.9, roadY - 40, "#34d399", 2.8, `vp=${s5B.vp}m/s`, { x: 0, y: -10 });
+                }
+
+            } else if (s5B.sub === '5B2') {
+                // Visualisasi Pipa Organa
+                const padX = 55;
+                const pipeW = (w - padX * 2) * (s5B.pipeL / 1.7);
+                const pipeH = 110;
+                const py = h * 0.48 - pipeH / 2;
+
+                // Badan dalam pipa
+                ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
+                ctx.fillRect(padX, py, pipeW, pipeH);
+
+                // Dinding atas & bawah pipa
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(padX, py); ctx.lineTo(padX + pipeW, py);
+                ctx.moveTo(padX, py + pipeH); ctx.lineTo(padX + pipeW, py + pipeH);
+                if (s5B.pipeType === 'closed') {
+                    // Ujung kiri tertutup rapat
+                    ctx.moveTo(padX, py); ctx.lineTo(padX, py + pipeH);
+                }
+                ctx.stroke();
+
+                // Gelombang stasioner di dalam pipa
+                const omega = 2 * Math.PI * 1.2;
+                const ampPx = pipeH * 0.36;
+                const cy = py + pipeH / 2;
+
+                [1, -1].forEach(sign => {
+                    ctx.strokeStyle = sign === 1 ? "#38bdf8" : "rgba(56, 189, 248, 0.45)";
+                    ctx.lineWidth = sign === 1 ? 3 : 1.5;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 120; i++) {
+                        const frac = i / 120;
+                        const x = padX + frac * pipeW;
+                        const spatial = s5B.pipeType === 'open'
+                            ? Math.cos((s5B.pipeN + 1) * Math.PI * frac)
+                            : Math.sin(((2 * s5B.pipeN + 1) * Math.PI * frac) / 2);
+                        const y = cy - sign * spatial * ampPx * Math.cos(omega * appState.time);
+                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+
+                // Label Ujung
+                ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(s5B.pipeType === 'closed' ? "Ujung Tertutup (Simpul)" : "Ujung Terbuka (Perut)", padX, py - 12);
+                ctx.fillText("Ujung Terbuka (Perut)", padX + pipeW - 115, py - 12);
+
+            } else {
+                // 5B-3: Pelayangan (Atas) & Taraf Intensitas (Bawah)
+                const topH = h * 0.46;
+                const cy1 = topH * 0.54;
+                const padL = 28, usableW = w - padL * 2;
+
+                ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`Gelombang Pelayangan: f₁=${s5B.beatF1}Hz + f₂=${s5B.beatF2}Hz → fp = ${Math.abs(s5B.beatF1 - s5B.beatF2)} Hz`, padL, 20);
+
+                // Plot gelombang pelayangan termodulasi
+                const fBeat = Math.abs(s5B.beatF1 - s5B.beatF2);
+                const fCarrier = 18;
+                ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let i = 0; i <= 260; i++) {
+                    const u = i / 260;
+                    const env = Math.cos(Math.PI * (fBeat * 0.35) * u - appState.time * 2);
+                    const y = cy1 - env * Math.sin(2 * Math.PI * fCarrier * u - appState.time * 8) * (topH * 0.32);
+                    const x = padL + u * usableW;
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Pemisah horizontal
+                ctx.strokeStyle = "#334155"; ctx.beginPath(); ctx.moveTo(16, topH + 6); ctx.lineTo(w - 16, topH + 6); ctx.stroke();
+
+                // Bagian Bawah: Taraf Intensitas & Meter Desibel
+                const botTop = topH + 22;
+                const tiN = s5B.ti1 + 10 * Math.log10(s5B.tiN);
+                const tiR2 = Math.max(0, tiN - 20 * Math.log10(s5B.tiR2 / 1.0));
+
+                // Cincin intensitas konsentris di kiri bawah
+                const srcX = 95, srcY = botTop + (h - botTop) * 0.52;
+                [18, 34, 52].forEach((r, idx) => {
+                    ctx.strokeStyle = `rgba(245, 158, 11, ${0.85 - idx * 0.25})`;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(srcX, srcY, r + ((appState.time * 18) % 14), 0, Math.PI * 2); ctx.stroke();
+                });
+                ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(srcX, srcY, 8, 0, Math.PI * 2); ctx.fill();
+
+                // Decibel Meter Bar di kanan bawah
+                const barX = 185, barW = w - barX - 30, barY = srcY - 12, barH = 24;
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 8); ctx.fill();
+
+                const fillPct = Math.min(1, tiR2 / 140);
+                ctx.fillStyle = tiR2 >= 120 ? "#f43f5e" : (tiR2 >= 85 ? "#f59e0b" : "#10b981");
+                ctx.beginPath(); ctx.roundRect(barX, barY, barW * fillPct, barH, 8); ctx.fill();
+
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`TI pada r₂ = ${s5B.tiR2}m : ${tiR2.toFixed(1)} dB`, barX, barY - 8);
+                ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter, sans-serif";
+                ctx.fillText("0 dB (Ambang Dengar)", barX, barY + barH + 14);
+                ctx.fillText("120 dB (Ambang Nyeri)", barX + barW - 115, barY + barH + 14);
+            }
+        }
+
+        // =========================================================================
+        // TAB 5C: GELOMBANG CAHAYA (INTERFERENSI, DIFRAKSI & POLARISASI)
+        // =========================================================================
+        const s5C = {
+            sub: '5C1', // '5C1' | '5C2'
+            opticMode: 'young', // 'young' | 'single'
+            lambdaNm: 532, dMm: 0.15, lMeters: 1.5, orderM: 1,
+            // 5C-2 Polarisasi
+            polTheta: 30, polI0: 800
+        };
+
+        function setSub5C(sub) {
+            s5C.sub = sub;
+            ['5C1', '5C2'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                const ctrl = document.getElementById(`ctrl-${id}`);
+                if (id === sub) {
+                    btn.className = "flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all";
+                    ctrl.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[210px] py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+                    ctrl.classList.add('hidden');
+                }
+            });
+            update5CTelemetry();
+        }
+
+        function setOpticMode(mode) {
+            s5C.opticMode = mode;
+            document.getElementById('op-young').className = mode === 'young' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('op-single').className = mode === 'single' ? "flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm" : "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-600";
+            document.getElementById('opt-d-lbl').textContent = mode === 'young' ? "Jarak Celah (d)" : "Lebar Celah (d)";
+            document.getElementById('opt-m-lbl').textContent = mode === 'young' ? "Orde Pita Terang (m)" : "Orde Pita Gelap (m)";
+            update5CTelemetry();
+        }
+
+        ['opt-lam', 'opt-d', 'opt-l', 'opt-m'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5C.lambdaNm = parseFloat(document.getElementById('opt-lam').value);
+                s5C.dMm = parseFloat(document.getElementById('opt-d').value);
+                s5C.lMeters = parseFloat(document.getElementById('opt-l').value);
+                s5C.orderM = parseInt(document.getElementById('opt-m').value);
+                update5CTelemetry();
+            });
+        });
+
+        function setWavelength(nm) {
+            s5C.lambdaNm = nm;
+            document.getElementById('opt-lam').value = nm;
+            update5CTelemetry();
+        }
+
+        ['pol-theta', 'pol-i0'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                s5C.polTheta = parseFloat(document.getElementById('pol-theta').value);
+                s5C.polI0 = parseFloat(document.getElementById('pol-i0').value);
+                update5CTelemetry();
+            });
+        });
+
+        function setPolAngle(deg) {
+            s5C.polTheta = deg;
+            document.getElementById('pol-theta').value = deg;
+            update5CTelemetry();
+        }
+
+        function wavelengthToRGB(nm) {
+            let r = 0, g = 0, b = 0;
+            if (nm >= 400 && nm < 440) { r = -(nm - 440) / 40; g = 0; b = 1; }
+            else if (nm >= 440 && nm < 490) { r = 0; g = (nm - 440) / 50; b = 1; }
+            else if (nm >= 490 && nm < 510) { r = 0; g = 1; b = -(nm - 510) / 20; }
+            else if (nm >= 510 && nm < 580) { r = (nm - 510) / 70; g = 1; b = 0; }
+            else if (nm >= 580 && nm < 645) { r = 1; g = -(nm - 645) / 65; b = 0; }
+            else if (nm >= 645 && nm <= 700) { r = 1; g = 0; b = 0; }
+            return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+        }
+
+        function getColorName(nm) {
+            if (nm < 450) return "Ungu";
+            if (nm < 495) return "Biru";
+            if (nm < 570) return "Hijau";
+            if (nm < 590) return "Kuning";
+            if (nm < 620) return "Jingga";
+            return "Merah";
+        }
+
+        function update5CTelemetry() {
+            if (s5C.sub === '5C1') {
+                const cName = getColorName(s5C.lambdaNm);
+                document.getElementById('opt-lam-val').textContent = `${s5C.lambdaNm} nm (${cName})`;
+                document.getElementById('opt-d-val').textContent = `${s5C.dMm.toFixed(2)} mm`;
+                document.getElementById('opt-l-val').textContent = `${s5C.lMeters.toFixed(2)} m`;
+                document.getElementById('opt-m-val').textContent = `Orde m = ${s5C.orderM}`;
+
+                const lamM = s5C.lambdaNm * 1e-9;
+                const dM = s5C.dMm * 1e-3;
+                const dyM = (lamM * s5C.lMeters) / dM;
+                const pMm = s5C.orderM * dyM * 1000;
+                const thetaDeg = (Math.atan((s5C.orderM * dyM) / s5C.lMeters) * 180) / Math.PI;
+                const freqTHz = (3e8 / lamM) / 1e12;
+
+                document.getElementById('title-5C').textContent = s5C.opticMode === 'young'
+                    ? "Interferensi Celah Ganda Young & Pola Frinji Layar"
+                    : "Difraksi Celah Tunggal Fraunhofer & Distribusi Intensitas";
+                document.getElementById('badge-5C').textContent = `λ = ${s5C.lambdaNm} nm (${cName})`;
+
+                document.getElementById('tele-5C-l1').textContent = s5C.opticMode === 'young' ? `Jarak Terang ke-${s5C.orderM} (p)` : `Jarak Gelap ke-${s5C.orderM} (p)`;
+                document.getElementById('tele-5C-v1').textContent = `${pMm.toFixed(2)} mm`;
+                document.getElementById('tele-5C-l2').textContent = "Jarak Antar Orde (Δy)";
+                document.getElementById('tele-5C-v2').textContent = `${(dyM * 1000).toFixed(2)} mm`;
+                document.getElementById('tele-5C-l3').textContent = "Sudut Deviasi (θ)";
+                document.getElementById('tele-5C-v3').textContent = `${thetaDeg.toFixed(2)}°`;
+                document.getElementById('tele-5C-l4').textContent = "Frekuensi Cahaya (f)";
+                document.getElementById('tele-5C-v4').textContent = `${freqTHz.toFixed(1)} THz`;
+            } else {
+                const rad = (s5C.polTheta * Math.PI) / 180;
+                const i1 = 0.5 * s5C.polI0;
+                const i2 = i1 * (Math.cos(rad) ** 2);
+                const pct = (i2 / s5C.polI0) * 100;
+
+                document.getElementById('pol-theta-val').textContent = `${s5C.polTheta}° (Lolos ${pct.toFixed(1)}%)`;
+                document.getElementById('pol-i0-val').textContent = `${s5C.polI0} W/m²`;
+                document.getElementById('title-5C').textContent = "Polarisasi Linear & Hukum Malus (Polarisator → Analisator)";
+                document.getElementById('badge-5C').textContent = `I₂ = ${i2.toFixed(1)} W/m²`;
+
+                document.getElementById('tele-5C-l1').textContent = "Intensitas Awal (I₀)";
+                document.getElementById('tele-5C-v1').textContent = `${s5C.polI0} W/m²`;
+                document.getElementById('tele-5C-l2').textContent = "Setelah Polarisator (I₁)";
+                document.getElementById('tele-5C-v2').textContent = `${i1.toFixed(1)} W/m²`;
+                document.getElementById('tele-5C-l3').textContent = "Setelah Analisator (I₂)";
+                document.getElementById('tele-5C-v3').textContent = `${i2.toFixed(1)} W/m²`;
+                document.getElementById('tele-5C-l4').textContent = "Rasio Transmisi (I₂/I₀)";
+                document.getElementById('tele-5C-v4').textContent = `${pct.toFixed(1)}%`;
+            }
+        }
+
+        function draw5C() {
+            const ctx = document.getElementById('canvas-5C').getContext('2d');
+            const { width: w, height: h } = appState.dims['5C'];
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, w, h);
+
+            if (s5C.sub === '5C1') {
+                const { r, g, b } = wavelengthToRGB(s5C.lambdaNm);
+                const rgbStr = `rgb(${r}, ${g}, ${b})`;
+                const cy = h * 0.5;
+                const laserX = 48, slitX = w * 0.34, screenX = w * 0.72;
+
+                // Sumber Laser Monokromatik
+                ctx.fillStyle = "#334155";
+                ctx.beginPath(); ctx.roundRect(14, cy - 14, 38, 28, 5); ctx.fill();
+                ctx.strokeStyle = rgbStr; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.moveTo(52, cy); ctx.lineTo(slitX, cy); ctx.stroke();
+
+                // Penghalang & Celah
+                ctx.fillStyle = "#475569";
+                if (s5C.opticMode === 'young') {
+                    const gap = 14 + (s5C.dMm / 0.5) * 20;
+                    ctx.fillRect(slitX - 3, 25, 6, cy - gap - 25);
+                    ctx.fillRect(slitX - 3, cy - gap + 5, 6, gap * 2 - 10);
+                    ctx.fillRect(slitX - 3, cy + gap + 5, 6, h - 25 - (cy + gap + 5));
+
+                    // Muka gelombang difraksi dari 2 celah
+                    [cy - gap, cy + gap].forEach(sy => {
+                        for (let rad = ((appState.time * 40) % 24); rad < (screenX - slitX); rad += 24) {
+                            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.35 * (1 - rad / (screenX - slitX))})`;
+                            ctx.lineWidth = 1.5;
+                            ctx.beginPath(); ctx.arc(slitX, sy, rad, -0.65, 0.65); ctx.stroke();
+                        }
+                    });
+                } else {
+                    const slitW = 8 + (s5C.dMm / 0.5) * 18;
+                    ctx.fillRect(slitX - 3, 25, 6, cy - slitW - 25);
+                    ctx.fillRect(slitX - 3, cy + slitW, 6, h - 25 - (cy + slitW));
+                    for (let rad = ((appState.time * 40) % 24); rad < (screenX - slitX); rad += 24) {
+                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.4 * (1 - rad / (screenX - slitX))})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath(); ctx.arc(slitX, cy, rad, -0.65, 0.65); ctx.stroke();
+                    }
+                }
+
+                // Pola Frinji di Layar Pengamatan + Grafik Distribusi Intensitas I(y) di kanannya
+                const screenH = h - 50;
+                const dyPx = ((s5C.lambdaNm / 532) * (s5C.lMeters / 1.5) / (s5C.dMm / 0.15)) * 22;
+
+                ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(screenX, 25); ctx.lineTo(screenX, h - 25); ctx.stroke();
+
+                const graphBaseX = screenX + 16;
+                const maxGraphW = w - graphBaseX - 18;
+                ctx.strokeStyle = rgbStr; ctx.lineWidth = 2;
+                ctx.beginPath();
+
+                for (let py = 26; py <= h - 26; py += 2) {
+                    const yOff = py - cy;
+                    let intensity = 0;
+                    if (s5C.opticMode === 'young') {
+                        const phase = (Math.PI * yOff) / Math.max(4, dyPx);
+                        const env = Math.exp(-(yOff * yOff) / (2 * 95 * 95));
+                        intensity = (Math.cos(phase) ** 2) * env;
+                    } else {
+                        const beta = (Math.PI * yOff) / Math.max(6, dyPx * 1.4);
+                        intensity = Math.abs(beta) < 0.01 ? 1 : (Math.sin(beta) / beta) ** 2;
+                    }
+
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${intensity})`;
+                    ctx.fillRect(screenX - 6, py, 12, 2);
+
+                    const gx = graphBaseX + intensity * maxGraphW;
+                    if (py === 26) ctx.moveTo(gx, py); else ctx.lineTo(gx, py);
+                }
+                ctx.stroke();
+
+                // Penanda Orde m di layar
+                const targetY = cy - s5C.orderM * (s5C.opticMode === 'young' ? dyPx : dyPx * 1.4);
+                if (targetY > 28) {
+                    ctx.fillStyle = "#ffffff"; ctx.font = "bold 10px Inter, sans-serif";
+                    ctx.fillText(`m=${s5C.orderM}`, screenX - 38, targetY + 3);
+                }
+
+            } else {
+                // 5C-2: Polarisasi Cahaya (Hukum Malus)
+                const cy = h * 0.46;
+                const srcX = 55, pol1X = w * 0.34, pol2X = w * 0.64, detX = w - 55;
+
+                // Sumbu sinar utama
+                ctx.strokeStyle = "rgba(250, 204, 21, 0.35)"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(srcX, cy); ctx.lineTo(detX, cy); ctx.stroke();
+
+                // 1. Sumber Cahaya Tak Terpolarisasi (Vektor E segala arah)
+                ctx.fillStyle = "#fbbf24";
+                ctx.beginPath(); ctx.arc(srcX, cy, 14, 0, Math.PI * 2); ctx.fill();
+                const mid0 = (srcX + pol1X) / 2;
+                for (let a = 0; a < 180; a += 45) {
+                    const rad = (a * Math.PI) / 180;
+                    const osc = Math.sin(appState.time * 5) * 28;
+                    drawVector(ctx, mid0 - osc * Math.cos(rad), cy - osc * Math.sin(rad), mid0 + osc * Math.cos(rad), cy + osc * Math.sin(rad), "#fde047", 2);
+                }
+                ctx.fillStyle = "#fde047"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`Tak Terpolarisasi (I₀=${s5C.polI0})`, srcX - 10, cy + 56);
+
+                // 2. Polarisator (Sumbu Vertikal 0°)
+                drawPolarizerLens(ctx, pol1X, cy, 0, "Polarisator (0°)");
+
+                // Vektor E Terpolarisasi Linear Vertikal (antara Pol 1 dan Pol 2)
+                const mid1 = (pol1X + pol2X) / 2;
+                const osc1 = Math.sin(appState.time * 5) * 28;
+                drawVector(ctx, mid1, cy - osc1, mid1, cy + osc1, "#38bdf8", 3, `I₁ = ${(0.5 * s5C.polI0).toFixed(0)}`, { x: 0, y: -38 });
+
+                // 3. Analisator (Diputar sudut theta)
+                drawPolarizerLens(ctx, pol2X, cy, s5C.polTheta, `Analisator (${s5C.polTheta}°)`);
+
+                // Vektor E Lolos Analisator (diputar theta & amplitudo * cos(theta))
+                const thetaRad = (s5C.polTheta * Math.PI) / 180;
+                const cosT = Math.cos(thetaRad);
+                const i2 = 0.5 * s5C.polI0 * (cosT ** 2);
+                const mid2 = (pol2X + detX) / 2;
+                const osc2 = osc1 * cosT;
+
+                if (Math.abs(cosT) > 0.03) {
+                    drawVector(ctx, mid2 - osc2 * Math.sin(thetaRad), cy - osc2 * Math.cos(thetaRad), mid2 + osc2 * Math.sin(thetaRad), cy + osc2 * Math.cos(thetaRad), "#34d399", 3);
+                }
+
+                // Sensor / Layar Detektor di kanan
+                const bright = cosT ** 2;
+                ctx.fillStyle = `rgba(250, 204, 21, ${0.12 + bright * 0.88})`;
+                ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.arc(detX, cy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = "#34d399"; ctx.font = "bold 11px Inter, sans-serif";
+                ctx.fillText(`I₂ = ${i2.toFixed(1)} W/m²`, detX - 38, cy + 42);
+            }
+        }
+
+        function drawPolarizerLens(ctx, cx, cy, angleDeg, label) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            // Lensa elips perspektif
+            ctx.fillStyle = "rgba(99, 102, 241, 0.22)";
+            ctx.strokeStyle = "#818cf8"; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.ellipse(0, 0, 18, 46, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            // Garis sumbu transmisi
+            const rad = (angleDeg * Math.PI) / 180;
+            ctx.strokeStyle = "#c7d2fe"; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-36 * Math.sin(rad), -36 * Math.cos(rad));
+            ctx.lineTo(36 * Math.sin(rad), 36 * Math.cos(rad));
+            ctx.stroke();
+
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter, sans-serif";
+            const tw = ctx.measureText(label).width;
+            ctx.fillText(label, -tw / 2, -56);
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // MAIN ANIMATION LOOP
+        // =========================================================================
+        let lastTimestamp = 0;
+
+        function mainLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const rawDt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+            lastTimestamp = timestamp;
+
+            const dt = appState.playing ? rawDt * (appState.slowMo ? 0.5 : 1.0) : 0;
+            appState.time += dt;
+
+            if (appState.tab === '5A') {
+                draw5A();
+            } else if (appState.tab === '5B') {
+                update5B(dt);
+                draw5B();
+            } else if (appState.tab === '5C') {
+                draw5C();
+            }
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.onload = function () {
+            resizeAllCanvases();
+            update5ATelemetry();
+            update5BTelemetry();
+            update5CTelemetry();
+            renderMath();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>
